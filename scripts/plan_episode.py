@@ -124,12 +124,50 @@ def _pick_unique_animals(
     return sample, ek
 
 
-def _build_short_plan(pillar: str, animals: list[dict[str, Any]]) -> dict[str, Any]:
-    """Create tight, high-retention 26-40s Short storyboard driven by real animal sounds + music + quick punchlines."""
+SHOCK_VOICE_STARS = {
+    "cheetah", "bald_eagle", "koala", "giant_panda", "toucan", "humpback_whale",
+    "kookaburra", "beluga_whale", "hippopotamus", "spotted_hyena", "red_panda",
+}
+
+
+def _reorder_boss_last(animals: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Place a SHOCK_VOICE_STARS animal at the final Boss Round whenever available."""
+    out = list(animals)
+    for i in range(len(out) - 1, -1, -1):
+        if out[i]["id"] in SHOCK_VOICE_STARS:
+            boss = out.pop(i)
+            out.append(boss)
+            return out
+    return out
+
+
+def _make_abc_choices(
+    target: dict[str, Any],
+    catalog: list[dict[str, Any]],
+    seed_str: str,
+) -> tuple[list[dict[str, str]], str]:
+    """Build 3 deterministic A/B/C Game Show options (1 correct + 2 distractors) and return (choices, correct_letter)."""
+    rng = random.Random(hashlib.md5(seed_str.encode("utf-8")).hexdigest())
+    pool = [a for a in catalog if a["id"] != target["id"]]
+    distractors = rng.sample(pool, k=min(2, len(pool)))
+    items = [target] + distractors
+    rng.shuffle(items)
+    letters = ("A", "B", "C")
+    choices: list[dict[str, str]] = []
+    correct_letter = "A"
+    for ltr, item in zip(letters, items):
+        if item["id"] == target["id"]:
+            correct_letter = ltr
+        choices.append({"letter": ltr, "animal_id": item["id"], "name": item["name"]})
+    return choices, correct_letter
+
+
+def _build_short_plan(pillar: str, animals: list[dict[str, Any]], catalog: list[dict[str, Any]]) -> dict[str, Any]:
+    """Create tight, high-retention 32-45s Short storyboard driven by real animal videos/sounds + A/B/C Game Show."""
     scenes: list[dict[str, Any]] = []
     if pillar == "sound_quiz":
-        a1, a2, a3 = animals[0], animals[1], animals[2]
-        # Fast 3-round sound quiz (target ~32-38s)
+        ordered = _reorder_boss_last(animals)
+        a1, a2, a3 = ordered[0], ordered[1], ordered[2]
         scenes.append({
             "id": "hook",
             "visual_mode": "animal_beats",
@@ -139,57 +177,67 @@ def _build_short_plan(pillar: str, animals: list[dict[str, Any]]) -> dict[str, A
             "badge": "SOUND QUIZ",
             "round_label": "3 ROUNDS",
             "top_prompt": "GUESS THE REAL ANIMAL!",
-            "narration": "Can you guess all three real animal sounds? Round one—listen!",
-            "caption_text": "Guess all 3 real animal sounds! Round 1!",
+            "narration": "Can you guess all three real animal sounds? Pick A, B, or C—Round one, listen!",
+            "caption_text": "Pick A, B, or C for 3 real animal sounds!",
             "motion": "zoom_in",
             "sfx": "whoosh",
         })
         for idx, an in enumerate((a1, a2, a3), start=1):
+            choices, corr_ltr = _make_abc_choices(an, catalog, f"short_{a1['id']}_{an['id']}_{idx}")
             scenes.append({
                 "id": f"r{idx}_guess",
                 "visual_mode": "quiz_guess",
                 "animal_id": an["id"],
-                "badge": "LISTEN CLOSELY",
+                "choices": choices,
+                "correct_letter": corr_ltr,
+                "badge": "BOSS ROUND!" if idx == 3 else "A • B • C?",
                 "round_label": f"ROUND {idx} / 3",
-                "top_prompt": "WHO MAKES THIS SOUND?",
+                "top_prompt": "BOSS SOUND — 99% PICK WRONG!" if idx == 3 else f"ROUND {idx}: A, B, OR C?",
                 "clue": an["clue"],
+                "bait_banner": "FINAL BOSS! COMMENT A, B OR C!" if idx == 3 else ("DOUBLE-TAP IF YOU KNOW IT!" if idx == 2 else ""),
                 "play_animal_sound": True,
-                "countdown_sec": 3.4,
-                "narration": "",  # Let the REAL animal audio shine cleanly!
-                "caption_text": f"Round {idx}: Listen closely... 3, 2, 1!",
-                "sfx": "tick",
+                "countdown_sec": 3.5,
+                "narration": "Final boss round—almost everyone picks wrong!" if idx == 3 else f"Round {idx}—is it A, B, or C?",
+                "caption_text": "Boss Round 3: A, B, or C?!" if idx == 3 else f"Round {idx}: Is it A, B, or C?",
+                "sfx": "drum_roll" if idx == 3 else "tick",
             })
             scenes.append({
                 "id": f"r{idx}_reveal",
                 "visual_mode": "quiz_reveal",
                 "animal_id": an["id"],
                 "animal_name": an["name"],
+                "correct_letter": corr_ltr,
                 "sound_label": f"{an['sound_word'].upper()} • {an['habitat'].upper()}",
-                "badge": "ANSWER!",
+                "badge": "BOOM! ANSWER!",
                 "round_label": f"ROUND {idx} / 3",
-                "top_prompt": f"IT'S THE {an['name'].upper()}!",
-                "narration": f"It's the {an['name']}! {an['direct_aeo_answer']}",
-                "caption_text": f"{an['name']}! {an['direct_aeo_answer']}",
+                "top_prompt": f"ANSWER {corr_ltr}: {an['name'].upper()}!",
+                "bait_banner": "GOT IT? TAP LIKE TO LOCK YOUR POINT!" if idx == 1 else "",
+                "narration": (
+                    f"Answer {corr_ltr}—it's the {an['name']}! {an['direct_aeo_answer']}"
+                    + (" Got it right? Tap like right now to lock your point!" if idx == 1 else "")
+                ),
+                "caption_text": f"Answer {corr_ltr}: {an['name']}! {an['direct_aeo_answer']}",
                 "motion": "zoom_out" if idx % 2 else "zoom_in",
-                "sfx": "reveal_ding",
+                "sfx": "cheer_applause" if idx == 3 else ("pop_combo" if idx == 1 else "reveal_ding"),
             })
         scenes.append({
             "id": "outro",
             "visual_mode": "animal_beats",
             "animal_id": a3["id"],
             "animal_name": "DROP YOUR SCORE!",
-            "sound_label": "1/3 • 2/3 • 3/3 IN COMMENTS",
+            "sound_label": "0/3 • 1/3 • 2/3 • 3/3 BELOW!",
             "badge": "ZOOBEAT",
             "round_label": "COMMENT NOW",
             "top_prompt": "HOW MANY DID YOU GET?",
-            "narration": "Comment your score out of three and subscribe for tomorrow's challenge!",
-            "caption_text": "Comment your score 0–3 below!",
+            "bait_banner": "COMMENT YOUR SCORE + FAVORITE ANIMAL!",
+            "narration": "Comment your score out of three plus your favorite animal right now—and subscribe for tomorrow's challenge!",
+            "caption_text": "Comment 0–3 + your favorite animal!",
             "motion": "beat_bounce",
             "sfx": "fanfare",
         })
-        base_title = f"Can You Guess These 3 Real Animal Sounds? ({a1['name']} & More!) #Shorts"
-        cover_headline = "GUESS THE SOUND!"
-        cover_badge = "3-SECOND QUIZ"
+        base_title = f"99% Fail This Real Animal Sound Test! ({a1['name']}?) #Shorts"
+        cover_headline = "99% FAIL THIS!"
+        cover_badge = "REAL SOUND QUIZ"
 
     elif pillar == "animal_beats":
         # 4 animals grooving to an infectious original rhythm + surprising sound/fact payoff (~28-35s)
@@ -266,13 +314,15 @@ def _build_short_plan(pillar: str, animals: list[dict[str, Any]]) -> dict[str, A
             "name_a": a["name"],
             "name_b": b["name"],
             "badge": "ANIMAL VS",
-            "round_label": "SHOWDOWN",
+            "round_label": "PICK ONE!",
             "top_prompt": f"{a['name'].upper()} VS {b['name'].upper()}",
-            "narration": f"{a['name']} versus {b['name']}! Who wins this wild three-round showdown?",
-            "caption_text": f"{a['name']} vs {b['name']} — Who wins?",
+            "bait_banner": "LOCK YOUR PICK BEFORE ROUND 1!",
+            "narration": f"Pick your fighter right now! {a['name']} versus {b['name']}—who wins this wild three-round showdown?",
+            "caption_text": f"Pick your winner! {a['name']} vs {b['name']}!",
             "stats_compare": [],
             "sfx": "vs_clash",
         })
+        sfx_vs = ("boing", "laser_zap", "drum_roll")
         for idx, (m_name, va, vb) in enumerate(top3, start=1):
             round_win = a["name"] if va >= vb else b["name"]
             scenes.append({
@@ -285,10 +335,11 @@ def _build_short_plan(pillar: str, animals: list[dict[str, Any]]) -> dict[str, A
                 "badge": f"ROUND {idx}: {m_name.upper()}",
                 "round_label": f"{idx} / 3",
                 "top_prompt": f"{m_name.upper()} BATTLE!",
-                "narration": f"Round {idx}, {m_name}! {round_win} takes the edge at {max(va, vb)} points!",
-                "caption_text": f"Round {idx} {m_name}: {round_win} wins ({max(va, vb)})!",
+                "bait_banner": "IS YOUR PICK STILL WINNING?" if idx == 2 else "",
+                "narration": f"Round {idx}, {m_name}! {round_win} takes the crown with a huge {max(va, vb)} points!",
+                "caption_text": f"Round {idx} {m_name}: {round_win} leads ({max(va, vb)})!",
                 "stats_compare": top3[:idx],
-                "sfx": "pop",
+                "sfx": sfx_vs[(idx - 1) % len(sfx_vs)],
             })
         scenes.append({
             "id": "winner",
@@ -299,14 +350,15 @@ def _build_short_plan(pillar: str, animals: list[dict[str, Any]]) -> dict[str, A
             "badge": "CHAMPION",
             "round_label": "FINAL",
             "top_prompt": "AND THE WINNER IS...",
+            "bait_banner": "COMMENT THE NEXT BATTLE!",
             "play_animal_sound": True,
-            "narration": f"Final winner: the {winner['name']}! {winner['fun_fact']} Comment who should battle next!",
+            "narration": f"Boom! Final champion: the {winner['name']}! {winner['fun_fact']} Did your pick win? Comment the next dream battle below!",
             "caption_text": f"{winner['name']} wins! Comment the next VS!",
             "motion": "zoom_in",
-            "sfx": "fanfare",
+            "sfx": "cheer_applause",
         })
         base_title = f"{a['name']} vs {b['name']}: Who Wins This Wild Showdown? #Shorts"
-        cover_headline = f"{a['name'].split()[-1]} VS {b['name'].split()[-1]}"
+        cover_headline = f"WHO WINS?!"
         cover_badge = "WILD SHOWDOWN"
 
     else:  # hidden_spot
@@ -379,14 +431,15 @@ def _build_short_plan(pillar: str, animals: list[dict[str, Any]]) -> dict[str, A
     }
 
 
-def _build_long_plan(animals: list[dict[str, Any]], episode_num: int) -> dict[str, Any]:
-    """Create a 3.5-5.5 min (10-round) 16:9 Full HD Mega Animal Sound Quiz & Musical Wildlife Journey."""
+def _build_long_plan(animals: list[dict[str, Any]], episode_num: int, catalog: list[dict[str, Any]]) -> dict[str, Any]:
+    """Create a 4-5 min (12-round) 16:9 Full HD Mega A/B/C Animal Sound Quiz & Wildlife Journey."""
+    ordered_animals = _reorder_boss_last(animals)
     scenes: list[dict[str, Any]] = []
-    n_rounds = len(animals)
+    n_rounds = len(ordered_animals)
     scenes.append({
         "id": "intro",
         "visual_mode": "animal_beats",
-        "animal_id": animals[0]["id"],
+        "animal_id": ordered_animals[0]["id"],
         "animal_name": f"{n_rounds} WILD SOUNDS",
         "sound_label": "MEGA SOUND & BEAT CHALLENGE",
         "badge": "FULL EPISODE",
@@ -394,29 +447,33 @@ def _build_long_plan(animals: list[dict[str, Any]], episode_num: int) -> dict[st
         "panel_title": "READY TO PLAY?",
         "panel_chips": [
             ("CHALLENGE", f"{n_rounds} Real Sounds"),
-            ("TIME LIMIT", "4 Seconds / Round"),
-            ("GOAL", "Score 8+ To Win!"),
+            ("FORMAT", "A • B • C Quiz"),
+            ("GOAL", "Score 10+ Legend!"),
         ],
         "chapter_title": "Intro & Challenge Rules",
         "narration": (
-            f"Welcome to ZooBeat Studio! Today we're putting your ears to the test with {n_rounds} authentic "
-            "wildlife voices from around the planet, plus surprising facts and original beats. Grab a friend, "
-            "keep track of your score, and let's jump straight into Round One!"
+            f"Welcome to ZooBeat Studio! Today we're testing your ears with {n_rounds} authentic "
+            "wildlife voices—just pick A, B, or C before the timer hits zero! Grab a friend, "
+            "keep score, and let's jump straight into Round One!"
         ),
-        "caption_text": f"Can you identify all {n_rounds} authentic animal voices? Keep track of your score!",
+        "caption_text": f"Pick A, B, or C for all {n_rounds} real animal voices! Keep track of your score!",
         "motion": "zoom_in",
         "sfx": "fanfare",
     })
 
-    for idx, an in enumerate(animals, start=1):
-        # Phase 1: Authentic Sound + Mystery Silhouette Guess (4.2s)
+    for idx, an in enumerate(ordered_animals, start=1):
+        is_boss = idx == n_rounds
+        choices, corr_ltr = _make_abc_choices(an, catalog, f"long_{episode_num}_{an['id']}_{idx}")
         scenes.append({
             "id": f"round_{idx:02d}_guess",
             "visual_mode": "quiz_guess",
             "animal_id": an["id"],
-            "badge": "LISTEN & GUESS",
+            "choices": choices,
+            "correct_letter": corr_ltr,
+            "badge": "FINAL BOSS!" if is_boss else "A • B • C?",
             "round_label": f"ROUND {idx} / {n_rounds}",
             "clue": an["clue"],
+            "bait_banner": "FINAL BOSS ROUND — 99% PICK WRONG!" if is_boss else ("BONUS SPEED ROUND!" if idx == 9 else ""),
             "play_animal_sound": True,
             "countdown_sec": 4.2,
             "panel_title": f"ROUND {idx}",
@@ -426,16 +483,20 @@ def _build_long_plan(animals: list[dict[str, Any]], episode_num: int) -> dict[st
                 ("TIMER", "4 Seconds"),
             ],
             "chapter_title": f"Round {idx}: Mystery Sound ({an['habitat']})",
-            "narration": f"Round {idx}. Listen to this real sound from the {an['habitat']}!",
+            "narration": (
+                f"Final boss round {idx}! Almost everyone misses this surprise voice—A, B, or C?"
+                if is_boss
+                else f"Round {idx}. Is this real {an['habitat']} sound A, B, or C?"
+            ),
             "caption_text": f"Round {idx} Clue: {an['clue']}",
-            "sfx": "tick",
+            "sfx": "drum_roll" if is_boss else "tick",
         })
-        # Phase 2: Full HD Real Animal Photo Reveal + Direct AEO Answer + Fun Fact (~11-13s)
         scenes.append({
             "id": f"round_{idx:02d}_reveal",
             "visual_mode": "quiz_reveal",
             "animal_id": an["id"],
             "animal_name": an["name"],
+            "correct_letter": corr_ltr,
             "sound_label": f"{an['sound_word'].upper()} • {an['habitat'].upper()}",
             "badge": "REVEALED!",
             "round_label": f"ROUND {idx} / {n_rounds}",
@@ -445,15 +506,14 @@ def _build_long_plan(animals: list[dict[str, Any]], episode_num: int) -> dict[st
                 ("TOP SPEED", an["top_speed_label"]),
                 ("CUTENESS", f"{an['stats']['cuteness']} / 100"),
             ],
-            "narration": f"It is the {an['name']}! {an['direct_aeo_answer']} And here's a cool bonus: {an['fun_fact']}",
-            "caption_text": f"{an['name']} — {an['direct_aeo_answer']}",
+            "narration": f"Answer {corr_ltr}—it is the {an['name']}! {an['direct_aeo_answer']} Plus: {an['fun_fact']}",
+            "caption_text": f"Answer {corr_ltr}: {an['name']} — {an['direct_aeo_answer']}",
             "motion": ("zoom_in", "pan_right", "zoom_out", "pan_left")[idx % 4],
-            "sfx": "reveal_ding",
+            "sfx": "cheer_applause" if is_boss else "reveal_ding",
         })
 
-        # Every 5 rounds insert a fast high-energy VS Showdown interlude to keep long-form retention sky-high!
-        if idx == 5 and len(animals) >= 6:
-            va, vb = animals[3], animals[4]
+        if idx == 6 and len(ordered_animals) >= 8:
+            va, vb = ordered_animals[4], ordered_animals[5]
             scenes.append({
                 "id": "halftime_vs",
                 "visual_mode": "showdown",
@@ -463,6 +523,7 @@ def _build_long_plan(animals: list[dict[str, Any]], episode_num: int) -> dict[st
                 "name_b": vb["name"],
                 "badge": "HALFTIME SHOWDOWN",
                 "round_label": "BONUS VS",
+                "bait_banner": "TAP LIKE FOR YOUR FAVORITE!",
                 "chapter_title": f"Bonus Showdown: {va['name']} vs {vb['name']}",
                 "stats_compare": [
                     ("Speed", va["stats"]["speed"], vb["stats"]["speed"]),
@@ -472,42 +533,43 @@ def _build_long_plan(animals: list[dict[str, Any]], episode_num: int) -> dict[st
                 "winner_name": va["name"] if va["stats"]["speed"] >= vb["stats"]["speed"] else vb["name"],
                 "narration": (
                     f"Halftime bonus showdown! {va['name']} versus {vb['name']}! "
-                    f"Compare their speed, volume, and brainpower—who gets your vote? Now let's kick off the second half!"
+                    "Tap like if you got at least four right so far, and vote for your champion—now let's dive into Round Seven!"
                 ),
-                "caption_text": f"Halftime Bonus: {va['name']} vs {vb['name']} — Who gets your vote?",
+                "caption_text": f"Halftime Bonus: {va['name']} vs {vb['name']} — Tap LIKE & vote!",
                 "sfx": "vs_clash",
             })
 
     scenes.append({
         "id": "outro",
         "visual_mode": "animal_beats",
-        "animal_id": animals[-1]["id"],
+        "animal_id": ordered_animals[-1]["id"],
         "animal_name": "FINAL SCORE CHECK!",
         "sound_label": f"COMMENT YOUR SCORE OUT OF {n_rounds}!",
         "badge": "ZOOBEAT STUDIO",
         "round_label": "WELL PLAYED!",
+        "bait_banner": "DROP YOUR SCORE + FAVORITE ANIMAL BELOW!",
         "panel_title": "YOUR RANK",
         "panel_chips": [
-            ("9–10 / 10", "Wildlife Master"),
-            ("6–8 / 10", "Nature Explorer"),
-            ("0–5 / 10", "Beat Rookie"),
+            (f"{n_rounds - 1}–{n_rounds} / {n_rounds}", "WILDLIFE LEGEND"),
+            ("7–10", "PRO EXPLORER"),
+            ("0–6", "BEAT ROOKIE"),
         ],
         "chapter_title": "Final Score & Next Episode",
         "narration": (
-            f"Awesome job completing all {n_rounds} rounds! Tell us your final score in the comments below—did you hit "
-            "Wildlife Master rank? Subscribe to ZooBeat Studio for brand new animal beats and sound challenges every single day!"
+            f"Awesome job completing all {n_rounds} rounds! Drop your final score in the comments below—did you hit "
+            "Wildlife Legend rank? Subscribe to ZooBeat Studio for brand new animal beats and sound challenges every single day!"
         ),
-        "caption_text": f"How many out of {n_rounds} did you guess right? Drop your score in the comments!",
+        "caption_text": f"How many out of {n_rounds} did you nail? Drop your score in the comments!",
         "motion": "beat_bounce",
-        "sfx": "fanfare",
+        "sfx": "cheer_applause",
     })
 
-    featured_names = ", ".join(a["name"] for a in animals[:3])
-    base_title = f"Guess The Real Animal Sound Challenge! ({n_rounds} Wildlife Voices: {featured_names})"
+    featured_names = ", ".join(a["name"] for a in ordered_animals[:3])
+    base_title = f"99% Fail This {n_rounds}-Sound REAL Animal Quiz! ({featured_names})"
     return {
         "base_title": base_title,
-        "cover_headline": f"GUESS {n_rounds} REAL SOUNDS!",
-        "cover_badge": f"MEGA QUIZ #{episode_num}",
+        "cover_headline": "99% FAIL THIS!",
+        "cover_badge": f"{n_rounds} REAL SOUNDS",
         "scenes": scenes,
     }
 
@@ -626,7 +688,7 @@ def plan_episode(
 
     if fmt == "long":
         pillar = "mega_mix"
-        n_animals = 10
+        n_animals = 12  # Targets exact 4-5 minute (240-310s) high-retention Full Episode!
     elif pillar == "showdown":
         n_animals = 2
     elif pillar == "animal_beats":
@@ -634,16 +696,30 @@ def plan_episode(
     else:
         n_animals = 3
 
-    animals, episode_key = _pick_unique_animals(catalog, fmt, pillar, n_animals, used_keys, seed)
+    # Stage 2 Integration: Pull highest-scoring approved idea from `state/idea_evaluations.json` first!
+    cat_map = {a["id"]: a for a in catalog}
+    chosen_idea = None
+    try:
+        from scripts.evaluate_ideas import pop_best_evaluated_idea
+        chosen_idea = pop_best_evaluated_idea(fmt, pillar)
+    except Exception:
+        chosen_idea = None
+
+    if chosen_idea and all(aid in cat_map for aid in chosen_idea.get("animal_ids", [])):
+        animals = [cat_map[aid] for aid in chosen_idea["animal_ids"][:n_animals]]
+        episode_key = chosen_idea["episode_key"]
+        print(f"[03_plan] Picked top Stage-2 evaluated idea (score={chosen_idea.get('viral_score')}): {chosen_idea.get('polished_title') or chosen_idea.get('draft_title')}", flush=True)
+    else:
+        animals, episode_key = _pick_unique_animals(catalog, fmt, pillar, n_animals, used_keys, seed)
     ep_num = len(used_keys) + 1
 
     if fmt == "long":
-        draft = _build_long_plan(animals, ep_num)
+        draft = _build_long_plan(animals, ep_num, catalog)
     else:
-        draft = _build_short_plan(pillar, animals)
+        draft = _build_short_plan(pillar, animals, catalog)
 
-    title = draft["base_title"]
-    cover_headline = draft["cover_headline"]
+    title = (chosen_idea.get("polished_title") if chosen_idea else None) or draft["base_title"]
+    cover_headline = (chosen_idea.get("shock_hook") if chosen_idea else None) or draft["cover_headline"]
 
     # Optional Gemini SEO/AEO Title & Hook polish (zero AI clichés, strictly General Audience!)
     gem_prompt = (

@@ -25,6 +25,8 @@ for _d in (STATE_DIR, DATA_DIR, JOBS_DIR, ASSETS_DIR, FONTS_DIR, DOCS_DIR):
 DB_PATH = STATE_DIR / "content_hub.db"
 REGISTRY_ITEMS_JSON = STATE_DIR / "registry_items.json"
 REGISTRY_VIDEOS_JSON = STATE_DIR / "registry_videos.json"
+IDEAS_POOL_JSON = STATE_DIR / "ideas_pool.json"
+IDEA_EVAL_JSON = STATE_DIR / "idea_evaluations.json"
 PLAYLIST_CACHE_JSON = STATE_DIR / "playlist_cache.json"
 GROWTH_INSIGHTS_PATH = STATE_DIR / "growth_insights.json"
 REPLIED_COMMENTS_JSON = STATE_DIR / "replied_comments.json"
@@ -143,19 +145,19 @@ FORMAT_SPECS = {
         "width": 1080,
         "height": 1920,
         "fps": 30,
-        "min_sec": 18.0,
-        "target_min_sec": 24.0,
-        "target_max_sec": 44.0,
-        "hard_max_sec": 52.0,
+        "min_sec": 29.0,           # Hard floor ~30s
+        "target_min_sec": 32.0,    # Target 32s - 54s (strictly 30s - 1 min Shorts sweet spot!)
+        "target_max_sec": 54.0,
+        "hard_max_sec": 58.0,      # Hard guard: NEVER cross 60s YouTube Shorts limit!
     },
     "long": {
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "min_sec": 180.0,         # 3m minimum for strong watch-time & mid-roll eligibility path
-        "target_min_sec": 210.0,  # 3.5 - 6.5 min crisp Mega Animal Quiz / Beat Journey
-        "target_max_sec": 390.0,
-        "hard_max_sec": 480.0,
+        "min_sec": 225.0,          # Hard floor ~3m45s
+        "target_min_sec": 240.0,   # Target 4m00s - 5m15s (exact 4-5 minute retention sweet spot!)
+        "target_max_sec": 315.0,
+        "hard_max_sec": 340.0,
     },
 }
 

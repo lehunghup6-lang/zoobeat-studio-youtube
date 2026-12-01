@@ -1,0 +1,65 @@
+name: ZooBeat Studio — Weekly Wildlife Data Scrape & Viral Idea Evaluation
+
+on:
+  schedule:
+    # Every Sunday 04:00 UTC (11:00 VN): discover fresh real species & score next week's viral ideas!
+    - cron: '0 4 * * 0'
+  workflow_dispatch:
+    inputs:
+      discover_species:
+        description: 'New species to discover from Wikipedia/iNaturalist'
+        required: false
+        default: '5'
+      per_pillar:
+        description: 'Fresh candidate ideas per pillar'
+        required: false
+        default: '10'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zoobeat-state-sync
+  cancel-in-progress: false
+
+jobs:
+  scrape-and-evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Stage 1 — Scrape New Wildlife Species & Candidate Ideas
+        run: |
+          python -m scripts.scrape_ideas \
+            --discover-species "${{ github.event.inputs.discover_species || '5' }}" \
+            --per-pillar "${{ github.event.inputs.per_pillar || '10' }}"
+
+      - name: Stage 2 — Score & Polish Top Viral Ideas (SEO/AEO + Shock CTR + COPPA Gate)
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+        run: python -m scripts.evaluate_ideas --polish-top 14
+
+      - name: Commit Refilled Idea Bank Back to GitHub
+        run: |
+          git config user.name "ZooBeat Studio Bot"
+          git config user.email "bot@zoobeatstudio.local"
+          git add data/animal_catalog.json state/ideas_pool.json state/idea_evaluations.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(ideas): weekly wildlife scrape & viral idea evaluation [skip ci]"
+            git pull --rebase origin main && git push
+          fi

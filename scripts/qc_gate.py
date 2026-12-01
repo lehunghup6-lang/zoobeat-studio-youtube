@@ -109,12 +109,20 @@ def audit_job(job_dir: Path) -> dict[str, Any]:
             score -= 40
 
         dur = float(info.get("format", {}).get("duration", 0.0))
-        if fmt == "short" and dur > 59.5:
-            issues.append(f"Short duration {dur:.1f}s exceeds 60s Shorts cap.")
-            score -= 30
-        elif dur < 12.0:
-            issues.append(f"Duration too short ({dur:.1f}s).")
-            score -= 25
+        if fmt == "short":
+            if dur > 58.5:
+                issues.append(f"Short duration {dur:.1f}s exceeds 58.5s safety cap.")
+                score -= 35
+            elif dur < 28.5:
+                issues.append(f"Short duration {dur:.1f}s is below 30s target floor.")
+                score -= 25
+        elif fmt == "long":
+            if dur < 220.0:
+                issues.append(f"Long duration {dur:.1f}s is under 4-minute target window.")
+                score -= 25
+            elif dur > 350.0:
+                warnings.append(f"Long duration {dur:.1f}s is slightly over 5.5-minute window.")
+                score -= 5
 
     # 2. Strict COPPA General-Audience + Anti-AI Cliché + Privacy Audit
     blob = " ".join([

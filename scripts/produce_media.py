@@ -22,21 +22,21 @@ import edge_tts
 import numpy as np
 
 from config.settings import VOICE_POOL
-from engine.media_fetcher import fetch_animal_photos, fetch_real_animal_sound
+from engine.media_fetcher import fetch_animal_photos, fetch_animal_video, fetch_real_animal_sound
 from engine.music_engine import (
     FPS,
     SR,
     _place_add,
     decode_audio_file,
     extract_visual_audio_features,
+    load_or_synthesize_bgm,
     make_sfx,
-    synthesize_bgm,
     trim_tts_cleanly,
     write_master_wav,
 )
 from engine.thumbnail_maker import generate_landscape_thumbnail, generate_vertical_cover
 from engine.video_renderer import render_episode_video
-from scripts.plan_episode import build_seo_aeo_description
+from scripts.plan_episode import build_seo_aeo_description, load_catalog
 from storage.store import upsert_video_record
 
 
@@ -103,18 +103,38 @@ def produce_job(job_dir: Path) -> Path:
     media_dir.mkdir(exist_ok=True)
     audio_dir.mkdir(exist_ok=True)
 
-    # 1. Fetch 100% REAL HD Animal Photography & Authentic Field Audio
+    # 1. Fetch 100% REAL HD Animal Videos, Photography & Authentic Field Audio
     animal_photos: dict[str, list[Path]] = {}
+    animal_videos: dict[str, Path | None] = {}
     animal_sounds: dict[str, Path | None] = {}
+    catalog_by_id = {a["id"]: a for a in load_catalog()}
+
     for idx, an in enumerate(plan["animals"]):
         aid = an["id"]
         photos = fetch_animal_photos(an, count=2, variant_seed=seed_int + idx)
         if not photos:
             raise RuntimeError(f"Could not fetch real CC0/CC-BY photo for {an['name']} ({an['scientific_name']})")
         animal_photos[aid] = photos
+        vid = fetch_animal_video(an, clip_sec=8.0)
+        animal_videos[aid] = vid
         snd = fetch_real_animal_sound(an, target_sec=2.9)
         animal_sounds[aid] = snd
-        print(f"[02_media] {an['name']}: {len(photos)} real HD photo(s) | real audio={'YES' if snd else 'BGM-only'}", flush=True)
+        print(
+            f"[02_media] {an['name']}: {len(photos)} real HD photo(s) | "
+            f"real video={'YES' if vid else 'photo-fallback'} | real audio={'YES' if snd else 'BGM-only'}",
+            flush=True,
+        )
+
+    # Also fetch 1 real photo for every distractor choice inside A/B/C Game Show scenes
+    for sc in plan["scenes"]:
+        for ch in sc.get("choices", []) or []:
+            cid = ch.get("animal_id", "")
+            if cid and cid not in animal_photos and cid in catalog_by_id:
+                c_photos = fetch_animal_photos(catalog_by_id[cid], count=1, variant_seed=seed_int)
+                if c_photos:
+                    animal_photos[cid] = c_photos
+            if cid in animal_photos and animal_photos[cid]:
+                ch["photo_path"] = str(animal_photos[cid][0])
 
     # 2. Audio Master Clock: TTS + Real Animal Audio + SFX timeline per scene
     voice_cfg = VOICE_POOL[seed_int % len(VOICE_POOL)]
@@ -130,10 +150,15 @@ def produce_job(job_dir: Path) -> Path:
         sc["photo_path"] = str(photos[0]) if photos else ""
         if len(photos) > 1:
             sc["photo_path_2"] = str(photos[1])
+        vid_main = animal_videos.get(aid)
+        sc["video_path"] = str(vid_main) if vid_main else ""
         if sc.get("animal_b_id"):
             pb = animal_photos.get(sc["animal_b_id"], [])
             sc["photo_a"] = str(photos[0]) if photos else ""
             sc["photo_b"] = str(pb[0]) if pb else ""
+            vb = animal_videos.get(sc["animal_b_id"])
+            sc["video_a"] = str(vid_main) if vid_main else ""
+            sc["video_b"] = str(vb) if vb else ""
 
         if sc.get("chapter_title"):
             chapters.append((_fmt_chapter_time(cursor_sec), sc["chapter_title"]))
@@ -166,42 +191,88 @@ def produce_job(job_dir: Path) -> Path:
         mode = sc.get("visual_mode", "animal_beats")
 
         if mode == "quiz_guess":
-            # Optional short spoken intro, then clear window for REAL animal sound + 3-2-1 countdown
-            call_offset = (tts_dur + 0.18) if tts_dur > 0 else 0.20
+            call_offset = (tts_dur + 0.16) if tts_dur > 0 else 0.18
             countdown_target = float(sc.get("countdown_sec", 3.4))
             dur_sec = max(countdown_target, call_offset + max(call_dur, 2.2) + 0.25)
         elif mode == "spot_guess":
-            call_offset = 0.25
+            call_offset = 0.22
             dur_sec = max(float(sc.get("countdown_sec", 3.8)), tts_dur + 1.15)
         else:
-            # Narration + brief animal call accent or Hold Budget (0.35s)
-            call_offset = (tts_dur + 0.15) if (call_dur > 0 and sc.get("play_animal_sound")) else 0.0
-            dur_sec = max(2.4, tts_dur + (min(call_dur, 1.8) if call_offset > 0 else 0.0) + 0.45)
+            call_offset = (tts_dur + 0.14) if (call_dur > 0 and sc.get("play_animal_sound")) else 0.0
+            dur_sec = max(2.6, tts_dur + (min(call_dur, 1.8) if call_offset > 0 else 0.0) + 0.55)
 
         sc["duration_sec"] = round(dur_sec, 3)
         sc["words"] = words
 
-        srt_txt = (narr or sc.get("caption_text") or "").strip()
-        if srt_txt:
-            srt_entries.append((cursor_sec + 0.10, cursor_sec + dur_sec - 0.10, srt_txt))
-
         scene_audio_events.append({
-            "start_sec": cursor_sec,
+            "start_sec": 0.0,  # Finalized cleanly after Auto-Duration Guard below!
             "dur_sec": dur_sec,
+            "tts_dur": tts_dur,
             "mode": mode,
             "tts_wav": tts_wav,
             "call_wav": call_wav,
             "call_offset": call_offset,
             "sfx": sc.get("sfx", ""),
+            "narr": narr,
+            "caption_text": sc.get("caption_text", ""),
+            "chapter_title": sc.get("chapter_title", ""),
         })
-        cursor_sec += dur_sec
+
+    # --- AUTO-DURATION GUARD (Prevents Shorts > 58s error & guarantees Short 31-55s / Long 4-5m!) ---
+    raw_total = sum(ev["dur_sec"] for ev in scene_audio_events)
+    if fmt == "short":
+        if raw_total > 55.0:
+            # Trim excess tail padding gracefully across scenes so Short NEVER crosses 60s!
+            over = raw_total - 54.0
+            for ev in scene_audio_events:
+                spare = max(0.0, ev["dur_sec"] - max(ev["tts_dur"] + 0.22, 2.4))
+                take = min(spare, over / max(1, len(scene_audio_events)) * 1.6)
+                ev["dur_sec"] -= take
+                over -= take
+                if over <= 0.05:
+                    break
+        elif raw_total < 31.5:
+            # Add joyful musical beat-groove cushion evenly so Short hits the 32s-54s sweet spot!
+            shortfall = 32.5 - raw_total
+            add_each = shortfall / max(1, len(scene_audio_events))
+            for ev in scene_audio_events:
+                ev["dur_sec"] += add_each
+    elif fmt == "long":
+        if raw_total < 242.0:
+            # Ensure crisp 4m05s+ watch-time floor with extra musical groove & guess time
+            add_each = (246.0 - raw_total) / max(1, len(scene_audio_events))
+            for ev in scene_audio_events:
+                ev["dur_sec"] += add_each
+        elif raw_total > 312.0:
+            over = raw_total - 305.0
+            for ev in scene_audio_events:
+                spare = max(0.0, ev["dur_sec"] - max(ev["tts_dur"] + 0.35, 3.2))
+                take = min(spare, over / max(1, len(scene_audio_events)) * 1.5)
+                ev["dur_sec"] -= take
+                over -= take
+                if over <= 0.1:
+                    break
+
+    # Finalize exact synchronized timeline, chapters & SRT timestamps
+    cursor_sec = 0.0
+    chapters = []
+    srt_entries = []
+    for idx, ev in enumerate(scene_audio_events):
+        ev["start_sec"] = cursor_sec
+        scenes[idx]["duration_sec"] = round(ev["dur_sec"], 3)
+        if ev["chapter_title"]:
+            chapters.append((_fmt_chapter_time(cursor_sec), ev["chapter_title"]))
+        srt_txt = (ev["narr"] or ev["caption_text"] or "").strip()
+        if srt_txt:
+            srt_entries.append((cursor_sec + 0.10, cursor_sec + ev["dur_sec"] - 0.10, srt_txt))
+        cursor_sec += ev["dur_sec"]
 
     total_sec = cursor_sec
     total_samples = int(round(total_sec * SR)) + SR // 4
     total_frames = max(1, int(round(total_sec * FPS)))
 
-    # 3. Synthesize 100% Original Royalty-Free Multi-Instrument BGM & Mix All Layers
-    bgm = synthesize_bgm(
+    # 3. Load drop-in BGM (`assets/bgm/`) or synthesize 100% Original Royalty-Free Procedural BGM
+    bgm = load_or_synthesize_bgm(
         duration_sec=total_sec + 0.3,
         style=theme.get("music_style", "funky_marimba"),
         bpm=int(theme.get("bpm", 122)),

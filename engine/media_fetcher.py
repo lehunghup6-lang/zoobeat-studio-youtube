@@ -41,6 +41,13 @@ BAD_AUDIO_TOKENS = (
     "dubstep", "techno", "speech", "talk", "interview", "laughing_man",
 )
 
+BAD_VIDEO_TOKENS = (
+    "mating", "copulat", "sex", "dead", "killed", "hunting", "blood", "slaughter",
+    "surgery", "necropsy", "navy", "helicopter", "roller", "politics", "harris",
+    "speech", "interview", "museum", "skeleton", "taxidermy", "logo", "cartoon",
+    "animation", "3d", "minecraft", "gameplay", "news", "protest",
+)
+
 
 def _aesthetic_score(im: Image.Image, url: str = "") -> float:
     """Return > 0 quality score if photo is crisp, colorful, well-lit real photography; else -1."""
@@ -167,6 +174,44 @@ def _query_wikipedia_photos(name: str, scientific_name: str) -> list[str]:
     return urls
 
 
+def _get_pexels_key() -> str:
+    import json
+    import os
+    k = os.environ.get("PEXELS_API_KEY", "").strip()
+    if k:
+        return k
+    local_p = Path(__file__).resolve().parent.parent / "state" / "pexels.local.json"
+    if local_p.exists():
+        try:
+            return str(json.loads(local_p.read_text(encoding="utf-8")).get("api_key", "")).strip()
+        except Exception:
+            pass
+    return ""
+
+
+def _query_pexels_photos(query: str, limit: int = 4) -> list[str]:
+    api_key = _get_pexels_key()
+    if not api_key:
+        return []
+    urls: list[str] = []
+    try:
+        r = requests.get(
+            "https://api.pexels.com/v1/search",
+            params={"query": query, "per_page": limit},
+            headers={"Authorization": api_key, "User-Agent": USER_AGENT},
+            timeout=10,
+        )
+        if r.status_code == 200:
+            for ph in r.json().get("photos", []):
+                src = ph.get("src") or {}
+                u = src.get("large2x") or src.get("large") or ""
+                if u:
+                    urls.append(u)
+    except Exception:
+        pass
+    return urls
+
+
 def _query_wikimedia_commons_photos(query: str, limit: int = 6) -> list[str]:
     """Fetch crisp high-res real animal photos directly from Wikimedia Commons search."""
     urls: list[str] = []
@@ -221,6 +266,8 @@ def fetch_animal_photos(animal: dict[str, Any], count: int = 2, variant_seed: in
     candidates: list[str] = []
     # 1. Wikipedia lead photo is textbook-accurate for the exact species/breed!
     candidates.extend(_query_wikipedia_photos(animal["name"], animal["scientific_name"]))
+    # 2. Pexels Commercial HD Wildlife Photography (Source #1 for crisp vibrancy)
+    candidates.extend(_query_pexels_photos(animal["name"], limit=4))
 
     if aid in BREED_SPECIFIC_IDS:
         # Breed-specific pets & grizzly brown bear: use exact common-name Commons + Openverse (avoid generic dog/arctic bear morphs!)
@@ -420,4 +467,170 @@ def fetch_real_animal_sound(animal: dict[str, Any], target_sec: float = 2.8) -> 
             return cached_wav
         except Exception:
             continue
+    return None
+
+
+def _trim_remote_video_to_clip(url: str, out_mp4: Path, clip_sec: float = 8.0, start_sec: float = 1.5) -> bool:
+    """Download & transcode a compact 8s 720p/1080p silent real-motion clip cleanly via FFmpeg."""
+    tmp_raw = out_mp4.with_suffix(".raw.tmp")
+    try:
+        with requests.get(url, headers=HEADERS, timeout=18, stream=True) as resp:
+            if resp.status_code != 200:
+                return False
+            cl = int(resp.headers.get("Content-Length") or 0)
+            if cl > 32_000_000:
+                return False
+            total = 0
+            with open(tmp_raw, "wb") as fh:
+                for chunk in resp.iter_content(chunk_size=131072):
+                    fh.write(chunk)
+                    total += len(chunk)
+                    if total > 26_000_000:
+                        break
+        if total < 80_000:
+            tmp_raw.unlink(missing_ok=True)
+            return False
+
+        proc = subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-ss", f"{start_sec:.2f}", "-i", str(tmp_raw),
+                "-t", f"{clip_sec:.2f}",
+                "-an", "-vf", "scale='min(1280,iw)':-2,fps=30",
+                "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
+                "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                str(out_mp4),
+            ],
+            capture_output=True,
+            timeout=45,
+        )
+        tmp_raw.unlink(missing_ok=True)
+        if proc.returncode == 0 and out_mp4.exists() and out_mp4.stat().st_size > 40_000:
+            return True
+        out_mp4.unlink(missing_ok=True)
+        return False
+    except Exception:
+        tmp_raw.unlink(missing_ok=True)
+        out_mp4.unlink(missing_ok=True)
+        return False
+
+
+def _query_pexels_videos(query: str, limit: int = 5) -> list[tuple[str, float]]:
+    api_key = _get_pexels_key()
+    if not api_key:
+        return []
+    out: list[tuple[str, float]] = []
+    try:
+        r = requests.get(
+            "https://api.pexels.com/videos/search",
+            params={"query": query, "per_page": limit, "size": "medium"},
+            headers={"Authorization": api_key, "User-Agent": USER_AGENT},
+            timeout=10,
+        )
+        if r.status_code == 200:
+            for v in r.json().get("videos", []):
+                dur = float(v.get("duration") or 8.0)
+                vfiles = [f for f in v.get("video_files", []) if min(f.get("width") or 0, f.get("height") or 0) >= 640]
+                if not vfiles:
+                    continue
+                # Prefer crisp HD <= 1920px for fast <3s download; fallback to smallest file if only 4K exists
+                hd = sorted([f for f in vfiles if max(f.get("width") or 0, f.get("height") or 0) <= 1920], key=lambda x: x.get("width", 0), reverse=True)
+                chosen = hd[0] if hd else sorted(vfiles, key=lambda x: x.get("width", 0))[0]
+                if chosen.get("link"):
+                    out.append((chosen["link"], dur))
+    except Exception:
+        pass
+    return out
+
+
+def _query_pixabay_videos(query: str, limit: int = 4) -> list[tuple[str, float]]:
+    import os
+    api_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    if not api_key:
+        return []
+    out: list[tuple[str, float]] = []
+    try:
+        r = requests.get(
+            "https://pixabay.com/api/videos/",
+            params={"key": api_key, "q": query, "video_type": "film", "safesearch": "true", "per_page": limit},
+            headers=HEADERS,
+            timeout=10,
+        )
+        if r.status_code == 200:
+            for hit in r.json().get("hits", []):
+                dur = float(hit.get("duration") or 8.0)
+                vids = hit.get("videos") or {}
+                chosen = vids.get("medium") or vids.get("large") or vids.get("small")
+                if chosen and chosen.get("url"):
+                    out.append((chosen["url"], dur))
+    except Exception:
+        pass
+    return out
+
+
+def _query_wikimedia_videos(animal: dict[str, Any], limit: int = 8) -> list[tuple[str, float]]:
+    """Fetch 100% FREE CC0/CC-BY real 720p/1080p/4K wildlife videos from Wikimedia Commons (no API key needed!)."""
+    out: list[tuple[str, float]] = []
+    aid = animal["id"]
+    queries = [animal["name"]] if aid in BREED_SPECIFIC_IDS else [animal["scientific_name"], f"{animal['name']} animal"]
+    for q in queries:
+        if len(out) >= 4:
+            break
+        try:
+            r = requests.get(
+                "https://commons.wikimedia.org/w/api.php",
+                params={
+                    "action": "query",
+                    "generator": "search",
+                    "gsrsearch": f"filetype:video {q}",
+                    "gsrnamespace": 6,
+                    "gsrlimit": limit,
+                    "prop": "imageinfo",
+                    "iiprop": "url|size|mime|duration",
+                    "format": "json",
+                },
+                headers=HEADERS,
+                timeout=10,
+            )
+            if r.status_code != 200:
+                continue
+            pages = (r.json().get("query") or {}).get("pages") or {}
+            cands: list[tuple[int, str, float]] = []
+            for p in pages.values():
+                title_l = (p.get("title") or "").lower()
+                if any(bad in title_l for bad in BAD_VIDEO_TOKENS):
+                    continue
+                inf = (p.get("imageinfo") or [{}])[0]
+                w = int(inf.get("width") or 0)
+                dur = float(inf.get("duration") or 0.0)
+                sz = int(inf.get("size") or 0)
+                u = inf.get("url") or ""
+                if u and w >= 640 and 4.0 <= dur <= 180.0 and 0 < sz <= 28_000_000:
+                    score = (2 if 720 <= w <= 1920 else 1) * 100 - int(sz / 1_000_000)
+                    cands.append((score, u, dur))
+            cands.sort(key=lambda x: x[0], reverse=True)
+            for _, u, d in cands:
+                if all(u != x[0] for x in out):
+                    out.append((u, d))
+        except Exception:
+            continue
+    return out
+
+
+def fetch_animal_video(animal: dict[str, Any], clip_sec: float = 8.0) -> Path | None:
+    """Fetch a verified 100% REAL HD moving video clip of this animal (Pexels -> Pixabay -> Wikimedia Commons)."""
+    aid = animal["id"]
+    cached = CACHE_DIR / f"{aid}_clip.mp4"
+    if cached.exists() and cached.stat().st_size > 40_000:
+        return cached
+
+    candidates: list[tuple[str, float]] = []
+    candidates.extend(_query_pexels_videos(f"{animal['name']} animal", limit=4))
+    candidates.extend(_query_pixabay_videos(animal["name"], limit=4))
+    candidates.extend(_query_wikimedia_videos(animal, limit=8))
+
+    for url, dur in candidates[:4]:
+        start = min(max(0.5, dur * 0.2), max(0.5, dur - clip_sec - 0.5)) if dur > clip_sec + 1.5 else 0.2
+        if _trim_remote_video_to_clip(url, cached, clip_sec=clip_sec, start_sec=start):
+            return cached
     return None

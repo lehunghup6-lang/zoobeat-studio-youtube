@@ -181,15 +181,18 @@ def synthesize_bgm(duration_sec: float, style: str = "funky_marimba", bpm: int =
             b_midi = root + (7 if s_in_bar in (6, 14) else (12 if s_in_bar == 11 else 0))
             _place_add(buf, _synth_bass_note(b_midi, dur=step_sec * 1.9), pos, 0.30 * vel)
 
-        # Joyful melody + occasional harmony third
+        # Joyful melody + occasional harmony third + sparkle bell on beat drops!
         mel_pat = p["mel_b"] if (section == 1 or bar == 3) else p["mel_a"]
         note = mel_pat[s_in_bar]
         if note > 0:
             transpose = 2 if bar == 1 else (0 if bar in (0, 2) else -2)
             m_note = note + transpose
-            _place_add(buf, _synth_marimba_note(m_note, dur=step_sec * 2.1, style=inst), pos, 0.24 * vel)
+            _place_add(buf, _synth_marimba_note(m_note, dur=step_sec * 2.1, style=inst), pos, 0.25 * vel)
             if s_in_bar in (0, 8) and section == 1:
-                _place_add(buf, _synth_marimba_note(m_note + 4, dur=step_sec * 1.8, style=inst), pos, 0.12 * vel)
+                _place_add(buf, _synth_marimba_note(m_note + 4, dur=step_sec * 1.8, style=inst), pos, 0.13 * vel)
+            if s_in_bar in (0, 4, 12) and bar == 3:
+                # High cheerful xylophone sparkle octave jump!
+                _place_add(buf, _synth_marimba_note(m_note + 12, dur=step_sec * 1.4, style="kalimba"), pos, 0.11 * vel)
 
     # Gentle fade in/out
     fi = min(int(0.18 * SR), n_samples // 4)
@@ -200,6 +203,34 @@ def synthesize_bgm(duration_sec: float, style: str = "funky_marimba", bpm: int =
     if peak > 0:
         buf = buf * (0.65 / peak)
     return buf
+
+
+def load_or_synthesize_bgm(duration_sec: float, style: str = "funky_marimba", bpm: int = 122, seed: int = 2026) -> np.ndarray:
+    """Load drop-in royalty-free music from `assets/bgm/` if present, else synthesize original procedural BGM."""
+    bgm_dir = Path(__file__).resolve().parent.parent / "assets" / "bgm"
+    if bgm_dir.exists():
+        tracks = sorted(
+            [p for p in bgm_dir.iterdir() if p.is_file() and p.suffix.lower() in {".mp3", ".wav", ".ogg", ".m4a"}]
+        )
+        if tracks:
+            chosen = tracks[seed % len(tracks)]
+            try:
+                raw = decode_audio_file(chosen, sr=SR)
+                if len(raw) > SR * 2:
+                    n_samples = int(math.ceil(duration_sec * SR))
+                    reps = max(1, math.ceil(n_samples / len(raw)))
+                    tiled = np.tile(raw, reps)[:n_samples].astype(np.float32)
+                    fi = min(int(0.25 * SR), len(tiled) // 6)
+                    fo = min(int(0.45 * SR), len(tiled) // 6)
+                    tiled[:fi] *= np.linspace(0.0, 1.0, fi, dtype=np.float32)
+                    tiled[-fo:] *= np.linspace(1.0, 0.0, fo, dtype=np.float32)
+                    pk = float(np.max(np.abs(tiled)))
+                    if pk > 0:
+                        tiled = tiled * (0.62 / pk)
+                    return tiled
+            except Exception:
+                pass
+    return synthesize_bgm(duration_sec=duration_sec, style=style, bpm=bpm, seed=seed)
 
 
 def make_sfx(kind: str, sr: int = SR) -> np.ndarray:
@@ -251,6 +282,63 @@ def make_sfx(kind: str, sr: int = SR) -> np.ndarray:
             note = _synth_marimba_note(midi, dur=0.45, style="tropical", sr=sr)
             _place_add(sig, note, off, 0.55)
         return sig
+    if kind == "boing":
+        # Playful bouncy cartoon spring!
+        n = int(0.36 * sr)
+        t = np.linspace(0, 0.36, n, dtype=np.float32)
+        freq = 180.0 + 260.0 * (1.0 - np.exp(-t * 9.0)) + 75.0 * np.sin(2 * np.pi * 24.0 * t) * np.exp(-t * 4.0)
+        phase = 2.0 * np.pi * np.cumsum(freq) / sr
+        return (np.sin(phase) * np.exp(-t * 5.2) * 0.68).astype(np.float32)
+    if kind == "slide_whistle_up":
+        n = int(0.32 * sr)
+        t = np.linspace(0, 0.32, n, dtype=np.float32)
+        freq = 480.0 * (2.6 ** (t / 0.32))
+        env = np.maximum(0.0, np.sin(np.pi * t / 0.32)) ** 0.6
+        return (np.sin(2.0 * np.pi * np.cumsum(freq) / sr) * env * 0.52).astype(np.float32)
+    if kind == "sparkle_harp":
+        n = int(0.65 * sr)
+        sig = np.zeros(n, dtype=np.float32)
+        for idx, midi in enumerate((72, 76, 79, 83, 84, 88, 91)):
+            off = int(idx * 0.055 * sr)
+            note = _synth_marimba_note(midi, dur=0.35, style="kalimba", sr=sr)
+            _place_add(sig, note, off, 0.36)
+        return sig
+    if kind == "pop_combo":
+        n = int(0.36 * sr)
+        sig = np.zeros(n, dtype=np.float32)
+        for idx, f0 in enumerate((320.0, 440.0, 620.0)):
+            off = int(idx * 0.09 * sr)
+            pn = int(0.08 * sr)
+            pt = np.linspace(0, 0.08, pn, dtype=np.float32)
+            fr = f0 + 480.0 * (pt / 0.08)
+            _place_add(sig, (np.sin(2 * np.pi * np.cumsum(fr) / sr) * np.exp(-pt * 36.0)).astype(np.float32), off, 0.6)
+        return sig
+    if kind == "drum_roll":
+        n = int(0.75 * sr)
+        sig = np.zeros(n, dtype=np.float32)
+        sn = _synth_snare(rng, sr=sr)
+        hits = 12
+        for i in range(hits):
+            off = int((i / hits) * 0.62 * sr)
+            gain = 0.20 + 0.45 * (i / hits)
+            _place_add(sig, sn, off, gain)
+        return sig
+    if kind == "cheer_applause":
+        # Warm upbeat celebratory shimmer + applause burst
+        n = int(0.95 * sr)
+        t = np.linspace(0, 0.95, n, dtype=np.float32)
+        noise = rng.standard_normal(n).astype(np.float32)
+        # Band-limit applause warmth via simple moving diff + smooth
+        clap_env = (0.65 + 0.35 * np.sin(2 * np.pi * 14.0 * t)) * (np.maximum(0.0, np.sin(np.pi * t / 0.95)) ** 0.7)
+        applause = np.convolve(noise, np.ones(12, dtype=np.float32) / 12.0, mode="same") * clap_env * 0.34
+        chime = make_sfx("sparkle_harp", sr=sr)
+        _place_add(applause, chime, 0, 0.85)
+        return applause.astype(np.float32)
+    if kind == "laser_zap":
+        n = int(0.24 * sr)
+        t = np.linspace(0, 0.24, n, dtype=np.float32)
+        freq = 1900.0 * np.exp(-t * 14.0) + 140.0
+        return (np.sin(2 * np.pi * np.cumsum(freq) / sr) * np.exp(-t * 9.0) * 0.58).astype(np.float32)
     # Default soft chime
     n = int(0.22 * sr)
     t = np.linspace(0, 0.22, n, dtype=np.float32)
@@ -287,14 +375,15 @@ def trim_tts_cleanly(wav: np.ndarray, sr: int = SR) -> tuple[np.ndarray, float]:
 
 def write_master_wav(samples: np.ndarray, out_wav: Path, sr: int = SR) -> None:
     """Normalize cleanly to broadcast loudness (~-14 LUFS equivalent RMS) and write 16-bit WAV."""
-    # Add subtle analog room tone (-54 dB) so silent gaps never hit robotic 0.0 digital floor
+    clean = np.nan_to_num(samples, nan=0.0, posinf=0.0, neginf=0.0).astype(np.float32)
     rng = np.random.default_rng(7712)
-    room = rng.standard_normal(len(samples)).astype(np.float32) * 0.0018
-    mix = samples + room
+    room = rng.standard_normal(len(clean)).astype(np.float32) * 0.0018
+    mix = clean + room
     rms = float(np.sqrt(np.mean(mix * mix)) + 1e-6)
-    target_rms = 0.175  # ~ -15 dBFS RMS ≈ -14 LUFS on punchy music+voice
+    target_rms = 0.175
     gain = min(3.2, target_rms / rms)
     mix = np.tanh(mix * gain * 0.92) * 0.94
+    mix = np.nan_to_num(mix, nan=0.0, posinf=0.0, neginf=0.0)
     pcm = (np.clip(mix, -0.99, 0.99) * 32767.0).astype(np.int16)
     with wave.open(str(out_wav), "wb") as wf:
         wf.setnchannels(1)
@@ -305,6 +394,7 @@ def write_master_wav(samples: np.ndarray, out_wav: Path, sr: int = SR) -> None:
 
 def extract_visual_audio_features(samples: np.ndarray, total_frames: int, fps: int = FPS, sr: int = SR) -> tuple[np.ndarray, np.ndarray]:
     """Compute per-frame (30fps) beat energy [0..1] and 24-band live FFT equalizer bars [0..1] for video visuals."""
+    samples = np.nan_to_num(samples, nan=0.0, posinf=0.0, neginf=0.0).astype(np.float32)
     spf = sr // fps
     energies = np.zeros(total_frames, dtype=np.float32)
     bands = np.zeros((total_frames, 24), dtype=np.float32)
