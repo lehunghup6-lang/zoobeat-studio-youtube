@@ -1069,5 +1069,68 @@
     },
     "top_speed_label": "37 mph",
     "emoji": "🐾"
+  },
+  {
+    "id": "narwhal",
+    "name": "Narwhal",
+    "scientific_name": "Monodon monoceros",
+    "habitat": "Wild Habitats",
+    "sound_word": "Wild Call",
+    "sound_query": "narwhal sound",
+    "direct_aeo_answer": "Narwhals are remarkable wild animals: The narwhal is a species of toothed whale native to the Arctic.",
+    "fun_fact": "The narwhal is a species of toothed whale native to the Arctic.",
+    "clue": "Rare wildlife star known in nature: The narwhal is a species of toothed whale native to the Arctic.",
+    "camouflage_clue": "Look closely to spot the Narwhal blending into its natural habitat.",
+    "stats": {
+      "speed": 67,
+      "volume": 69,
+      "cuteness": 75,
+      "stealth": 92,
+      "iq": 84
+    },
+    "top_speed_label": "36 mph",
+    "emoji": "🐾"
+  },
+  {
+    "id": "wombat",
+    "name": "Wombat",
+    "scientific_name": "Vombatus ursinus",
+    "habitat": "Wild Habitats",
+    "sound_word": "Wild Call",
+    "sound_query": "wombat sound",
+    "direct_aeo_answer": "Wombats are remarkable wild animals: Wombats are short-legged, muscular quadrupedal marsupials of the family Vombatidae that are native to Australia.",
+    "fun_fact": "Wombats are short-legged, muscular quadrupedal marsupials of the family Vombatidae that are native to Australia.",
+    "clue": "Rare wildlife star known in nature: Wombats are short-legged, muscular quadrupedal marsupials of the family Vombat",
+    "camouflage_clue": "Look closely to spot the Wombat blending into its natural habitat.",
+    "stats": {
+      "speed": 61,
+      "volume": 57,
+      "cuteness": 82,
+      "stealth": 75,
+      "iq": 89
+    },
+    "top_speed_label": "35 mph",
+    "emoji": "🐾"
+  },
+  {
+    "id": "platypus",
+    "name": "Platypus",
+    "scientific_name": "Ornithorhynchus anatinus",
+    "habitat": "Wild Habitats",
+    "sound_word": "Wild Call",
+    "sound_query": "platypus sound",
+    "direct_aeo_answer": "Platypuss are remarkable wild animals: The platypus, sometimes referred to as the duck-billed platypus, is a semiaquatic, egg-laying mammal endemic to eastern Australia, including Tasmania.",
+    "fun_fact": "The platypus, sometimes referred to as the duck-billed platypus, is a semiaquatic, egg-laying mammal endemic to eastern Australia, including Tasmania.",
+    "clue": "Rare wildlife star known in nature: The platypus, sometimes referred to as the duck-billed platypus, is a semiaqua",
+    "camouflage_clue": "Look closely to spot the Platypus blending into its natural habitat.",
+    "stats": {
+      "speed": 86,
+      "volume": 45,
+      "cuteness": 94,
+      "stealth": 93,
+      "iq": 87
+    },
+    "top_speed_label": "32 mph",
+    "emoji": "🐾"
   }
 ]

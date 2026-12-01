@@ -902,5 +902,683 @@
     "shock_hook": "12 REAL SOUNDS!",
     "status": "scraped",
     "scraped_at": "2026-12-01T10:17:18.917099+00:00"
+  },
+  {
+    "episode_key": "8920f61451bf13b4",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "beluga_whale",
+      "african_lion",
+      "harbor_seal"
+    ],
+    "animal_names": [
+      "Beluga Whale",
+      "African Lion",
+      "Harbor Seal"
+    ],
+    "draft_title": "99% Fail This Real Animal Sound Test! (Beluga Whale?) #Shorts",
+    "shock_hook": "99% FAIL THIS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "e0f9af837c062c1c",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "hippopotamus",
+      "emperor_penguin",
+      "golden_retriever"
+    ],
+    "animal_names": [
+      "Hippopotamus",
+      "Emperor Penguin",
+      "Golden Retriever"
+    ],
+    "draft_title": "99% Fail This Real Animal Sound Test! (Hippopotamus?) #Shorts",
+    "shock_hook": "99% FAIL THIS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "b4277a1913ef15e1",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "domestic_cat",
+      "spotted_hyena",
+      "african_lion"
+    ],
+    "animal_names": [
+      "Orange Tabby Cat",
+      "Spotted Hyena",
+      "African Lion"
+    ],
+    "draft_title": "99% Fail This Real Animal Sound Test! (Orange Tabby Cat?) #Shorts",
+    "shock_hook": "99% FAIL THIS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "e58450da7a0a65ab",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "african_grey_parrot",
+      "orca",
+      "bottlenose_dolphin"
+    ],
+    "animal_names": [
+      "African Grey Parrot",
+      "Orca Whale",
+      "Bottlenose Dolphin"
+    ],
+    "draft_title": "99% Fail This Real Animal Sound Test! (African Grey Parrot?) #Shorts",
+    "shock_hook": "99% FAIL THIS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "99c394ad7f4a1106",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "ring_tailed_lemur",
+      "great_horned_owl",
+      "grizzly_bear"
+    ],
+    "animal_names": [
+      "Ring-Tailed Lemur",
+      "Great Horned Owl",
+      "Brown Bear"
+    ],
+    "draft_title": "99% Fail This Real Animal Sound Test! (Ring-Tailed Lemur?) #Shorts",
+    "shock_hook": "99% FAIL THIS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "c90e515c5d9fd801",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "beluga_whale",
+      "siberian_husky",
+      "emperor_penguin"
+    ],
+    "animal_names": [
+      "Beluga Whale",
+      "Siberian Husky",
+      "Emperor Penguin"
+    ],
+    "draft_title": "99% Fail This Real Animal Sound Test! (Beluga Whale?) #Shorts",
+    "shock_hook": "99% FAIL THIS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "3b24606295988f42",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "hedgehog",
+      "shoebill",
+      "koala",
+      "atlantic_puffin"
+    ],
+    "animal_names": [
+      "European Hedgehog",
+      "Shoebill",
+      "Koala",
+      "Atlantic Puffin"
+    ],
+    "draft_title": "Wait For European Hedgehog On This Beat Drop! #Shorts",
+    "shock_hook": "WAIT FOR DROP!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "df7422abb92958c8",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "american_flamingo",
+      "shoebill",
+      "african_grey_parrot",
+      "peacock"
+    ],
+    "animal_names": [
+      "American Flamingo",
+      "Shoebill",
+      "African Grey Parrot",
+      "Indian Peacock"
+    ],
+    "draft_title": "Wait For American Flamingo On This Beat Drop! #Shorts",
+    "shock_hook": "WAIT FOR DROP!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "21f997c3a8cee023",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "tree_frog",
+      "narwhal",
+      "ring_tailed_lemur",
+      "bald_eagle"
+    ],
+    "animal_names": [
+      "Red-Eyed Tree Frog",
+      "Narwhal",
+      "Ring-Tailed Lemur",
+      "Bald Eagle"
+    ],
+    "draft_title": "Wait For Red-Eyed Tree Frog On This Beat Drop! #Shorts",
+    "shock_hook": "WAIT FOR DROP!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "f94de403e70df859",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "giraffe",
+      "hummingbird",
+      "orca",
+      "humpback_whale"
+    ],
+    "animal_names": [
+      "Giraffe",
+      "Ruby-Throated Hummingbird",
+      "Orca Whale",
+      "Humpback Whale"
+    ],
+    "draft_title": "Wait For Giraffe On This Beat Drop! #Shorts",
+    "shock_hook": "WAIT FOR DROP!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "87903d69aa31c438",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "quokka",
+      "red_kangaroo",
+      "golden_retriever",
+      "peacock"
+    ],
+    "animal_names": [
+      "Quokka",
+      "Red Kangaroo",
+      "Golden Retriever",
+      "Indian Peacock"
+    ],
+    "draft_title": "Wait For Quokka On This Beat Drop! #Shorts",
+    "shock_hook": "WAIT FOR DROP!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "6ab32288461372af",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "grizzly_bear",
+      "sloth",
+      "golden_retriever",
+      "giraffe"
+    ],
+    "animal_names": [
+      "Brown Bear",
+      "Three-Toed Sloth",
+      "Golden Retriever",
+      "Giraffe"
+    ],
+    "draft_title": "Wait For Brown Bear On This Beat Drop! #Shorts",
+    "shock_hook": "WAIT FOR DROP!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "e15075c0b108bc34",
+    "format": "short",
+    "pillar": "showdown",
+    "animal_ids": [
+      "quokka",
+      "hippopotamus"
+    ],
+    "animal_names": [
+      "Quokka",
+      "Hippopotamus"
+    ],
+    "draft_title": "Quokka vs Hippopotamus: Who Wins? #Shorts",
+    "shock_hook": "QUOKKA VS HIPPOPOTAMUS",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "1685740eb90004c2",
+    "format": "short",
+    "pillar": "showdown",
+    "animal_ids": [
+      "cheetah",
+      "snow_leopard"
+    ],
+    "animal_names": [
+      "Cheetah",
+      "Snow Leopard"
+    ],
+    "draft_title": "Cheetah vs Snow Leopard: Who Wins? #Shorts",
+    "shock_hook": "CHEETAH VS LEOPARD",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "a486e3f0d5f492fc",
+    "format": "short",
+    "pillar": "showdown",
+    "animal_ids": [
+      "atlantic_puffin",
+      "red_panda"
+    ],
+    "animal_names": [
+      "Atlantic Puffin",
+      "Red Panda"
+    ],
+    "draft_title": "Atlantic Puffin vs Red Panda: Who Wins? #Shorts",
+    "shock_hook": "PUFFIN VS PANDA",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "31b8c8983c92eeab",
+    "format": "short",
+    "pillar": "showdown",
+    "animal_ids": [
+      "siberian_husky",
+      "grizzly_bear"
+    ],
+    "animal_names": [
+      "Siberian Husky",
+      "Brown Bear"
+    ],
+    "draft_title": "Siberian Husky vs Brown Bear: Who Wins? #Shorts",
+    "shock_hook": "HUSKY VS BEAR",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "d35387bb2d4773d8",
+    "format": "short",
+    "pillar": "showdown",
+    "animal_ids": [
+      "caracal",
+      "giant_panda"
+    ],
+    "animal_names": [
+      "Caracal",
+      "Giant Panda"
+    ],
+    "draft_title": "Caracal vs Giant Panda: Who Wins? #Shorts",
+    "shock_hook": "CARACAL VS PANDA",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "2eb78c1f4f4fe490",
+    "format": "short",
+    "pillar": "showdown",
+    "animal_ids": [
+      "ring_tailed_lemur",
+      "giraffe"
+    ],
+    "animal_names": [
+      "Ring-Tailed Lemur",
+      "Giraffe"
+    ],
+    "draft_title": "Ring-Tailed Lemur vs Giraffe: Who Wins? #Shorts",
+    "shock_hook": "LEMUR VS GIRAFFE",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "2a16b581a8c295d6",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "gray_wolf",
+      "hedgehog",
+      "chameleon"
+    ],
+    "animal_names": [
+      "Gray Wolf",
+      "European Hedgehog",
+      "Veiled Chameleon"
+    ],
+    "draft_title": "Can You Spot All 3 Hidden Animals? (Gray Wolf) #Shorts",
+    "shock_hook": "SPOT ALL 3!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "c85cf5b375b77658",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "gray_wolf",
+      "bald_eagle",
+      "octopus"
+    ],
+    "animal_names": [
+      "Gray Wolf",
+      "Bald Eagle",
+      "Common Octopus"
+    ],
+    "draft_title": "Can You Spot All 3 Hidden Animals? (Gray Wolf) #Shorts",
+    "shock_hook": "SPOT ALL 3!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "f4948688689997a6",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "caracal",
+      "bengal_tiger",
+      "chameleon"
+    ],
+    "animal_names": [
+      "Caracal",
+      "Bengal Tiger",
+      "Veiled Chameleon"
+    ],
+    "draft_title": "Can You Spot All 3 Hidden Animals? (Caracal) #Shorts",
+    "shock_hook": "SPOT ALL 3!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "0ce5c6e185e5a855",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "octopus",
+      "shoebill",
+      "green_sea_turtle"
+    ],
+    "animal_names": [
+      "Common Octopus",
+      "Shoebill",
+      "Green Sea Turtle"
+    ],
+    "draft_title": "Can You Spot All 3 Hidden Animals? (Common Octopus) #Shorts",
+    "shock_hook": "SPOT ALL 3!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "bb90cf1d475f62e6",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "cheetah",
+      "arctic_fox",
+      "harbor_seal"
+    ],
+    "animal_names": [
+      "Cheetah",
+      "Arctic Fox",
+      "Harbor Seal"
+    ],
+    "draft_title": "Can You Spot All 3 Hidden Animals? (Cheetah) #Shorts",
+    "shock_hook": "SPOT ALL 3!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "40cbcc21e701946f",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "green_sea_turtle",
+      "sloth",
+      "shoebill"
+    ],
+    "animal_names": [
+      "Green Sea Turtle",
+      "Three-Toed Sloth",
+      "Shoebill"
+    ],
+    "draft_title": "Can You Spot All 3 Hidden Animals? (Green Sea Turtle) #Shorts",
+    "shock_hook": "SPOT ALL 3!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "a008c286dd33cb3e",
+    "format": "long",
+    "pillar": "mega_mix",
+    "animal_ids": [
+      "orca",
+      "gray_wolf",
+      "spotted_hyena",
+      "peacock",
+      "bottlenose_dolphin",
+      "african_elephant",
+      "kookaburra",
+      "african_lion",
+      "american_flamingo",
+      "siberian_husky",
+      "domestic_cat",
+      "grizzly_bear"
+    ],
+    "animal_names": [
+      "Orca Whale",
+      "Gray Wolf",
+      "Spotted Hyena",
+      "Indian Peacock",
+      "Bottlenose Dolphin",
+      "African Elephant",
+      "Laughing Kookaburra",
+      "African Lion",
+      "American Flamingo",
+      "Siberian Husky",
+      "Orange Tabby Cat",
+      "Brown Bear"
+    ],
+    "draft_title": "Guess All 12 REAL Animal Sounds! (Only 1% Score 12/12)",
+    "shock_hook": "12 REAL SOUNDS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "525aeb9547a4252f",
+    "format": "long",
+    "pillar": "mega_mix",
+    "animal_ids": [
+      "emperor_penguin",
+      "african_elephant",
+      "hippopotamus",
+      "orca",
+      "tree_frog",
+      "siberian_husky",
+      "bengal_tiger",
+      "domestic_cat",
+      "humpback_whale",
+      "scarlet_macaw",
+      "african_grey_parrot",
+      "bottlenose_dolphin"
+    ],
+    "animal_names": [
+      "Emperor Penguin",
+      "African Elephant",
+      "Hippopotamus",
+      "Orca Whale",
+      "Red-Eyed Tree Frog",
+      "Siberian Husky",
+      "Bengal Tiger",
+      "Orange Tabby Cat",
+      "Humpback Whale",
+      "Scarlet Macaw",
+      "African Grey Parrot",
+      "Bottlenose Dolphin"
+    ],
+    "draft_title": "Guess All 12 REAL Animal Sounds! (Only 1% Score 12/12)",
+    "shock_hook": "12 REAL SOUNDS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "a8ff34daa3feab21",
+    "format": "long",
+    "pillar": "mega_mix",
+    "animal_ids": [
+      "toucan",
+      "scarlet_macaw",
+      "peacock",
+      "ring_tailed_lemur",
+      "african_lion",
+      "orca",
+      "bottlenose_dolphin",
+      "grizzly_bear",
+      "gray_wolf",
+      "spotted_hyena",
+      "american_flamingo",
+      "golden_retriever"
+    ],
+    "animal_names": [
+      "Toco Toucan",
+      "Scarlet Macaw",
+      "Indian Peacock",
+      "Ring-Tailed Lemur",
+      "African Lion",
+      "Orca Whale",
+      "Bottlenose Dolphin",
+      "Brown Bear",
+      "Gray Wolf",
+      "Spotted Hyena",
+      "American Flamingo",
+      "Golden Retriever"
+    ],
+    "draft_title": "Guess All 12 REAL Animal Sounds! (Only 1% Score 12/12)",
+    "shock_hook": "12 REAL SOUNDS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "26670a8c9a747b0b",
+    "format": "long",
+    "pillar": "mega_mix",
+    "animal_ids": [
+      "tree_frog",
+      "domestic_cat",
+      "african_lion",
+      "scarlet_macaw",
+      "beluga_whale",
+      "african_elephant",
+      "orca",
+      "gray_wolf",
+      "peacock",
+      "siberian_husky",
+      "harbor_seal",
+      "humpback_whale"
+    ],
+    "animal_names": [
+      "Red-Eyed Tree Frog",
+      "Orange Tabby Cat",
+      "African Lion",
+      "Scarlet Macaw",
+      "Beluga Whale",
+      "African Elephant",
+      "Orca Whale",
+      "Gray Wolf",
+      "Indian Peacock",
+      "Siberian Husky",
+      "Harbor Seal",
+      "Humpback Whale"
+    ],
+    "draft_title": "Guess All 12 REAL Animal Sounds! (Only 1% Score 12/12)",
+    "shock_hook": "12 REAL SOUNDS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "ba2c2b2864224d38",
+    "format": "long",
+    "pillar": "mega_mix",
+    "animal_ids": [
+      "grizzly_bear",
+      "african_grey_parrot",
+      "toucan",
+      "humpback_whale",
+      "siberian_husky",
+      "kookaburra",
+      "african_lion",
+      "domestic_cat",
+      "great_horned_owl",
+      "emperor_penguin",
+      "american_flamingo",
+      "tree_frog"
+    ],
+    "animal_names": [
+      "Brown Bear",
+      "African Grey Parrot",
+      "Toco Toucan",
+      "Humpback Whale",
+      "Siberian Husky",
+      "Laughing Kookaburra",
+      "African Lion",
+      "Orange Tabby Cat",
+      "Great Horned Owl",
+      "Emperor Penguin",
+      "American Flamingo",
+      "Red-Eyed Tree Frog"
+    ],
+    "draft_title": "Guess All 12 REAL Animal Sounds! (Only 1% Score 12/12)",
+    "shock_hook": "12 REAL SOUNDS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
+  },
+  {
+    "episode_key": "2d8a0e0574a8efa9",
+    "format": "long",
+    "pillar": "mega_mix",
+    "animal_ids": [
+      "scarlet_macaw",
+      "kookaburra",
+      "golden_retriever",
+      "african_elephant",
+      "harbor_seal",
+      "domestic_cat",
+      "beluga_whale",
+      "humpback_whale",
+      "bengal_tiger",
+      "orca",
+      "african_grey_parrot",
+      "bald_eagle"
+    ],
+    "animal_names": [
+      "Scarlet Macaw",
+      "Laughing Kookaburra",
+      "Golden Retriever",
+      "African Elephant",
+      "Harbor Seal",
+      "Orange Tabby Cat",
+      "Beluga Whale",
+      "Humpback Whale",
+      "Bengal Tiger",
+      "Orca Whale",
+      "African Grey Parrot",
+      "Bald Eagle"
+    ],
+    "draft_title": "Guess All 12 REAL Animal Sounds! (Only 1% Score 12/12)",
+    "shock_hook": "12 REAL SOUNDS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T10:48:06.811217+00:00"
   }
 ]
