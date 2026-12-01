@@ -71,7 +71,15 @@ jobs:
         run: |
           RAW_SLOT="${{ github.event.inputs.slot || 'auto' }}"
           RAW_FMT="${{ github.event.inputs.format || 'auto' }}"
-          RAW_WARMUP="${{ github.event.inputs.warmup_stage || vars.ZOOBEAT_WARMUP_STAGE || 'auto' }}"
+          INPUT_WARMUP="${{ github.event.inputs.warmup_stage }}"
+          VAR_WARMUP="${{ vars.ZOOBEAT_WARMUP_STAGE }}"
+          if [ -n "$INPUT_WARMUP" ] && [ "$INPUT_WARMUP" != "auto" ]; then
+            RAW_WARMUP="$INPUT_WARMUP"
+          elif [ -n "$VAR_WARMUP" ]; then
+            RAW_WARMUP="$VAR_WARMUP"
+          else
+            RAW_WARMUP="auto"
+          fi
           RAW_MODE="${{ github.event.inputs.mode || 'public' }}"
           CRON_EXPR="${{ github.event.schedule }}"
           UTC_H=$((10#$(date -u +%H)))
