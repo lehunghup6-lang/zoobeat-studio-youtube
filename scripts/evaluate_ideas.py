@@ -137,7 +137,7 @@ def _gemini_polish_batch(ideas: list[dict[str, Any]]) -> dict[str, dict[str, str
         "(Global English, General Audience family-friendly — STRICTLY NEVER use words: kids, baby, toddler, preschool, nursery). "
         "For each item below, craft:\n"
         "  - `title`: hyper-clickable SEO+AEO YouTube title (<= 66 chars; end with '#Shorts' ONLY if format=='short')\n"
-        "  - `thumb_hook`: 2 to 3 ULTRA-SHORT SHOCKING ALL-CAPS words for giant mobile thumbnail text (max 15 chars, e.g. '99% FAIL!', 'REAL VOICE?!', 'WHO WINS?', 'IMPOSSIBLE!', 'HIDDEN BEAST!')\n"
+        "  - `thumb_hook`: 2 to 3 ULTRA-SIMPLE Grade-3 English shock words for giant mobile thumbnail text (ALL-CAPS, <= 14 chars, understood in 0.2s — e.g. '99% FAIL!', 'REAL VOICE?!', 'WAIT FOR #3!', 'WHO WINS?!', '99% MISS IT!', 'NO WAY!!', 'IMPOSSIBLE!'). NEVER use fancy words like MIMIC, ODYSSEY, SYMPHONY, TRIVIA.\n"
         "Return strict JSON mapping each `key` to `{title, thumb_hook}`.\n"
         f"Items: {json.dumps(brief_list)}"
     )

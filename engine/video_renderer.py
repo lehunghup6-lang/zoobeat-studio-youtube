@@ -528,7 +528,7 @@ def render_episode_video(
     if is_short and cover_path and cover_path.exists():
         cov_im = Image.open(cover_path).convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
         cover_bytes = cov_im.tobytes()
-        cover_frames = 10
+        cover_frames = 18  # 0.60s @ 30fps — effortless mobile Shorts thumbnail picking at 0:00!
 
     total_duration = sum(float(sc["duration_sec"]) for sc in scenes)
     total_frames = max(1, int(round(total_duration * FPS)))

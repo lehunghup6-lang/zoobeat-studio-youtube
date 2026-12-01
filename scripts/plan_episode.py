@@ -59,6 +59,36 @@ EPISODE_THEMES = (
     "Savanna Showstoppers",
 )
 
+PILLAR_THUMB_BAITS = {
+    "sound_quiz": [
+        ("99% FAIL!", "GUESS ALL 3 ANIMALS!"),
+        ("REAL VOICE?!", "WAIT FOR ANIMAL #3!"),
+        ("WAIT FOR #3!", "ONLY 1% SCORE 3/3!"),
+        ("NO WAY!!", "CAN YOU GUESS THIS SOUND?"),
+    ],
+    "animal_beats": [
+        ("WAIT FOR IT!", "INSANE ANIMAL BEAT!"),
+        ("VOLUME UP!", "WILD ANIMAL BEAT DROP!"),
+        ("IMPOSSIBLE!", "TRY NOT TO GROOVE!"),
+        ("NO WAY!!", "THIS ANIMAL HIT THE BEAT!"),
+    ],
+    "showdown": [
+        ("WHO WINS?!", "{A} VS {B}!"),
+        ("99% PICK WRONG!", "{A} OR {B}?"),
+        ("NO WAY!!", "{A} VS {B} FIGHT!"),
+    ],
+    "hidden_spot": [
+        ("99% MISS IT!", "SPOT IT IN 3 SECONDS!"),
+        ("FIND IT!!", "CAN YOUR EYES SPOT ALL 3?"),
+        ("IMPOSSIBLE!", "WHERE IS THE ANIMAL?!"),
+    ],
+    "mega_mix": [
+        ("99% FAIL!", "{N} REAL ANIMAL SOUNDS!"),
+        ("IMPOSSIBLE!", "CAN YOU SCORE {N}/{N}?"),
+        ("WAIT FOR #12!", "GUESS ALL {N} REAL VOICES!"),
+    ],
+}
+
 AI_CLICHE_BANLIST = (
     "delve", "tapestry", "unravel", "testament", "embark on a journey",
     "in the realm of", "let's dive in", "buckle up", "picture this",
@@ -265,8 +295,8 @@ def _build_short_plan(pillar: str, animals: list[dict[str, Any]], catalog: list[
             "sfx": "fanfare",
         })
         base_title = f"99% Fail This Real Animal Sound Test! ({a1['name']}?) #Shorts"
-        cover_headline = "99% FAIL THIS!"
-        cover_badge = "REAL SOUND QUIZ"
+        bait_pair = PILLAR_THUMB_BAITS["sound_quiz"][sum(ord(c) for c in a1["id"]) % len(PILLAR_THUMB_BAITS["sound_quiz"])]
+        cover_headline, cover_badge = bait_pair
 
     elif pillar == "animal_beats":
         # 4 animals grooving to an infectious original rhythm + surprising sound/fact payoff (~28-35s)
@@ -316,8 +346,8 @@ def _build_short_plan(pillar: str, animals: list[dict[str, Any]], catalog: list[
             "sfx": "fanfare",
         })
         base_title = f"{animals[0]['name']} & {animals[1]['name']} Hit The Beat! Wild Animal Remix #Shorts"
-        cover_headline = "ANIMAL BEAT DROP!"
-        cover_badge = "VOLUME UP"
+        bait_pair = PILLAR_THUMB_BAITS["animal_beats"][sum(ord(c) for c in animals[0]["id"]) % len(PILLAR_THUMB_BAITS["animal_beats"])]
+        cover_headline, cover_badge = bait_pair
 
     elif pillar == "showdown":
         a, b = animals[0], animals[1]
@@ -387,8 +417,11 @@ def _build_short_plan(pillar: str, animals: list[dict[str, Any]], catalog: list[
             "sfx": "cheer_applause",
         })
         base_title = f"{a['name']} vs {b['name']}: Who Wins This Wild Showdown? #Shorts"
-        cover_headline = f"WHO WINS?!"
-        cover_badge = "WILD SHOWDOWN"
+        short_a = a["name"].split()[-1].upper()
+        short_b = b["name"].split()[-1].upper()
+        raw_hl, raw_sb = PILLAR_THUMB_BAITS["showdown"][sum(ord(c) for c in a["id"]) % len(PILLAR_THUMB_BAITS["showdown"])]
+        cover_headline = raw_hl
+        cover_badge = raw_sb.format(A=short_a, B=short_b)
 
     else:  # hidden_spot
         a1, a2, a3 = animals[0], animals[1], animals[2]
@@ -449,8 +482,8 @@ def _build_short_plan(pillar: str, animals: list[dict[str, Any]], catalog: list[
             "sfx": "fanfare",
         })
         base_title = f"Spot The Hidden Animal! ({a1['name']} Camouflage Challenge) #Shorts"
-        cover_headline = "SPOT THE ANIMAL!"
-        cover_badge = "CAMOUFLAGE TEST"
+        bait_pair = PILLAR_THUMB_BAITS["hidden_spot"][sum(ord(c) for c in a1["id"]) % len(PILLAR_THUMB_BAITS["hidden_spot"])]
+        cover_headline, cover_badge = bait_pair
 
     return {
         "base_title": base_title,
@@ -595,10 +628,11 @@ def _build_long_plan(animals: list[dict[str, Any]], episode_num: int, catalog: l
 
     featured_names = ", ".join(a["name"] for a in ordered_animals[:3])
     base_title = f"99% Fail This {n_rounds}-Sound REAL Animal Quiz! ({featured_names})"
+    raw_hl, raw_sb = PILLAR_THUMB_BAITS["mega_mix"][episode_num % len(PILLAR_THUMB_BAITS["mega_mix"])]
     return {
         "base_title": base_title,
-        "cover_headline": "99% FAIL THIS!",
-        "cover_badge": f"{n_rounds} REAL SOUNDS",
+        "cover_headline": raw_hl,
+        "cover_badge": raw_sb.format(N=n_rounds),
         "scenes": scenes,
     }
 
@@ -749,6 +783,7 @@ def plan_episode(
 
     title = (chosen_idea.get("polished_title") if chosen_idea else None) or draft["base_title"]
     cover_headline = (chosen_idea.get("shock_hook") if chosen_idea else None) or draft["cover_headline"]
+    cover_badge = draft["cover_badge"]
     ep_theme = EPISODE_THEMES[(ep_num + seed) % len(EPISODE_THEMES)]
 
     # Single-call Gemini Script, Fact & SEO/AEO Polish (anti-repetition across 365 days!)
@@ -760,7 +795,8 @@ def plan_episode(
         f"Animals: {json.dumps(animal_briefs)}. Current draft title: '{title}'. "
         "Return strict JSON with keys:\n"
         "- `title`: curiosity-driven natural English title (<= 68 chars, end with '#Shorts' ONLY if format is SHORT)\n"
-        "- `cover_headline`: 2-3 ALL-CAPS punchy words for giant thumbnail text (<= 16 chars)\n"
+        "- `cover_headline`: 2-3 ULTRA-SIMPLE Grade-3 English shock/ego-bait words (ALL-CAPS, <= 14 chars) understood in 0.2s — examples ONLY like: '99% FAIL!', 'REAL VOICE?!', 'WAIT FOR #3!', 'WHO WINS?!', '99% MISS IT!', 'NO WAY!!', 'IMPOSSIBLE!'. STRICTLY FORBID fancy/abstract words like MIMIC, ODYSSEY, SYMPHONY, TRIVIA, SONIC.\n"
+        "- `cover_sub_bait`: 3-5 super-clear words explaining the exact challenge (ALL-CAPS, <= 24 chars) — examples: 'GUESS ALL 3 ANIMALS!', 'LION VS SHARK FIGHT!', 'SPOT IT IN 3 SECONDS!', 'WAIT FOR THE DROP!', '12 REAL ANIMAL SOUNDS'.\n"
         "- `pinned_comment`: 1 short playful interactive question (<= 140 chars)\n"
         "- `hook_narration`: fresh energetic opening line matching the Theme Angle (<= 20 spoken words, no clichés)\n"
         "- `outro_narration`: fresh upbeat CTA asking viewers their score/favorite animal (<= 22 spoken words)\n"
@@ -768,6 +804,7 @@ def plan_episode(
         "NEVER use AI clichés like delve, tapestry, buckle up, mind-blowing journey, did you know."
     )
     gem = _call_gemini_json(gem_prompt, timeout=28)
+    fancy_ban = ("mimic", "odyssey", "symphony", "trivia", "sonic", "enigma", "chronicle")
     if gem:
         cand_t = _strip_ai_cliches(str(gem.get("title", ""))).strip()
         if 24 <= len(cand_t) <= 82:
@@ -777,8 +814,19 @@ def plan_episode(
                 cand_t = re.sub(r"#shorts\b", "", cand_t, flags=re.IGNORECASE).strip()
             title = cand_t
         cand_hl = _strip_ai_cliches(str(gem.get("cover_headline", ""))).strip()
-        if 4 <= len(cand_hl) <= 28:
+        if (
+            4 <= len(cand_hl) <= 18
+            and len(cand_hl.split()) <= 4
+            and not any(fw in cand_hl.lower() for fw in fancy_ban)
+        ):
             cover_headline = cand_hl.upper()
+        cand_sb = _strip_ai_cliches(str(gem.get("cover_sub_bait", ""))).strip()
+        if (
+            6 <= len(cand_sb) <= 28
+            and len(cand_sb.split()) <= 6
+            and not any(fw in cand_sb.lower() for fw in fancy_ban)
+        ):
+            cover_badge = cand_sb.upper()
 
         hook_n = _strip_ai_cliches(str(gem.get("hook_narration", ""))).strip()
         outro_n = _strip_ai_cliches(str(gem.get("outro_narration", ""))).strip()
@@ -832,7 +880,7 @@ def plan_episode(
         "playlist_title": PILLAR_PLAYLISTS[pillar],
         "title": title,
         "cover_headline": cover_headline,
-        "cover_badge": draft["cover_badge"],
+        "cover_badge": cover_badge,
         "description": description,
         "tags": tags,
         "pinned_comment": pinned_comment,
