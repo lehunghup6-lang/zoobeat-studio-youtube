@@ -1,0 +1,329 @@
+"""Script 02 — Real Media Fetcher, Audio Master Clock (TTS + Real Animal Calls + Original BGM),
+SRT Subtitles (SEO/AEO), Cover/Thumbnail & 30fps Video Production.
+
+Audio is the Master Clock:
+  1. Fetch 100% REAL HD animal photography (iNaturalist -> Openverse -> Wikimedia) & authentic animal sounds.
+  2. Synthesize upbeat short English narration via edge-tts (rotated natural voices with WordBoundary timing).
+  3. Build exact scene timelines around voice + real animal sound windows + SFX + original beat BGM with smooth ducking.
+  4. Generate accurate YouTube Chapters (for Long) & clean `captions_en.srt` (for YouTube/Google AEO indexing).
+  5. Render high-CTR Cover/Thumbnail + 30fps broadcast MP4.
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+import edge_tts
+import numpy as np
+
+from config.settings import VOICE_POOL
+from engine.media_fetcher import fetch_animal_photos, fetch_real_animal_sound
+from engine.music_engine import (
+    FPS,
+    SR,
+    _place_add,
+    decode_audio_file,
+    extract_visual_audio_features,
+    make_sfx,
+    synthesize_bgm,
+    trim_tts_cleanly,
+    write_master_wav,
+)
+from engine.thumbnail_maker import generate_landscape_thumbnail, generate_vertical_cover
+from engine.video_renderer import render_episode_video
+from scripts.plan_episode import build_seo_aeo_description
+from storage.store import upsert_video_record
+
+
+async def _synth_tts_with_words(text: str, voice_cfg: dict[str, str], out_mp3: Path) -> list[dict[str, Any]]:
+    clean = re.sub(r"[\x00-\x1f\x7f]+", " ", (text or "")).strip()
+    if not clean:
+        return []
+    fallbacks = [
+        (voice_cfg["voice"], voice_cfg["rate"], voice_cfg["pitch"]),
+        ("en-US-JennyNeural", "+10%", "+0Hz"),
+        ("en-US-GuyNeural", "+10%", "+0Hz"),
+        ("en-US-AriaNeural", "+9%", "+0Hz"),
+    ]
+    last_err: Exception | None = None
+    for v, r, p in fallbacks:
+        try:
+            comm = edge_tts.Communicate(text=clean, voice=v, rate=r, pitch=p, boundary="WordBoundary")
+            words: list[dict[str, Any]] = []
+            size = 0
+            with open(out_mp3, "wb") as fh:
+                async for chunk in comm.stream():
+                    ctype = chunk.get("type")
+                    if ctype == "audio":
+                        data = chunk["data"]
+                        fh.write(data)
+                        size += len(data)
+                    elif ctype == "WordBoundary":
+                        st = chunk["offset"] / 10_000_000.0
+                        du = chunk["duration"] / 10_000_000.0
+                        words.append({"word": chunk["text"], "start": st, "end": st + du})
+            if size > 600:
+                return words
+        except Exception as exc:
+            last_err = exc
+            await asyncio.sleep(0.8)
+    raise RuntimeError(f"TTS failed after fallbacks: {last_err}")
+
+
+def _fmt_srt_time(sec: float) -> str:
+    ms = int(round(max(0.0, sec) * 1000))
+    hh = ms // 3_600_000
+    mm = (ms % 3_600_000) // 60_000
+    ss = (ms % 60_000) // 1000
+    rem = ms % 1000
+    return f"{hh:02d}:{mm:02d}:{ss:02d},{rem:03d}"
+
+
+def _fmt_chapter_time(sec: float) -> str:
+    s = int(max(0, round(sec)))
+    return f"{s // 60:02d}:{s % 60:02d}"
+
+
+def produce_job(job_dir: Path) -> Path:
+    plan_path = job_dir / "plan.json"
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    fmt = plan["format"]
+    pillar = plan["pillar"]
+    theme = plan["theme"]
+    animals_by_id = {a["id"]: a for a in plan["animals"]}
+    seed_int = int(hashlib.md5(plan["job_id"].encode()).hexdigest()[:8], 16)
+
+    media_dir = job_dir / "media"
+    audio_dir = job_dir / "audio"
+    media_dir.mkdir(exist_ok=True)
+    audio_dir.mkdir(exist_ok=True)
+
+    # 1. Fetch 100% REAL HD Animal Photography & Authentic Field Audio
+    animal_photos: dict[str, list[Path]] = {}
+    animal_sounds: dict[str, Path | None] = {}
+    for idx, an in enumerate(plan["animals"]):
+        aid = an["id"]
+        photos = fetch_animal_photos(an, count=2, variant_seed=seed_int + idx)
+        if not photos:
+            raise RuntimeError(f"Could not fetch real CC0/CC-BY photo for {an['name']} ({an['scientific_name']})")
+        animal_photos[aid] = photos
+        snd = fetch_real_animal_sound(an, target_sec=2.9)
+        animal_sounds[aid] = snd
+        print(f"[02_media] {an['name']}: {len(photos)} real HD photo(s) | real audio={'YES' if snd else 'BGM-only'}", flush=True)
+
+    # 2. Audio Master Clock: TTS + Real Animal Audio + SFX timeline per scene
+    voice_cfg = VOICE_POOL[seed_int % len(VOICE_POOL)]
+    scenes = plan["scenes"]
+    scene_audio_events: list[dict[str, Any]] = []
+    srt_entries: list[tuple[float, float, str]] = []
+    chapters: list[tuple[str, str]] = []
+
+    cursor_sec = 0.0
+    for idx, sc in enumerate(scenes):
+        aid = sc.get("animal_id", plan["animals"][0]["id"])
+        photos = animal_photos.get(aid, [])
+        sc["photo_path"] = str(photos[0]) if photos else ""
+        if len(photos) > 1:
+            sc["photo_path_2"] = str(photos[1])
+        if sc.get("animal_b_id"):
+            pb = animal_photos.get(sc["animal_b_id"], [])
+            sc["photo_a"] = str(photos[0]) if photos else ""
+            sc["photo_b"] = str(pb[0]) if pb else ""
+
+        if sc.get("chapter_title"):
+            chapters.append((_fmt_chapter_time(cursor_sec), sc["chapter_title"]))
+
+        # Synthesize narration if present
+        narr = (sc.get("narration") or "").strip()
+        tts_wav = np.zeros(0, dtype=np.float32)
+        words: list[dict[str, Any]] = []
+        if narr:
+            mp3_p = audio_dir / f"scene_{idx:02d}_tts.mp3"
+            raw_words = asyncio.run(_synth_tts_with_words(narr, voice_cfg, mp3_p))
+            raw_wav = decode_audio_file(mp3_p, sr=SR)
+            tts_wav, trim_off = trim_tts_cleanly(raw_wav, sr=SR)
+            for wd in raw_words:
+                st = max(0.0, wd["start"] - trim_off) + 0.14
+                en = max(st + 0.04, wd["end"] - trim_off + 0.14)
+                words.append({"word": wd["word"], "start": st, "end": en})
+
+        # Load real animal sound if requested on this scene
+        call_wav = np.zeros(0, dtype=np.float32)
+        if sc.get("play_animal_sound") and animal_sounds.get(aid):
+            try:
+                call_wav = decode_audio_file(animal_sounds[aid], sr=SR)
+            except Exception:
+                call_wav = np.zeros(0, dtype=np.float32)
+
+        # Compute exact scene duration (Audio is the Clock!)
+        tts_dur = len(tts_wav) / SR
+        call_dur = len(call_wav) / SR
+        mode = sc.get("visual_mode", "animal_beats")
+
+        if mode == "quiz_guess":
+            # Optional short spoken intro, then clear window for REAL animal sound + 3-2-1 countdown
+            call_offset = (tts_dur + 0.18) if tts_dur > 0 else 0.20
+            countdown_target = float(sc.get("countdown_sec", 3.4))
+            dur_sec = max(countdown_target, call_offset + max(call_dur, 2.2) + 0.25)
+        elif mode == "spot_guess":
+            call_offset = 0.25
+            dur_sec = max(float(sc.get("countdown_sec", 3.8)), tts_dur + 1.15)
+        else:
+            # Narration + brief animal call accent or Hold Budget (0.35s)
+            call_offset = (tts_dur + 0.15) if (call_dur > 0 and sc.get("play_animal_sound")) else 0.0
+            dur_sec = max(2.4, tts_dur + (min(call_dur, 1.8) if call_offset > 0 else 0.0) + 0.45)
+
+        sc["duration_sec"] = round(dur_sec, 3)
+        sc["words"] = words
+
+        srt_txt = (narr or sc.get("caption_text") or "").strip()
+        if srt_txt:
+            srt_entries.append((cursor_sec + 0.10, cursor_sec + dur_sec - 0.10, srt_txt))
+
+        scene_audio_events.append({
+            "start_sec": cursor_sec,
+            "dur_sec": dur_sec,
+            "mode": mode,
+            "tts_wav": tts_wav,
+            "call_wav": call_wav,
+            "call_offset": call_offset,
+            "sfx": sc.get("sfx", ""),
+        })
+        cursor_sec += dur_sec
+
+    total_sec = cursor_sec
+    total_samples = int(round(total_sec * SR)) + SR // 4
+    total_frames = max(1, int(round(total_sec * FPS)))
+
+    # 3. Synthesize 100% Original Royalty-Free Multi-Instrument BGM & Mix All Layers
+    bgm = synthesize_bgm(
+        duration_sec=total_sec + 0.3,
+        style=theme.get("music_style", "funky_marimba"),
+        bpm=int(theme.get("bpm", 122)),
+        seed=seed_int,
+    )
+    bgm = bgm[:total_samples] if len(bgm) >= total_samples else np.pad(bgm, (0, total_samples - len(bgm)))
+
+    # Build smooth BGM ducking envelope (drop BGM cleanly during voice & especially during real animal sound!)
+    duck_env = np.ones(total_samples, dtype=np.float32) * 0.42
+    voice_bus = np.zeros(total_samples, dtype=np.float32)
+    animal_bus = np.zeros(total_samples, dtype=np.float32)
+    sfx_bus = np.zeros(total_samples, dtype=np.float32)
+
+    for ev in scene_audio_events:
+        s_idx = int(round(ev["start_sec"] * SR))
+        # Scene entrance SFX
+        if ev["sfx"]:
+            if ev["sfx"] == "tick":
+                # Place rhythmic countdown ticks on final 3 seconds
+                dur_s = ev["dur_sec"]
+                tick_sig = make_sfx("tick")
+                for k in (1, 2, 3):
+                    t_pos = ev["start_sec"] + max(0.2, dur_s - k * 0.92)
+                    _place_add(sfx_bus, tick_sig, int(round(t_pos * SR)), 0.42)
+            else:
+                _place_add(sfx_bus, make_sfx(ev["sfx"]), s_idx, 0.58)
+
+        # Narration placement + smooth ducking
+        if len(ev["tts_wav"]) > 0:
+            v_pos = s_idx + int(0.14 * SR)
+            _place_add(voice_bus, ev["tts_wav"], v_pos, 1.05)
+            d0 = max(0, v_pos - int(0.08 * SR))
+            d1 = min(total_samples, v_pos + len(ev["tts_wav"]) + int(0.12 * SR))
+            duck_env[d0:d1] = np.minimum(duck_env[d0:d1], 0.16)
+
+        # Authentic Animal Sound placement + extra deep ducking so viewers hear the real animal crystal-clear!
+        if len(ev["call_wav"]) > 0:
+            c_pos = s_idx + int(round(ev["call_offset"] * SR))
+            # Clip overly long call to fit neatly inside scene
+            max_c = int(round(max(0.8, ev["dur_sec"] - ev["call_offset"] - 0.12) * SR))
+            cw = ev["call_wav"][:max_c].copy()
+            if len(cw) > 400:
+                fade = min(int(0.04 * SR), len(cw) // 5)
+                cw[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
+                _place_add(animal_bus, cw, c_pos, 0.98)
+                d0 = max(0, c_pos - int(0.08 * SR))
+                d1 = min(total_samples, c_pos + len(cw) + int(0.10 * SR))
+                duck_env[d0:d1] = np.minimum(duck_env[d0:d1], 0.09 if ev["mode"] == "quiz_guess" else 0.15)
+
+    # Smooth duck envelope with 120ms moving average so volume glides smoothly (no abrupt pumping)
+    k_win = int(0.12 * SR)
+    duck_smooth = np.convolve(duck_env, np.ones(k_win, dtype=np.float32) / k_win, mode="same")
+
+    master = bgm * duck_smooth + voice_bus + animal_bus + sfx_bus
+    master_wav = audio_dir / "master_audio.wav"
+    write_master_wav(master, master_wav, sr=SR)
+
+    # Extract 30fps live FFT equalizer & beat energy from final mixed audio (driven by real animal sound + beat!)
+    energies, bands_24 = extract_visual_audio_features(master, total_frames=total_frames, fps=FPS, sr=SR)
+
+    # 4. Write clean English SRT subtitles (great for YouTube SEO/AEO!) & Refresh Long Chapters Description
+    srt_lines: list[str] = []
+    for i, (st, en, txt) in enumerate(srt_entries, start=1):
+        srt_lines.extend([str(i), f"{_fmt_srt_time(st)} --> {_fmt_srt_time(en)}", txt, ""])
+    (job_dir / "captions_en.srt").write_text("\n".join(srt_lines), encoding="utf-8")
+
+    if fmt == "long" and chapters:
+        # Ensure YouTube Chapter 00:00 requirement
+        if chapters[0][0] != "00:00":
+            chapters[0] = ("00:00", chapters[0][1])
+        desc, tags, pinned = build_seo_aeo_description(plan["title"], fmt, pillar, plan["animals"], chapters=chapters)
+        plan["description"] = desc
+        plan["tags"] = tags
+        plan["chapters"] = chapters
+
+    # 5. Generate High-CTR Cover (9:16) & Landscape Thumbnail (16:9)
+    hero_photos = [animal_photos[a["id"]][0] for a in plan["animals"][:2] if animal_photos.get(a["id"])]
+    cover_p = job_dir / "cover_1080x1920.png"
+    thumb_p = job_dir / "thumbnail_1280x720.jpg"
+    generate_vertical_cover(hero_photos, pillar, plan["cover_headline"], plan["cover_badge"], cover_p)
+    generate_landscape_thumbnail(hero_photos, pillar, plan["cover_headline"], plan["cover_badge"], thumb_p)
+
+    # 6. Render 30fps Broadcast MP4
+    out_mp4 = job_dir / "final_video.mp4"
+    render_episode_video(
+        scenes=scenes,
+        master_wav=master_wav,
+        energies=energies,
+        bands_24=bands_24,
+        pillar=pillar,
+        fmt=fmt,
+        out_mp4=out_mp4,
+        cover_path=cover_p if fmt == "short" else None,
+    )
+
+    # Save enriched plan + ready-to-copy caption file
+    plan["duration_sec"] = round(total_sec, 2)
+    plan["voice_used"] = voice_cfg["voice"]
+    plan["video_path"] = str(out_mp4)
+    plan["cover_path"] = str(cover_p)
+    plan["thumbnail_path"] = str(thumb_p)
+    plan_path.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+    (job_dir / "caption.txt").write_text(
+        f"TITLE:\n{plan['title']}\n\nDESCRIPTION:\n{plan['description']}\n\nPINNED COMMENT:\n{plan['pinned_comment']}\n",
+        encoding="utf-8",
+    )
+
+    upsert_video_record(
+        job_id=plan["job_id"],
+        episode_key=plan["episode_key"],
+        fmt=fmt,
+        pillar=pillar,
+        title=plan["title"],
+        status="rendered",
+        duration_sec=plan["duration_sec"],
+    )
+    print(f"[02_render] DONE: {out_mp4} ({plan['duration_sec']}s | {out_mp4.stat().st_size / (1024*1024):.2f} MB)", flush=True)
+    return out_mp4
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--job-dir", required=True)
+    args = ap.parse_args()
+    produce_job(Path(args.job_dir))
