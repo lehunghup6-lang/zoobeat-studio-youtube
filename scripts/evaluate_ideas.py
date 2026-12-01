@@ -228,7 +228,11 @@ def pop_best_evaluated_idea(fmt: str, pillar: str) -> dict[str, Any] | None:
         and it.get("episode_key") not in used
     ]
     if not matches:
-        from scripts.scrape_ideas import generate_candidate_ideas
+        from scripts.scrape_ideas import generate_candidate_ideas, scrape_new_species
+        try:
+            scrape_new_species(max_add=3)
+        except Exception:
+            pass
         generate_candidate_ideas(count_per_pillar=6)
         items = evaluate_all_ideas(polish_top=8)
         matches = [

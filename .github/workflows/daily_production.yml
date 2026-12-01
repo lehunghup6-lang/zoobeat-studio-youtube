@@ -24,9 +24,9 @@ on:
         required: false
         default: 'auto'
       warmup_stage:
-        description: 'Warm-up profile (warmup1=Days1-7 | warmup2=Days8-14 | full=4Shorts+1Long)'
+        description: 'Warm-up profile (auto | warmup1=Days1-7 | warmup2=Days8-14 | full=4Shorts+1Long)'
         required: false
-        default: 'full'
+        default: 'auto'
       backend:
         description: 'Publish backend (auto | api | dry-run)'
         required: false
@@ -70,14 +70,16 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
 
       - name: Install Python dependencies
-        run: pip install -r requirements.txt
+        run: |
+          pip install --upgrade edge-tts
+          pip install -r requirements.txt
 
       - name: Resolve Peak Slot & Format
         id: resolve
         run: |
           RAW_SLOT="${{ github.event.inputs.slot || 'auto' }}"
           RAW_FMT="${{ github.event.inputs.format || 'auto' }}"
-          RAW_WARMUP="${{ github.event.inputs.warmup_stage || vars.ZOOBEAT_WARMUP_STAGE || 'warmup1' }}"
+          RAW_WARMUP="${{ github.event.inputs.warmup_stage || vars.ZOOBEAT_WARMUP_STAGE || 'auto' }}"
           RAW_MODE="${{ github.event.inputs.mode || 'public' }}"
           UTC_H=$((10#$(date -u +%H)))
 
@@ -125,6 +127,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          ZOOBEAT_LAUNCH_DATE: ${{ vars.ZOOBEAT_LAUNCH_DATE || '2026-12-01' }}
         run: |
           SLOT="${{ steps.resolve.outputs.slot }}"
           FORMAT="${{ steps.resolve.outputs.format }}"
@@ -167,7 +170,9 @@ jobs:
         run: |
           git config user.name "ZooBeat Studio Bot"
           git config user.email "bot@zoobeatstudio.local"
-          git add data/animal_catalog.json state/content_hub.db state/registry_items.json state/registry_videos.json state/ideas_pool.json state/idea_evaluations.json state/playlist_cache.json state/growth_insights.json 2>/dev/null || true
+          for f in data/animal_catalog.json state/registry_items.json state/registry_videos.json state/ideas_pool.json state/idea_evaluations.json state/playlist_cache.json state/growth_insights.json state/scraper_cursor.json state/media_history.json; do
+            [ -f "$f" ] && git add "$f"
+          done
           if ! git diff --staged --quiet; then
             git commit -m "chore(state): sync ZooBeat Studio anti-dup registry [skip ci]"
             for i in 1 2 3; do

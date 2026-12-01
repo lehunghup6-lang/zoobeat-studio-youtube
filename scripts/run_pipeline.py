@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 
-from config.settings import DAILY_SHORT_SLOTS, WARMUP_PROFILES
+from config.settings import DAILY_SHORT_SLOTS, WARMUP_PROFILES, resolve_warmup_stage
 from scripts.plan_episode import plan_episode
 from scripts.produce_media import produce_job
 from scripts.qc_gate import audit_job
@@ -40,13 +40,15 @@ def main() -> None:
     ap.add_argument("--format", choices=["auto", "short", "long", "daily_full"], default="auto")
     ap.add_argument("--pillar", choices=["auto", "sound_quiz", "animal_beats", "showdown", "hidden_spot", "mega_mix"], default="auto")
     ap.add_argument("--daily-full", action="store_true")
-    ap.add_argument("--warmup-stage", choices=["warmup1", "warmup2", "full"], default="full")
+    ap.add_argument("--warmup-stage", choices=["auto", "warmup1", "warmup2", "full"], default="auto")
     ap.add_argument("--backend", choices=["api", "dry-run"], default="dry-run")
     ap.add_argument("--mode", choices=["public", "scheduled", "unlisted", "private"], default="public")
     ap.add_argument("--upload-captions", action="store_true")
     args = ap.parse_args()
 
-    wp = WARMUP_PROFILES[args.warmup_stage]
+    effective_warmup = resolve_warmup_stage(args.warmup_stage)
+    print(f"[pipeline] Warm-up stage: {args.warmup_stage} -> {effective_warmup}", flush=True)
+    wp = WARMUP_PROFILES[effective_warmup]
     day_of_year = datetime.now(timezone.utc).timetuple().tm_yday
 
     if args.daily_full or args.slot == 0 or args.format == "daily_full":
@@ -63,15 +65,15 @@ def main() -> None:
         fmt = "long" if args.slot == 5 else "short"
 
     if fmt == "short":
-        if args.slot not in wp["short_slots"] and args.warmup_stage != "full":
-            print(f"[pipeline] Warm-up stage '{args.warmup_stage}' skips Short slot {args.slot} today.", flush=True)
+        if args.slot not in wp["short_slots"] and effective_warmup != "full":
+            print(f"[pipeline] Warm-up stage '{effective_warmup}' skips Short slot {args.slot} today.", flush=True)
             return
         scfg = next((s for s in DAILY_SHORT_SLOTS if s["slot"] == args.slot), DAILY_SHORT_SLOTS[0])
         pillar = scfg["pillar"] if args.pillar == "auto" else args.pillar
         run_single("short", pillar, args.slot, args.backend, args.mode)
     else:
         if wp["allow_long_even_days_only"] and (day_of_year % 2 != 0):
-            print(f"[pipeline] Warm-up stage '{args.warmup_stage}' schedules Long every 2 days (skipping today).", flush=True)
+            print(f"[pipeline] Warm-up stage '{effective_warmup}' schedules Long every 2 days (skipping today).", flush=True)
             return
         run_single("long", "mega_mix", 5, args.backend, args.mode, upload_captions=args.upload_captions)
 

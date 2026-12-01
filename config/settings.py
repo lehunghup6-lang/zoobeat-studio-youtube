@@ -5,8 +5,10 @@ Runs identically on Windows (local dev) and Ubuntu Linux (GitHub Actions).
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -30,6 +32,8 @@ IDEA_EVAL_JSON = STATE_DIR / "idea_evaluations.json"
 PLAYLIST_CACHE_JSON = STATE_DIR / "playlist_cache.json"
 GROWTH_INSIGHTS_PATH = STATE_DIR / "growth_insights.json"
 REPLIED_COMMENTS_JSON = STATE_DIR / "replied_comments.json"
+SCRAPER_CURSOR_JSON = STATE_DIR / "scraper_cursor.json"
+MEDIA_HISTORY_JSON = STATE_DIR / "media_history.json"
 ANIMAL_CATALOG_JSON = DATA_DIR / "animal_catalog.json"
 
 # Channel Identity (Global English / Universal Visual-Music Family-Friendly Channel)
@@ -139,6 +143,45 @@ WARMUP_PROFILES = {
     "warmup2": {"short_slots": [1, 2, 4], "allow_long_even_days_only": False},
     "full": {"short_slots": [1, 2, 3, 4], "allow_long_even_days_only": False},
 }
+CHANNEL_LAUNCH_DATE_UTC = os.environ.get("ZOOBEAT_LAUNCH_DATE", "2026-12-01")
+
+
+def resolve_warmup_stage(raw_stage: str, launch_date_str: str | None = None) -> str:
+    """Resolve explicit warmup stage or auto-advance warmup1 -> warmup2 -> full by channel age."""
+    stage = (raw_stage or "auto").strip().lower()
+    if stage in WARMUP_PROFILES:
+        return stage
+
+    base_str = (launch_date_str or CHANNEL_LAUNCH_DATE_UTC or "2026-12-01").strip()[:10]
+    try:
+        start_date = datetime.strptime(base_str, "%Y-%m-%d").date()
+    except Exception:
+        start_date = datetime.now(timezone.utc).date()
+
+    if REGISTRY_VIDEOS_JSON.exists():
+        try:
+            vids = json.loads(REGISTRY_VIDEOS_JSON.read_text(encoding="utf-8-sig"))
+            dates = []
+            for v in vids:
+                ca = str(v.get("created_at") or "").strip()[:10]
+                if len(ca) == 10:
+                    try:
+                        dates.append(datetime.strptime(ca, "%Y-%m-%d").date())
+                    except Exception:
+                        pass
+            if dates:
+                earliest = min(dates)
+                if earliest < start_date:
+                    start_date = earliest
+        except Exception:
+            pass
+
+    days_elapsed = max(0, (datetime.now(timezone.utc).date() - start_date).days)
+    if days_elapsed < 7:
+        return "warmup1"
+    if days_elapsed < 14:
+        return "warmup2"
+    return "full"
 
 FORMAT_SPECS = {
     "short": {
@@ -245,6 +288,7 @@ GEMINI_MODELS = [
     "gemini-3-flash-preview",
     "gemini-3.5-flash",
     "gemini-3.1-flash-lite",
+    "gemini-flash-latest",
 ]
 LOCAL_GEMINI_KEYS_DIR = str(Path.home() / ".gemini" / "config" / "skills" / "gemini-api-keys" / "scripts")
 LOCAL_GEMINI_KEY_IDS = ["key_07", "key_01", "key_02", "key_04", "key_03"]

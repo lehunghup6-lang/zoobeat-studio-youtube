@@ -82,6 +82,13 @@ def _synth_marimba_note(midi: float, dur: float = 0.28, style: str = "marimba", 
         # Warm soft-clipped square-triangle hybrid (bright family game-show feel)
         tri = 2.0 * np.abs(2.0 * ((f * t) % 1.0) - 1.0) - 1.0
         sig = (0.72 * tri + 0.28 * np.sin(2 * np.pi * f * 2.0 * t)) * np.exp(-t * 9.0)
+    elif style == "ukulele":
+        # Sunny acoustic pluck with warm 2nd & 3rd overtones
+        sig = (
+            0.74 * np.sin(2 * np.pi * f * t) * np.exp(-t * 11.0)
+            + 0.22 * np.sin(2 * np.pi * (f * 2.0) * t) * np.exp(-t * 18.0)
+            + 0.08 * np.sin(2 * np.pi * (f * 3.0) * t) * np.exp(-t * 28.0)
+        )
     else:
         # Classic woody marimba (fundamental + 4th harmonic resonance)
         sig = (
@@ -149,10 +156,34 @@ def synthesize_bgm(duration_sec: float, style: str = "funky_marimba", bpm: int =
             "mel_a": [72, 0, 76, 79, 0, 84, 79, 0, 76, 0, 74, 72, 74, 76, 79, 0],
             "mel_b": [84, 0, 81, 79, 0, 76, 79, 81, 79, 0, 76, 74, 72, 76, 72, 0],
         },
+        "jungle_bossa": {
+            "inst": "ukulele",
+            "roots": [46, 51, 53, 48],  # Bb - Eb - F - C
+            "mel_a": [70, 74, 0, 77, 0, 74, 75, 0, 74, 72, 70, 0, 74, 77, 79, 0],
+            "mel_b": [82, 0, 79, 77, 0, 74, 77, 0, 74, 72, 70, 72, 74, 77, 70, 0],
+        },
+        "electro_whistle": {
+            "inst": "arcade",
+            "roots": [48, 53, 50, 55],  # C - F - D - G
+            "mel_a": [72, 76, 79, 0, 84, 0, 79, 76, 74, 0, 76, 79, 0, 81, 79, 0],
+            "mel_b": [84, 83, 81, 0, 79, 76, 74, 0, 76, 79, 81, 0, 84, 79, 72, 0],
+        },
+        "sunny_ukulele": {
+            "inst": "ukulele",
+            "roots": [45, 53, 48, 55],  # Am - F - C - G
+            "mel_a": [76, 0, 79, 81, 79, 0, 76, 72, 74, 0, 76, 79, 0, 74, 72, 0],
+            "mel_b": [81, 79, 76, 0, 74, 76, 79, 0, 84, 81, 79, 0, 76, 74, 72, 0],
+        },
     }
     p = presets.get(style, presets["funky_marimba"])
     inst = p["inst"]
-    roots = p["roots"]
+    # Seeded key transposition, tempo variation & rhythmic nuance so every episode feels fresh
+    semitone_shift = int(rng.choice([-3, -2, 0, 2, 3, 5]))
+    actual_bpm = max(106, min(136, int(bpm) + int(rng.choice([-6, -3, 0, 3, 6]))))
+    step_sec = (60.0 / actual_bpm) / 4.0
+    total_steps = int(duration_sec / step_sec) + 2
+    roots = [r + semitone_shift for r in p["roots"]]
+    hat_mod = 2 if int(rng.integers(0, 2)) == 0 else 1
 
     for step in range(total_steps):
         bar = (step // 16) % 4
@@ -168,12 +199,12 @@ def synthesize_bgm(duration_sec: float, style: str = "funky_marimba", bpm: int =
         vel = float(rng.uniform(0.92, 1.06))
         root = roots[bar]
 
-        # Drums: Kick on 0, 6, 8, 14 | Snare on 4, 12 | Hats on grooves
-        if s_in_bar in (0, 8) or (s_in_bar == 14 and bar % 2 == 1) or (s_in_bar == 6 and section == 1):
+        # Drums: Kick on 0, 6, 8, 14 (+ 4-bar turnaround fill on step 15) | Snare on 4, 12
+        if s_in_bar in (0, 8) or (s_in_bar == 14 and bar % 2 == 1) or (s_in_bar == 6 and section == 1) or (bar == 3 and s_in_bar == 15):
             _place_add(buf, kick, pos, 0.44 * vel)
         if s_in_bar in (4, 12):
             _place_add(buf, snare, pos, 0.28 * vel)
-        if s_in_bar % 2 == 0:
+        if s_in_bar % 2 == 0 or (hat_mod == 1 and section == 1 and s_in_bar % 4 == 3):
             _place_add(buf, hat_o if s_in_bar == 10 else hat_c, pos, 0.14 * vel)
 
         # Funky bassline
@@ -181,18 +212,20 @@ def synthesize_bgm(duration_sec: float, style: str = "funky_marimba", bpm: int =
             b_midi = root + (7 if s_in_bar in (6, 14) else (12 if s_in_bar == 11 else 0))
             _place_add(buf, _synth_bass_note(b_midi, dur=step_sec * 1.9), pos, 0.30 * vel)
 
-        # Joyful melody + occasional harmony third + sparkle bell on beat drops!
+        # Joyful melody + occasional harmony third + sparkle bell / grace note on beat drops!
         mel_pat = p["mel_b"] if (section == 1 or bar == 3) else p["mel_a"]
         note = mel_pat[s_in_bar]
         if note > 0:
             transpose = 2 if bar == 1 else (0 if bar in (0, 2) else -2)
-            m_note = note + transpose
+            m_note = note + transpose + semitone_shift
             _place_add(buf, _synth_marimba_note(m_note, dur=step_sec * 2.1, style=inst), pos, 0.25 * vel)
             if s_in_bar in (0, 8) and section == 1:
                 _place_add(buf, _synth_marimba_note(m_note + 4, dur=step_sec * 1.8, style=inst), pos, 0.13 * vel)
             if s_in_bar in (0, 4, 12) and bar == 3:
-                # High cheerful xylophone sparkle octave jump!
                 _place_add(buf, _synth_marimba_note(m_note + 12, dur=step_sec * 1.4, style="kalimba"), pos, 0.11 * vel)
+            if section == 1 and s_in_bar == 6:
+                grace_pos = min(n_samples - 1, pos + int(step_sec * 0.48 * SR))
+                _place_add(buf, _synth_marimba_note(m_note + 7, dur=step_sec * 1.2, style=inst), grace_pos, 0.11 * vel)
 
     # Gentle fade in/out
     fi = min(int(0.18 * SR), n_samples // 4)
@@ -230,7 +263,12 @@ def load_or_synthesize_bgm(duration_sec: float, style: str = "funky_marimba", bp
                     return tiled
             except Exception:
                 pass
-    return synthesize_bgm(duration_sec=duration_sec, style=style, bpm=bpm, seed=seed)
+    all_styles = (
+        "funky_marimba", "tropical_bounce", "arcade_groove", "safari_kalimba",
+        "festival_pop", "jungle_bossa", "electro_whistle", "sunny_ukulele",
+    )
+    chosen_style = all_styles[seed % len(all_styles)] if (seed % 3 == 0) else style
+    return synthesize_bgm(duration_sec=duration_sec, style=chosen_style, bpm=bpm, seed=seed)
 
 
 def make_sfx(kind: str, sr: int = SR) -> np.ndarray:

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import json
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,8 @@ from typing import Any
 import numpy as np
 import requests
 from PIL import Image, ImageEnhance, ImageFilter
+
+from config.settings import MEDIA_HISTORY_JSON
 
 USER_AGENT = "ZooBeatStudioBot/1.0 (Family Wildlife & Music Channel; https://github.com/lehunghup6-lang)"
 HEADERS = {"User-Agent": USER_AGENT}
@@ -189,7 +192,30 @@ def _get_pexels_key() -> str:
     return ""
 
 
-def _query_pexels_photos(query: str, limit: int = 4) -> list[str]:
+def _load_media_history() -> dict[str, list[str]]:
+    if not MEDIA_HISTORY_JSON.exists():
+        return {}
+    try:
+        d = json.loads(MEDIA_HISTORY_JSON.read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def _record_used_video(aid: str, video_key: str) -> None:
+    if not aid or not video_key:
+        return
+    hist = _load_media_history()
+    lst = [x for x in hist.get(aid, []) if x != video_key]
+    lst.append(video_key)
+    hist[aid] = lst[-25:]
+    try:
+        MEDIA_HISTORY_JSON.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _query_pexels_photos(query: str, limit: int = 6, page: int = 1) -> list[str]:
     api_key = _get_pexels_key()
     if not api_key:
         return []
@@ -197,7 +223,7 @@ def _query_pexels_photos(query: str, limit: int = 4) -> list[str]:
     try:
         r = requests.get(
             "https://api.pexels.com/v1/search",
-            params={"query": query, "per_page": limit},
+            params={"query": query, "per_page": limit, "page": max(1, page)},
             headers={"Authorization": api_key, "User-Agent": USER_AGENT},
             timeout=10,
         )
@@ -266,8 +292,13 @@ def fetch_animal_photos(animal: dict[str, Any], count: int = 2, variant_seed: in
     candidates: list[str] = []
     # 1. Wikipedia lead photo is textbook-accurate for the exact species/breed!
     candidates.extend(_query_wikipedia_photos(animal["name"], animal["scientific_name"]))
-    # 2. Pexels Commercial HD Wildlife Photography (Source #1 for crisp vibrancy)
-    candidates.extend(_query_pexels_photos(animal["name"], limit=4))
+    # 2. Pexels Commercial HD Wildlife Photography (rotated page across episodes!)
+    pexels_page = 1 + (variant_seed % 3)
+    pexels_hits = _query_pexels_photos(animal["name"], limit=6, page=pexels_page)
+    if variant_seed and len(pexels_hits) > 1:
+        shift = variant_seed % len(pexels_hits)
+        pexels_hits = pexels_hits[shift:] + pexels_hits[:shift]
+    candidates.extend(pexels_hits)
 
     if aid in BREED_SPECIFIC_IDS:
         # Breed-specific pets & grizzly brown bear: use exact common-name Commons + Openverse (avoid generic dog/arctic bear morphs!)
@@ -515,20 +546,21 @@ def _trim_remote_video_to_clip(url: str, out_mp4: Path, clip_sec: float = 8.0, s
         return False
 
 
-def _query_pexels_videos(query: str, limit: int = 5) -> list[tuple[str, float]]:
+def _query_pexels_videos(query: str, limit: int = 10, page: int = 1) -> list[tuple[str, float, str]]:
     api_key = _get_pexels_key()
     if not api_key:
         return []
-    out: list[tuple[str, float]] = []
+    out: list[tuple[str, float, str]] = []
     try:
         r = requests.get(
             "https://api.pexels.com/videos/search",
-            params={"query": query, "per_page": limit, "size": "medium"},
+            params={"query": query, "per_page": limit, "page": max(1, page), "size": "medium"},
             headers={"Authorization": api_key, "User-Agent": USER_AGENT},
             timeout=10,
         )
         if r.status_code == 200:
             for v in r.json().get("videos", []):
+                vid_id = v.get("id") or ""
                 dur = float(v.get("duration") or 8.0)
                 vfiles = [f for f in v.get("video_files", []) if min(f.get("width") or 0, f.get("height") or 0) >= 640]
                 if not vfiles:
@@ -536,19 +568,21 @@ def _query_pexels_videos(query: str, limit: int = 5) -> list[tuple[str, float]]:
                 # Prefer crisp HD <= 1920px for fast <3s download; fallback to smallest file if only 4K exists
                 hd = sorted([f for f in vfiles if max(f.get("width") or 0, f.get("height") or 0) <= 1920], key=lambda x: x.get("width", 0), reverse=True)
                 chosen = hd[0] if hd else sorted(vfiles, key=lambda x: x.get("width", 0))[0]
-                if chosen.get("link"):
-                    out.append((chosen["link"], dur))
+                link = chosen.get("link") or ""
+                if link:
+                    vkey = f"pexels:{vid_id}" if vid_id else f"pexels:{hashlib.md5(link.encode()).hexdigest()[:10]}"
+                    out.append((link, dur, vkey))
     except Exception:
         pass
     return out
 
 
-def _query_pixabay_videos(query: str, limit: int = 4) -> list[tuple[str, float]]:
+def _query_pixabay_videos(query: str, limit: int = 6) -> list[tuple[str, float, str]]:
     import os
     api_key = os.environ.get("PIXABAY_API_KEY", "").strip()
     if not api_key:
         return []
-    out: list[tuple[str, float]] = []
+    out: list[tuple[str, float, str]] = []
     try:
         r = requests.get(
             "https://pixabay.com/api/videos/",
@@ -558,23 +592,26 @@ def _query_pixabay_videos(query: str, limit: int = 4) -> list[tuple[str, float]]
         )
         if r.status_code == 200:
             for hit in r.json().get("hits", []):
+                hid = hit.get("id") or ""
                 dur = float(hit.get("duration") or 8.0)
                 vids = hit.get("videos") or {}
                 chosen = vids.get("medium") or vids.get("large") or vids.get("small")
                 if chosen and chosen.get("url"):
-                    out.append((chosen["url"], dur))
+                    url = chosen["url"]
+                    vkey = f"pixabay:{hid}" if hid else f"pixabay:{hashlib.md5(url.encode()).hexdigest()[:10]}"
+                    out.append((url, dur, vkey))
     except Exception:
         pass
     return out
 
 
-def _query_wikimedia_videos(animal: dict[str, Any], limit: int = 8) -> list[tuple[str, float]]:
+def _query_wikimedia_videos(animal: dict[str, Any], limit: int = 10) -> list[tuple[str, float, str]]:
     """Fetch 100% FREE CC0/CC-BY real 720p/1080p/4K wildlife videos from Wikimedia Commons (no API key needed!)."""
-    out: list[tuple[str, float]] = []
+    out: list[tuple[str, float, str]] = []
     aid = animal["id"]
     queries = [animal["name"]] if aid in BREED_SPECIFIC_IDS else [animal["scientific_name"], f"{animal['name']} animal"]
     for q in queries:
-        if len(out) >= 4:
+        if len(out) >= 6:
             break
         try:
             r = requests.get(
@@ -611,26 +648,64 @@ def _query_wikimedia_videos(animal: dict[str, Any], limit: int = 8) -> list[tupl
             cands.sort(key=lambda x: x[0], reverse=True)
             for _, u, d in cands:
                 if all(u != x[0] for x in out):
-                    out.append((u, d))
+                    vkey = f"wm:{hashlib.md5(u.encode()).hexdigest()[:10]}"
+                    out.append((u, d, vkey))
         except Exception:
             continue
     return out
 
 
-def fetch_animal_video(animal: dict[str, Any], clip_sec: float = 8.0) -> Path | None:
-    """Fetch a verified 100% REAL HD moving video clip of this animal (Pexels -> Pixabay -> Wikimedia Commons)."""
+def fetch_animal_video(animal: dict[str, Any], clip_sec: float = 8.0, variant_seed: int = 0) -> Path | None:
+    """Fetch a fresh, non-repeated 100% REAL HD moving video clip (Pexels -> Pixabay -> Wikimedia Commons)."""
     aid = animal["id"]
-    cached = CACHE_DIR / f"{aid}_clip.mp4"
-    if cached.exists() and cached.stat().st_size > 40_000:
-        return cached
+    history = _load_media_history()
+    used_keys = history.get(aid, [])
+    used_set = set(used_keys)
 
-    candidates: list[tuple[str, float]] = []
-    candidates.extend(_query_pexels_videos(f"{animal['name']} animal", limit=4))
-    candidates.extend(_query_pixabay_videos(animal["name"], limit=4))
-    candidates.extend(_query_wikimedia_videos(animal, limit=8))
+    pexels_page = 1 + (len(used_keys) // 8) % 6
+    candidates: list[tuple[str, float, str]] = []
+    candidates.extend(_query_pexels_videos(f"{animal['name']} animal", limit=10, page=pexels_page))
+    candidates.extend(_query_pixabay_videos(animal["name"], limit=6))
+    candidates.extend(_query_wikimedia_videos(animal, limit=10))
 
-    for url, dur in candidates[:4]:
-        start = min(max(0.5, dur * 0.2), max(0.5, dur - clip_sec - 0.5)) if dur > clip_sec + 1.5 else 0.2
-        if _trim_remote_video_to_clip(url, cached, clip_sec=clip_sec, start_sec=start):
-            return cached
-    return None
+    fresh = [c for c in candidates if c[2] not in used_set]
+    if not fresh and _get_pexels_key():
+        next_page = (pexels_page % 6) + 1
+        more_pexels = _query_pexels_videos(f"{animal['name']} animal", limit=10, page=next_page)
+        for c in more_pexels:
+            if all(c[2] != x[2] for x in candidates):
+                candidates.append(c)
+        fresh = [c for c in candidates if c[2] not in used_set]
+
+    seen_cands = [c for c in candidates if c[2] in used_set]
+    if seen_cands and variant_seed:
+        rot = variant_seed % len(seen_cands)
+        seen_cands = seen_cands[rot:] + seen_cands[:rot]
+    ordered = fresh + seen_cands
+
+    # Fallback: if all network queries failed (offline/rate limit), reuse any cached mp4 for this animal
+    if not ordered:
+        local_clips = sorted(CACHE_DIR.glob(f"{aid}_clip*.mp4"))
+        if local_clips:
+            chosen_local = local_clips[variant_seed % len(local_clips)]
+            return chosen_local
+        return None
+
+    for url, dur, vkey in ordered[:6]:
+        key_hash = hashlib.md5(vkey.encode("utf-8")).hexdigest()[:8]
+        out_mp4 = CACHE_DIR / f"{aid}_clip_{key_hash}.mp4"
+        if vkey not in used_set and out_mp4.exists() and out_mp4.stat().st_size > 40_000:
+            _record_used_video(aid, vkey)
+            return out_mp4
+
+        if dur > clip_sec + 1.8:
+            frac = 0.20 + 0.45 * ((variant_seed % 5) / 4.0) if vkey in used_set else 0.20
+            start = min(max(0.5, dur * frac), max(0.5, dur - clip_sec - 0.5))
+        else:
+            start = 0.2
+        if _trim_remote_video_to_clip(url, out_mp4, clip_sec=clip_sec, start_sec=start):
+            _record_used_video(aid, vkey)
+            return out_mp4
+
+    local_clips = sorted(CACHE_DIR.glob(f"{aid}_clip*.mp4"))
+    return local_clips[variant_seed % len(local_clips)] if local_clips else None

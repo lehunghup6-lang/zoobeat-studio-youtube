@@ -72,7 +72,30 @@ async def _synth_tts_with_words(text: str, voice_cfg: dict[str, str], out_mp3: P
         except Exception as exc:
             last_err = exc
             await asyncio.sleep(0.8)
-    raise RuntimeError(f"TTS failed after fallbacks: {last_err}")
+
+    # Resilient gTTS fallback if Microsoft Edge TTS changes API endpoints
+    try:
+        from gtts import gTTS  # type: ignore
+
+        gTTS(text=clean, lang="en", tld="com").save(str(out_mp3))
+        if out_mp3.exists() and out_mp3.stat().st_size > 600:
+            raw_wav = decode_audio_file(out_mp3, sr=SR)
+            dur = max(0.5, len(raw_wav) / SR)
+            toks = clean.split()
+            weights = [max(1, len(re.sub(r"\W", "", w))) for w in toks]
+            total_w = max(1, sum(weights))
+            t_cur = 0.06
+            usable = max(0.3, dur - 0.12)
+            out_words: list[dict[str, Any]] = []
+            for tok, wt in zip(toks, weights):
+                w_dur = usable * (wt / total_w)
+                out_words.append({"word": tok, "start": t_cur, "end": t_cur + w_dur})
+                t_cur += w_dur
+            print(f"[02_media] Using resilient gTTS fallback ({dur:.2f}s)", flush=True)
+            return out_words
+    except Exception as g_exc:
+        last_err = g_exc
+    raise RuntimeError(f"TTS failed after edge-tts + gTTS fallbacks: {last_err}")
 
 
 def _fmt_srt_time(sec: float) -> str:
@@ -115,7 +138,7 @@ def produce_job(job_dir: Path) -> Path:
         if not photos:
             raise RuntimeError(f"Could not fetch real CC0/CC-BY photo for {an['name']} ({an['scientific_name']})")
         animal_photos[aid] = photos
-        vid = fetch_animal_video(an, clip_sec=8.0)
+        vid = fetch_animal_video(an, clip_sec=8.0, variant_seed=seed_int + idx)
         animal_videos[aid] = vid
         snd = fetch_real_animal_sound(an, target_sec=2.9)
         animal_sounds[aid] = snd

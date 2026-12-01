@@ -34,9 +34,29 @@ from config.settings import (
 )
 from storage.store import (
     get_recent_uploaded_long_url,
+    load_recent_animal_ids,
     load_used_episode_keys,
     make_episode_key,
     record_episode,
+)
+
+EPISODE_THEMES = (
+    "Wild Speedsters",
+    "Ocean Echoes",
+    "Night Voices",
+    "Tiny vs Giant",
+    "Arctic Legends",
+    "Jungle Rhythms",
+    "Master Mimics",
+    "Hidden Ninjas",
+    "Desert Daredevils",
+    "Sky Acrobats",
+    "Forest Tricksters",
+    "Loudest Voices",
+    "Cute vs Fierce",
+    "Midnight Singers",
+    "Rainforest Stars",
+    "Savanna Showstoppers",
 )
 
 AI_CLICHE_BANLIST = (
@@ -65,8 +85,8 @@ def _call_gemini_json(prompt: str, timeout: int = 24) -> dict[str, Any] | None:
     keys = load_gemini_keys()
     if not keys:
         return None
-    for _, api_key in keys[:4]:
-        for model in GEMINI_MODELS[:3]:
+    for _, api_key in keys:
+        for model in GEMINI_MODELS:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
             try:
                 r = requests.post(
@@ -108,18 +128,27 @@ def _pick_unique_animals(
 ) -> tuple[list[dict[str, Any]], str]:
     rng = random.Random(seed_hint)
     # Sound Quiz & Mega Sound Challenge prioritize iconic vocal animals with crystal-clear real recordings!
-    pool = [a for a in catalog if a["id"] in VOCAL_STARS] if pillar in ("sound_quiz", "mega_mix") else catalog
+    if pillar in ("sound_quiz", "mega_mix"):
+        pool = [
+            a for a in catalog
+            if a["id"] in VOCAL_STARS or a.get("has_real_sound") or (a.get("stats") or {}).get("volume", 0) >= 65
+        ]
+    else:
+        pool = catalog
     if len(pool) < count:
         pool = catalog
+    recent_ids = load_recent_animal_ids(fmt=fmt, last_n=6)
+    fresh_pool = [a for a in pool if a["id"] not in recent_ids]
+    active_pool = fresh_pool if len(fresh_pool) >= count else pool
     for attempt in range(80):
-        sample = rng.sample(pool, k=min(count, len(pool)))
+        sample = rng.sample(active_pool, k=min(count, len(active_pool)))
         ids = [a["id"] for a in sample]
         # Order-invariant key for showdowns so A vs B isn't duplicated as B vs A
         key_ids = sorted(ids) if pillar == "showdown" else ids
         ek = make_episode_key(fmt, pillar, key_ids)
         if ek not in used_keys:
             return sample, ek
-    sample = rng.sample(pool, k=min(count, len(pool)))
+    sample = rng.sample(active_pool, k=min(count, len(active_pool)))
     ek = make_episode_key(fmt, pillar, [a["id"] for a in sample], variant=datetime.now(timezone.utc).strftime("%Y%m%d%H%M"))
     return sample, ek
 
@@ -720,21 +749,25 @@ def plan_episode(
 
     title = (chosen_idea.get("polished_title") if chosen_idea else None) or draft["base_title"]
     cover_headline = (chosen_idea.get("shock_hook") if chosen_idea else None) or draft["cover_headline"]
+    ep_theme = EPISODE_THEMES[(ep_num + seed) % len(EPISODE_THEMES)]
 
-    # Optional Gemini SEO/AEO Title & Hook polish (zero AI clichés, strictly General Audience!)
+    # Single-call Gemini Script, Fact & SEO/AEO Polish (anti-repetition across 365 days!)
+    animal_briefs = [{"id": a["id"], "name": a["name"]} for a in animals[:12]]
     gem_prompt = (
-        f"You are an expert YouTube SEO & AEO title writer for '{CHANNEL_NAME}', a global English family-friendly "
-        f"animal sounds & music entertainment channel (General Audience — STRICTLY NEVER use words like kids, baby, "
-        f"toddler, preschool, nursery, children). Format: {fmt.upper()}, Pillar: {pillar}. "
-        f"Featured animals: {', '.join(a['name'] for a in animals[:4])}. "
-        f"Current draft title: '{title}'. "
-        "Return strict JSON with keys: "
-        "`title` (curiosity-driven, natural spoken English, <= 68 chars, end with '#Shorts' ONLY if format is SHORT), "
-        "`cover_headline` (2-4 ALL-CAPS punchy words for thumbnail/cover), "
-        "`pinned_comment` (1 short playful question to spark comments). "
+        f"You are a viral YouTube script & SEO/AEO writer for '{CHANNEL_NAME}', a global English family-friendly "
+        f"wildlife & music entertainment channel (General Audience — STRICTLY NEVER use words: kids, baby, toddler, preschool, nursery, children). "
+        f"Episode #{ep_num} | Theme Angle: '{ep_theme}' | Format: {fmt.upper()} | Pillar: {pillar}. "
+        f"Animals: {json.dumps(animal_briefs)}. Current draft title: '{title}'. "
+        "Return strict JSON with keys:\n"
+        "- `title`: curiosity-driven natural English title (<= 68 chars, end with '#Shorts' ONLY if format is SHORT)\n"
+        "- `cover_headline`: 2-3 ALL-CAPS punchy words for giant thumbnail text (<= 16 chars)\n"
+        "- `pinned_comment`: 1 short playful interactive question (<= 140 chars)\n"
+        "- `hook_narration`: fresh energetic opening line matching the Theme Angle (<= 20 spoken words, no clichés)\n"
+        "- `outro_narration`: fresh upbeat CTA asking viewers their score/favorite animal (<= 22 spoken words)\n"
+        "- `animal_facts`: object mapping each animal `id` above to `{\"fresh_fact\": \"<1 surprising real wildlife fact <= 18 words>\", \"fresh_clue\": \"<1 short riddle clue <= 13 words>\"}`\n"
         "NEVER use AI clichés like delve, tapestry, buckle up, mind-blowing journey, did you know."
     )
-    gem = _call_gemini_json(gem_prompt)
+    gem = _call_gemini_json(gem_prompt, timeout=28)
     if gem:
         cand_t = _strip_ai_cliches(str(gem.get("title", ""))).strip()
         if 24 <= len(cand_t) <= 82:
@@ -746,6 +779,39 @@ def plan_episode(
         cand_hl = _strip_ai_cliches(str(gem.get("cover_headline", ""))).strip()
         if 4 <= len(cand_hl) <= 28:
             cover_headline = cand_hl.upper()
+
+        hook_n = _strip_ai_cliches(str(gem.get("hook_narration", ""))).strip()
+        outro_n = _strip_ai_cliches(str(gem.get("outro_narration", ""))).strip()
+        af_raw = gem.get("animal_facts") if isinstance(gem.get("animal_facts"), dict) else {}
+        an_map = {a["id"]: a for a in animals}
+
+        for sc in draft["scenes"]:
+            sid = sc.get("id", "")
+            vm = sc.get("visual_mode", "")
+            aid = sc.get("animal_id", "")
+            if sid in ("hook", "intro", "intro_vs") and 20 <= len(hook_n) <= 150 and len(hook_n.split()) <= 24:
+                sc["narration"] = hook_n
+                sc["caption_text"] = hook_n
+            elif sid == "outro" and 20 <= len(outro_n) <= 165 and len(outro_n.split()) <= 26:
+                sc["narration"] = outro_n
+                sc["caption_text"] = outro_n
+            elif aid in af_raw and isinstance(af_raw[aid], dict) and aid in an_map:
+                an_obj = an_map[aid]
+                f_clue = _strip_ai_cliches(str(af_raw[aid].get("fresh_clue", ""))).strip()
+                f_fact = _strip_ai_cliches(str(af_raw[aid].get("fresh_fact", ""))).strip()
+                if vm == "quiz_guess" and 12 <= len(f_clue) <= 110:
+                    sc["clue"] = f_clue
+                    if fmt == "long":
+                        sc["caption_text"] = f"{sc.get('round_label', 'Quiz')}: {f_clue}"
+                elif vm == "quiz_reveal" and sid != "winner" and 18 <= len(f_fact) <= 145:
+                    corr_ltr = sc.get("correct_letter", "A")
+                    bait_tail = " Got it right? Tap like right now to lock your point!" if sid == "r1_reveal" else ""
+                    sc["narration"] = f"Answer {corr_ltr}—it's the {an_obj['name']}! {f_fact}{bait_tail}"
+                    sc["caption_text"] = f"Answer {corr_ltr}: {an_obj['name']} — {f_fact}"
+                elif sid.startswith("beat_") and 18 <= len(f_fact) <= 145:
+                    num_lbl = sid.split("_")[-1]
+                    sc["narration"] = f"Number {num_lbl}, the {an_obj['name']}! {f_fact}"
+                    sc["caption_text"] = f"#{num_lbl} {an_obj['name']}: {f_fact}"
 
     description, tags, pinned_comment = build_seo_aeo_description(title, fmt, pillar, animals)
     if gem and gem.get("pinned_comment"):

@@ -49,7 +49,79 @@ def init_db() -> sqlite3.Connection:
         """
     )
     conn.commit()
+    _hydrate_db_from_json(conn)
     return conn
+
+
+def _hydrate_db_from_json(conn: sqlite3.Connection) -> None:
+    """Hydrate fresh SQLite tables from Git-committed JSON registries so DB never wipes history."""
+    ep_count = conn.execute("SELECT COUNT(*) FROM episodes").fetchone()[0]
+    if ep_count == 0 and REGISTRY_ITEMS_JSON.exists():
+        try:
+            items = json.loads(REGISTRY_ITEMS_JSON.read_text(encoding="utf-8-sig"))
+            if items:
+                conn.executemany(
+                    """
+                    INSERT OR IGNORE INTO episodes
+                        (episode_key, format, pillar, title, animals_json, status, created_at, updated_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    [
+                        (
+                            str(it.get("episode_key", "")),
+                            str(it.get("format", "short")),
+                            str(it.get("pillar", "sound_quiz")),
+                            str(it.get("title", "")),
+                            str(it.get("animals_json", "[]")),
+                            str(it.get("status", "planned")),
+                            str(it.get("created_at", _utc_now())),
+                            str(it.get("updated_at", _utc_now())),
+                        )
+                        for it in items
+                        if it.get("episode_key")
+                    ],
+                )
+                conn.commit()
+        except Exception:
+            pass
+
+    vid_count = conn.execute("SELECT COUNT(*) FROM videos").fetchone()[0]
+    if vid_count == 0 and REGISTRY_VIDEOS_JSON.exists():
+        try:
+            vids = json.loads(REGISTRY_VIDEOS_JSON.read_text(encoding="utf-8-sig"))
+            if vids:
+                conn.executemany(
+                    """
+                    INSERT OR IGNORE INTO videos (
+                        job_id, episode_key, format, pillar, title, youtube_video_id, youtube_url,
+                        visibility, scheduled_for, status, duration_sec, views, likes, created_at, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    [
+                        (
+                            str(v.get("job_id", "")),
+                            str(v.get("episode_key", "")),
+                            str(v.get("format", "short")),
+                            str(v.get("pillar", "sound_quiz")),
+                            str(v.get("title", "")),
+                            str(v.get("youtube_video_id", "")),
+                            str(v.get("youtube_url", "")),
+                            str(v.get("visibility", "")),
+                            str(v.get("scheduled_for", "")),
+                            str(v.get("status", "rendered")),
+                            float(v.get("duration_sec") or 0.0),
+                            int(v.get("views") or 0),
+                            int(v.get("likes") or 0),
+                            str(v.get("created_at", _utc_now())),
+                            str(v.get("updated_at", _utc_now())),
+                        )
+                        for v in vids
+                        if v.get("job_id")
+                    ],
+                )
+                conn.commit()
+        except Exception:
+            pass
 
 
 def make_episode_key(fmt: str, pillar: str, animal_ids: list[str], variant: str = "") -> str:
@@ -162,3 +234,28 @@ def get_recent_uploaded_long_url() -> tuple[str, str]:
     except Exception:
         pass
     return "", ""
+
+
+def load_recent_animal_ids(fmt: str | None = None, last_n: int = 8) -> set[str]:
+    """Return animal IDs used in the most recent `last_n` episodes for recency cooldown."""
+    recent: set[str] = set()
+    if not REGISTRY_ITEMS_JSON.exists():
+        return recent
+    try:
+        items = json.loads(REGISTRY_ITEMS_JSON.read_text(encoding="utf-8"))
+        items.sort(key=lambda x: str(x.get("updated_at") or x.get("created_at") or ""), reverse=True)
+        matched = 0
+        for it in items:
+            if fmt and it.get("format") != fmt:
+                continue
+            raw_a = it.get("animals_json", "[]")
+            aids = json.loads(raw_a) if isinstance(raw_a, str) else list(raw_a or [])
+            for aid in aids:
+                if aid:
+                    recent.add(str(aid))
+            matched += 1
+            if matched >= last_n:
+                break
+    except Exception:
+        pass
+    return recent

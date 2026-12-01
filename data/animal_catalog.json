@@ -1132,5 +1132,93 @@
     },
     "top_speed_label": "32 mph",
     "emoji": "🐾"
+  },
+  {
+    "id": "manta_ray",
+    "name": "Manta Ray",
+    "scientific_name": "Mobula birostris",
+    "habitat": "Wild Habitats",
+    "sound_word": "Wild Call",
+    "sound_query": "manta ray sound",
+    "direct_aeo_answer": "Manta Rays are remarkable wild animals: Manta rays are large rays belonging to the genus Mobula.",
+    "fun_fact": "Manta rays are large rays belonging to the genus Mobula.",
+    "clue": "Rare wildlife star known in nature: Manta rays are large rays belonging to the genus Mobula.",
+    "camouflage_clue": "Look closely to spot the Manta Ray blending into its natural habitat.",
+    "has_real_sound": true,
+    "stats": {
+      "speed": 74,
+      "volume": 76,
+      "cuteness": 95,
+      "stealth": 91,
+      "iq": 76
+    },
+    "top_speed_label": "48 mph",
+    "emoji": "🐾"
+  },
+  {
+    "id": "pallas_s_cat",
+    "name": "Pallas's Cat",
+    "scientific_name": "Otocolobus manul",
+    "habitat": "Wild Habitats",
+    "sound_word": "Wild Call",
+    "sound_query": "pallas's cat sound",
+    "direct_aeo_answer": "Pallas's Cats are remarkable wild animals: Pallas's cat, also called manul, is a small wild cat with long and dense light grey fur, and rounded ears set low on the sides of the head.",
+    "fun_fact": "Pallas's cat, also called manul, is a small wild cat with long and dense light grey fur, and rounded ears set low on the sides of the head.",
+    "clue": "Rare wildlife star known in nature: Pallas's cat, also called manul, is a small wild cat with long and dense light",
+    "camouflage_clue": "Look closely to spot the Pallas's Cat blending into its natural habitat.",
+    "has_real_sound": true,
+    "stats": {
+      "speed": 57,
+      "volume": 92,
+      "cuteness": 75,
+      "stealth": 64,
+      "iq": 71
+    },
+    "top_speed_label": "19 mph",
+    "emoji": "🐾"
+  },
+  {
+    "id": "secretarybird",
+    "name": "Secretarybird",
+    "scientific_name": "Sagittarius serpentarius",
+    "habitat": "Savanna Plains",
+    "sound_word": "Wild Call",
+    "sound_query": "secretarybird sound",
+    "direct_aeo_answer": "Secretarybirds are remarkable wild animals: The secretarybird or secretary bird is a large bird of prey that is endemic to Africa.",
+    "fun_fact": "The secretarybird or secretary bird is a large bird of prey that is endemic to Africa.",
+    "clue": "Rare wildlife star known in nature: The secretarybird or secretary bird is a large bird of prey that is endemic to",
+    "camouflage_clue": "Look closely to spot the Secretarybird blending into its natural habitat.",
+    "has_real_sound": true,
+    "stats": {
+      "speed": 46,
+      "volume": 85,
+      "cuteness": 80,
+      "stealth": 63,
+      "iq": 85
+    },
+    "top_speed_label": "23 mph",
+    "emoji": "🐾"
+  },
+  {
+    "id": "honey_badger",
+    "name": "Honey Badger",
+    "scientific_name": "Mellivora capensis",
+    "habitat": "Wild Habitats",
+    "sound_word": "Wild Call",
+    "sound_query": "honey badger sound",
+    "direct_aeo_answer": "Honey Badgers are remarkable wild animals: The honey badger, also known as the ratel, is a mammal widely distributed across Africa, Southwest Asia, and the Indian subcontinent.",
+    "fun_fact": "The honey badger, also known as the ratel, is a mammal widely distributed across Africa, Southwest Asia, and the Indian subcontinent.",
+    "clue": "Rare wildlife star known in nature: The honey badger, also known as the ratel, is a mammal widely distributed acro",
+    "camouflage_clue": "Look closely to spot the Honey Badger blending into its natural habitat.",
+    "has_real_sound": true,
+    "stats": {
+      "speed": 52,
+      "volume": 80,
+      "cuteness": 87,
+      "stealth": 81,
+      "iq": 93
+    },
+    "top_speed_label": "45 mph",
+    "emoji": "🐾"
   }
 ]

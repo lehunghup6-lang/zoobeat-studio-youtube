@@ -9,11 +9,11 @@ on:
       discover_species:
         description: 'New species to discover from Wikipedia/iNaturalist'
         required: false
-        default: '5'
+        default: '12'
       per_pillar:
         description: 'Fresh candidate ideas per pillar'
         required: false
-        default: '10'
+        default: '15'
 
 permissions:
   contents: write
@@ -46,8 +46,8 @@ jobs:
       - name: Stage 1 — Scrape New Wildlife Species & Candidate Ideas
         run: |
           python -m scripts.scrape_ideas \
-            --discover-species "${{ github.event.inputs.discover_species || '5' }}" \
-            --per-pillar "${{ github.event.inputs.per_pillar || '10' }}"
+            --discover-species "${{ github.event.inputs.discover_species || '12' }}" \
+            --per-pillar "${{ github.event.inputs.per_pillar || '15' }}"
 
       - name: Stage 2 — Score & Polish Top Viral Ideas (SEO/AEO + Shock CTR + COPPA Gate)
         env:
@@ -58,8 +58,13 @@ jobs:
         run: |
           git config user.name "ZooBeat Studio Bot"
           git config user.email "bot@zoobeatstudio.local"
-          git add data/animal_catalog.json state/ideas_pool.json state/idea_evaluations.json
+          for f in data/animal_catalog.json state/ideas_pool.json state/idea_evaluations.json state/scraper_cursor.json; do
+            [ -f "$f" ] && git add "$f"
+          done
           if ! git diff --staged --quiet; then
             git commit -m "chore(ideas): weekly wildlife scrape & viral idea evaluation [skip ci]"
-            git pull --rebase origin main && git push
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 3
+            done
           fi

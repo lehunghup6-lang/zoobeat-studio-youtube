@@ -7,6 +7,12 @@ jobs/
 *.mp4
 *.wav
 *.mp3
+!assets/bgm/*.mp3
+!assets/bgm/*.wav
+!assets/bgm/*.ogg
+state/*.db
+state/*.db-journal
+state/*.db-wal
 state/client_secrets.json
 state/yt_oauth_token.json
 state/yt_oauth_token.b64
