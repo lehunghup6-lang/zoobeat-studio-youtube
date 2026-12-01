@@ -15,6 +15,7 @@ import asyncio
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -96,6 +97,33 @@ async def _synth_tts_with_words(text: str, voice_cfg: dict[str, str], out_mp3: P
     except Exception as g_exc:
         last_err = g_exc
     raise RuntimeError(f"TTS failed after edge-tts + gTTS fallbacks: {last_err}")
+
+
+def _time_stretch_wav(samples: np.ndarray, speed: float, sr: int = SR) -> np.ndarray:
+    """Pitch-preserving audio speed-up via FFmpeg `atempo` (safe 1.04..1.35)."""
+    if len(samples) < int(sr * 0.25) or speed <= 1.02:
+        return samples
+    spd = max(1.04, min(1.35, float(speed)))
+    raw = np.nan_to_num(samples, nan=0.0, posinf=0.0, neginf=0.0).astype(np.float32)
+    try:
+        proc = subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "pipe:0",
+                "-filter:a", f"atempo={spd:.4f}",
+                "-f", "f32le", "-ar", str(sr), "-ac", "1", "pipe:1",
+            ],
+            input=raw.tobytes(),
+            capture_output=True,
+            timeout=25,
+            check=True,
+        )
+        out = np.frombuffer(proc.stdout, dtype=np.float32).copy()
+        if len(out) > int(sr * 0.2):
+            return np.nan_to_num(out, nan=0.0, posinf=0.0, neginf=0.0)
+    except Exception:
+        pass
+    return raw
 
 
 def _fmt_srt_time(sec: float) -> str:
@@ -260,6 +288,25 @@ def produce_job(job_dir: Path) -> Path:
             add_each = shortfall / max(1, len(scene_audio_events))
             for ev in scene_audio_events:
                 ev["dur_sec"] += add_each
+
+        # Auto-tempo safety guard: guarantee Shorts NEVER exceed 58.5s even with gTTS or wordy Gemini hooks
+        after_trim = sum(ev["dur_sec"] for ev in scene_audio_events)
+        if after_trim > 55.2:
+            spd = min(1.30, max(1.06, after_trim / 53.2))
+            for idx_e, ev in enumerate(scene_audio_events):
+                if len(ev["tts_wav"]) > 0:
+                    ev["tts_wav"] = _time_stretch_wav(ev["tts_wav"], spd, sr=SR)
+                    ev["tts_dur"] = len(ev["tts_wav"]) / SR
+                    for wd in scenes[idx_e].get("words", []) or []:
+                        wd["start"] = max(0.0, (wd["start"] - 0.14) / spd) + 0.14
+                        wd["end"] = max(wd["start"] + 0.03, (wd["end"] - 0.14) / spd + 0.14)
+                if ev["call_offset"] > 0 and ev["tts_dur"] > 0:
+                    ev["call_offset"] = (ev["tts_dur"] + 0.14) if ev["mode"] != "spot_guess" else 0.22
+                call_d = len(ev["call_wav"]) / SR if len(ev["call_wav"]) > 0 else 0.0
+                floor_d = max(2.2, ev["tts_dur"] + (min(call_d, 1.8) if ev["call_offset"] > 0 else 0.0) + 0.22)
+                ev["dur_sec"] = max(floor_d, ev["dur_sec"] / spd)
+            new_tot = sum(ev["dur_sec"] for ev in scene_audio_events)
+            print(f"[02_media] Auto-tempo guard applied ({spd:.2f}x) -> {new_tot:.2f}s", flush=True)
     elif fmt == "long":
         if raw_total < 242.0:
             # Ensure crisp 4m05s+ watch-time floor with extra musical groove & guess time

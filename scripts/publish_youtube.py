@@ -18,9 +18,12 @@ import argparse
 import base64
 import json
 import os
+import random
+import re
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -91,6 +94,50 @@ def _materialize_token(env_var: str, local_path: Path) -> Path | None:
     return local_path if local_path.exists() else None
 
 
+def _sanitize_yt_text(text: str) -> str:
+    """Remove characters rejected by YouTube Data API v3 (`<`, `>`) and normalize horizontal spacing."""
+    out = re.sub(r"[<>]+", "", text or "")
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    return out.strip()
+
+
+def _is_transient_http_error(exc: Exception) -> tuple[bool, int | None, bool]:
+    """Return (is_transient, http_status, is_quota_exceeded)."""
+    status = getattr(getattr(exc, "resp", None), "status", None)
+    content = ""
+    try:
+        raw_c = getattr(exc, "content", b"")
+        content = raw_c.decode("utf-8", errors="ignore") if isinstance(raw_c, bytes) else str(raw_c or "")
+    except Exception:
+        content = str(exc)
+    low = content.lower()
+    if status == 403 and ("quotaexceeded" in low or "dailylimitexceeded" in low):
+        return False, status, True
+    if status in (429, 500, 502, 503, 504):
+        return True, status, False
+    return isinstance(exc, (TimeoutError, ConnectionError, OSError, BrokenPipeError)), status, False
+
+
+def _execute_with_retry(fn: Any, label: str, max_retries: int = 5) -> Any:
+    """Execute a YouTube API call with exponential backoff + jitter on transient network/5xx/429 errors."""
+    last_exc: Exception | None = None
+    for attempt in range(max_retries):
+        try:
+            return fn()
+        except Exception as exc:
+            last_exc = exc
+            transient, status, is_quota = _is_transient_http_error(exc)
+            if is_quota:
+                print(f"[04_publish] QUOTA_EXCEEDED during {label}: {exc}", flush=True)
+                raise
+            if not transient or attempt >= max_retries - 1:
+                raise
+            wait_s = min(45.0, (2.0 ** attempt) + random.uniform(0.3, 1.4))
+            print(f"[04_publish] Retry {attempt + 1}/{max_retries - 1} for {label} (status={status}): {exc} -> wait {wait_s:.1f}s", flush=True)
+            time.sleep(wait_s)
+    raise RuntimeError(f"{label} failed: {last_exc}")
+
+
 def get_youtube_client() -> Any:
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
@@ -100,11 +147,11 @@ def get_youtube_client() -> Any:
     if not tok_path:
         raise RuntimeError(
             "Missing YouTube OAuth token (`state/yt_oauth_token.json` or `YT_OAUTH_TOKEN_B64`). "
-            "Run `python -m scripts.04_publish_youtube --auth-api` after placing `state/client_secrets.json`."
+            "Run `python -m scripts.publish_youtube --auth-api` after placing `state/client_secrets.json`."
         )
     creds = Credentials.from_authorized_user_file(str(tok_path), SCOPES)
     if creds.expired and creds.refresh_token:
-        creds.refresh(Request())
+        _execute_with_retry(lambda: creds.refresh(Request()), "oauth_refresh", max_retries=3)
         # Persist refreshed token locally if running on local disk
         if tok_path == STATE_DIR / "yt_oauth_token.json":
             tok_path.write_text(creds.to_json(), encoding="utf-8")
@@ -117,7 +164,7 @@ def get_youtube_client() -> Any:
 
 def _assert_expected_channel(yt: Any) -> str:
     """Abort immediately if OAuth credentials point to any channel other than CHANNEL_ID."""
-    ch_resp = yt.channels().list(part="snippet", mine=True).execute()
+    ch_resp = _execute_with_retry(lambda: yt.channels().list(part="snippet", mine=True).execute(), "channel_verify", max_retries=3)
     items = ch_resp.get("items", [])
     if not items:
         raise RuntimeError("No YouTube channel found on authorized OAuth credentials.")
@@ -284,11 +331,12 @@ def publish_job(job_dir: Path, backend: str = "api", mode: str = "public", uploa
     else:
         status_body["privacyStatus"] = mode if mode in ("public", "unlisted", "private") else "unlisted"
 
+    clean_tags = [_sanitize_yt_text(str(t))[:60] for t in plan.get("tags", []) if _sanitize_yt_text(str(t))][:25]
     body = {
         "snippet": {
-            "title": plan["title"][:100],
-            "description": plan["description"][:4950],
-            "tags": plan.get("tags", [])[:25],
+            "title": _sanitize_yt_text(plan["title"])[:100],
+            "description": _sanitize_yt_text(plan["description"])[:4950],
+            "tags": clean_tags,
             "categoryId": YT_CATEGORY_ID,
             "defaultLanguage": "en-US",
             "defaultAudioLanguage": "en-US",
@@ -302,8 +350,22 @@ def publish_job(job_dir: Path, backend: str = "api", mode: str = "public", uploa
         media_body=MediaFileUpload(str(mp4), mimetype="video/mp4", resumable=True, chunksize=4 * 1024 * 1024),
     )
     resp = None
+    chunk_err_count = 0
     while resp is None:
-        _, resp = req.next_chunk()
+        try:
+            _, resp = req.next_chunk()
+            chunk_err_count = 0
+        except Exception as exc:
+            transient, status, is_quota = _is_transient_http_error(exc)
+            if is_quota:
+                print(f"[04_publish] QUOTA_EXCEEDED during video upload: {exc}", flush=True)
+                raise
+            chunk_err_count += 1
+            if not transient or chunk_err_count > 6:
+                raise
+            wait_s = min(60.0, (2.0 ** (chunk_err_count - 1)) + random.uniform(0.3, 1.5))
+            print(f"[04_publish] Upload chunk retry {chunk_err_count}/6 (status={status}): {exc} -> wait {wait_s:.1f}s", flush=True)
+            time.sleep(wait_s)
 
     vid = resp["id"]
     url = f"https://www.youtube.com/shorts/{vid}" if fmt == "short" else f"https://www.youtube.com/watch?v={vid}"
@@ -314,10 +376,13 @@ def publish_job(job_dir: Path, backend: str = "api", mode: str = "public", uploa
         thumb = Path(plan.get("thumbnail_path", ""))
         if thumb.exists():
             try:
-                yt.thumbnails().set(
-                    videoId=vid,
-                    media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg"),
-                ).execute()
+                _execute_with_retry(
+                    lambda: yt.thumbnails().set(
+                        videoId=vid,
+                        media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg"),
+                    ).execute(),
+                    "thumbnails.set",
+                )
             except Exception as exc:
                 print(f"[04_publish] Thumbnail warn: {exc}", flush=True)
 
@@ -327,10 +392,13 @@ def publish_job(job_dir: Path, backend: str = "api", mode: str = "public", uploa
         try:
             pl_id = _resolve_or_create_playlist(yt, pl_title)
             if pl_id:
-                yt.playlistItems().insert(
-                    part="snippet",
-                    body={"snippet": {"playlistId": pl_id, "resourceId": {"kind": "youtube#video", "videoId": vid}}},
-                ).execute()
+                _execute_with_retry(
+                    lambda: yt.playlistItems().insert(
+                        part="snippet",
+                        body={"snippet": {"playlistId": pl_id, "resourceId": {"kind": "youtube#video", "videoId": vid}}},
+                    ).execute(),
+                    "playlistItems.insert",
+                )
         except Exception as exc:
             print(f"[04_publish] Playlist warn: {exc}", flush=True)
 
@@ -339,11 +407,14 @@ def publish_job(job_dir: Path, backend: str = "api", mode: str = "public", uploa
         srt_p = job_dir / "captions_en.srt"
         if srt_p.exists():
             try:
-                yt.captions().insert(
-                    part="snippet",
-                    body={"snippet": {"videoId": vid, "language": "en", "name": "English", "isDraft": False}},
-                    media_body=MediaFileUpload(str(srt_p), mimetype="application/octet-stream"),
-                ).execute()
+                _execute_with_retry(
+                    lambda: yt.captions().insert(
+                        part="snippet",
+                        body={"snippet": {"videoId": vid, "language": "en", "name": "English", "isDraft": False}},
+                        media_body=MediaFileUpload(str(srt_p), mimetype="application/octet-stream"),
+                    ).execute(),
+                    "captions.insert",
+                )
             except Exception as exc:
                 print(f"[04_publish] Captions warn: {exc}", flush=True)
 

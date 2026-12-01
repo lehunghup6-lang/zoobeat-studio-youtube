@@ -8,13 +8,36 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import json
 from datetime import datetime, timezone
 
-from config.settings import DAILY_SHORT_SLOTS, WARMUP_PROFILES, resolve_warmup_stage
+from config.settings import DAILY_SHORT_SLOTS, REGISTRY_VIDEOS_JSON, WARMUP_PROFILES, resolve_warmup_stage
 from scripts.plan_episode import plan_episode
 from scripts.produce_media import produce_job
 from scripts.qc_gate import audit_job
 from scripts.publish_youtube import publish_job
+
+
+def _already_uploaded_today(fmt: str, slot: int) -> str | None:
+    """Return existing uploaded YouTube URL if this slot already succeeded today (prevents duplicate cron uploads)."""
+    if slot <= 0 or not REGISTRY_VIDEOS_JSON.exists():
+        return None
+    today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    slot_tag = f"_s{slot}_"
+    try:
+        vids = json.loads(REGISTRY_VIDEOS_JSON.read_text(encoding="utf-8-sig"))
+        for v in vids:
+            if (
+                v.get("status") == "uploaded"
+                and v.get("format") == fmt
+                and slot_tag in str(v.get("job_id", ""))
+                and str(v.get("created_at") or "").startswith(today_utc)
+                and v.get("youtube_url")
+            ):
+                return str(v["youtube_url"])
+    except Exception:
+        pass
+    return None
 
 
 def run_single(
@@ -25,13 +48,29 @@ def run_single(
     mode: str,
     upload_captions: bool = False,
 ) -> dict:
-    job_dir = plan_episode(fmt=fmt, pillar=pillar, slot=slot)
-    produce_job(job_dir)
-    qc = audit_job(job_dir)
-    if not qc["passed"]:
-        raise RuntimeError(f"QC Gate BLOCKED publishing for {job_dir.name}: {qc['issues']}")
-    res = publish_job(job_dir, backend=backend, mode=mode, upload_captions=upload_captions)
-    return {"job_dir": str(job_dir), "qc": qc, "publish": res}
+    if backend == "api":
+        dup_url = _already_uploaded_today(fmt, slot)
+        if dup_url:
+            print(f"[pipeline] Slot {slot} ({fmt}) already uploaded today ({dup_url}); skipping duplicate run.", flush=True)
+            return {"status": "skipped_duplicate", "url": dup_url}
+
+    last_err: Exception | None = None
+    for attempt in range(1, 3):
+        try:
+            job_dir = plan_episode(fmt=fmt, pillar=pillar, slot=slot)
+            produce_job(job_dir)
+            qc = audit_job(job_dir)
+            if not qc["passed"]:
+                raise RuntimeError(f"QC Gate BLOCKED publishing for {job_dir.name}: {qc['issues']}")
+            res = publish_job(job_dir, backend=backend, mode=mode, upload_captions=upload_captions)
+            return {"job_dir": str(job_dir), "qc": qc, "publish": res}
+        except Exception as exc:
+            last_err = exc
+            if attempt == 1:
+                print(f"[pipeline] Attempt 1 failed ({exc}); retrying with fresh episode...", flush=True)
+                continue
+            raise
+    raise RuntimeError(f"Pipeline failed: {last_err}")
 
 
 def main() -> None:

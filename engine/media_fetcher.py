@@ -312,6 +312,9 @@ def fetch_animal_photos(animal: dict[str, Any], count: int = 2, variant_seed: in
         if len(candidates) < 6:
             candidates.extend(_query_openverse_photos(animal["name"], limit=5))
 
+    if animal.get("default_photo_url"):
+        candidates.append(str(animal["default_photo_url"]))
+
     seen: set[str] = set()
     uniq_urls: list[str] = []
     for u in candidates:
@@ -320,7 +323,8 @@ def fetch_animal_photos(animal: dict[str, Any], count: int = 2, variant_seed: in
             uniq_urls.append(u)
 
     scored: list[tuple[float, str, Image.Image]] = []
-    for idx_u, u in enumerate(uniq_urls[:12]):
+    fallback_imgs: list[tuple[str, Image.Image]] = []
+    for idx_u, u in enumerate(uniq_urls[:14]):
         im = _download_image(u)
         if im is None:
             continue
@@ -330,8 +334,13 @@ def fetch_animal_photos(animal: dict[str, Any], count: int = 2, variant_seed: in
             if idx_u == 0:
                 sc += 0.85
             scored.append((sc, u, im))
+        elif im.width >= 400 and im.height >= 300 and not any(tok in (u or "").lower() for tok in BAD_IMG_TOKENS):
+            fallback_imgs.append((u, im))
         if len(scored) >= max(count + 2, 4):
             break
+
+    if not scored and fallback_imgs:
+        scored = [(0.5, u, im) for u, im in fallback_imgs[:max(count, 2)]]
 
     scored.sort(key=lambda x: x[0], reverse=True)
     for idx, (_, u, im) in enumerate(scored[:max(count + 1, 3)]):

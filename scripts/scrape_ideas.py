@@ -160,6 +160,7 @@ def _build_species_entry(
     extract: str,
     taxon: str = "Mammalia",
     has_real_sound: bool = False,
+    default_photo_url: str = "",
 ) -> dict[str, Any]:
     aid = _slug(common_name)
     first_sent = extract.split(". ")[0].strip().rstrip(".") + "."
@@ -167,7 +168,7 @@ def _build_species_entry(
         first_sent = first_sent[:152].rsplit(" ", 1)[0] + "."
     rng = random.Random(aid)
     vol = rng.randint(72, 95) if has_real_sound else rng.randint(42, 86)
-    return {
+    entry: dict[str, Any] = {
         "id": aid,
         "name": common_name,
         "scientific_name": sci_name,
@@ -189,6 +190,9 @@ def _build_species_entry(
         "top_speed_label": f"{rng.randint(15, 48)} mph",
         "emoji": "🐾",
     }
+    if default_photo_url:
+        entry["default_photo_url"] = default_photo_url
+    return entry
 
 
 def _discover_via_inaturalist(
@@ -265,7 +269,8 @@ def _discover_via_inaturalist(
                         continue
                     wd = wr.json()
                     extract = sanitize_coppa_safe(wd.get("extract") or "")
-                    if len(extract) < 60 or not (wd.get("originalimage") or wd.get("thumbnail")):
+                    wiki_img = (wd.get("originalimage") or {}).get("source") or (wd.get("thumbnail") or {}).get("source") or ""
+                    if len(extract) < 60 or not wiki_img:
                         continue
                 except Exception:
                     continue
@@ -284,7 +289,11 @@ def _discover_via_inaturalist(
                     except Exception:
                         has_sound = False
 
-                entry = _build_species_entry(common_name, sci_name, extract, taxon=taxon, has_real_sound=has_sound)
+                inat_dp = ((tx.get("default_photo") or {}).get("medium_url") or "").replace("medium", "large")
+                backup_url = wiki_img or inat_dp
+                entry = _build_species_entry(
+                    common_name, sci_name, extract, taxon=taxon, has_real_sound=has_sound, default_photo_url=backup_url
+                )
                 catalog.append(entry)
                 existing_ids.add(aid)
                 existing_sci.add(sci_name.lower())
@@ -329,9 +338,10 @@ def scrape_new_species(max_add: int = 5) -> int:
                 continue
             d = r.json()
             extract = sanitize_coppa_safe(d.get("extract") or "")
-            if len(extract) < 60 or not (d.get("originalimage") or d.get("thumbnail")):
+            wiki_img = (d.get("originalimage") or {}).get("source") or (d.get("thumbnail") or {}).get("source") or ""
+            if len(extract) < 60 or not wiki_img:
                 continue
-            entry = _build_species_entry(common_name, sci_name, extract, has_real_sound=True)
+            entry = _build_species_entry(common_name, sci_name, extract, has_real_sound=True, default_photo_url=wiki_img)
             catalog.append(entry)
             existing_ids.add(aid)
             existing_sci.add(sci_name.lower())

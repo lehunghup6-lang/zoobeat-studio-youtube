@@ -1,18 +1,21 @@
 name: ZooBeat Studio — Auto Produce & Publish (4 Shorts + 1 Long/Day)
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 on:
   schedule:
-    # 4 Daily Shorts Peak Slots + 1 Daily 16:9 Full Episode Slot (Global US/UK/EU/Asia waves)
-    # Slot 1 (Short — Sound Quiz):   13:00 UTC (08:00 EST / 20:00 VN)
-    # Slot 2 (Short — Animal Beats): 16:30 UTC (11:30 EST / 23:30 VN)
-    # Slot 5 (Long  — Mega Episode): 18:30 UTC (13:30 EST / 01:30 VN)
-    # Slot 3 (Short — Showdown VS):  20:30 UTC (15:30 EST / 03:30 VN)
-    # Slot 4 (Short — Spot Hidden):  00:30 UTC (19:30 EST / 07:30 VN)
-    - cron: '0 13 * * *'
-    - cron: '30 16 * * *'
-    - cron: '30 18 * * *'
-    - cron: '30 20 * * *'
-    - cron: '30 0 * * *'
+    # 4 Daily Shorts Peak Slots + 1 Daily 16:9 Full Episode Slot (shifted off congested :00/:30 slots!)
+    # Slot 1 (Short — Sound Quiz):   13:07 UTC (08:07 EST / 20:07 VN)
+    # Slot 2 (Short — Animal Beats): 16:37 UTC (11:37 EST / 23:37 VN)
+    # Slot 5 (Long  — Mega Episode): 18:37 UTC (13:37 EST / 01:37 VN)
+    # Slot 3 (Short — Showdown VS):  20:37 UTC (15:37 EST / 03:37 VN)
+    # Slot 4 (Short — Spot Hidden):  00:37 UTC (19:37 EST / 07:37 VN)
+    - cron: '7 13 * * *'
+    - cron: '37 16 * * *'
+    - cron: '37 18 * * *'
+    - cron: '37 20 * * *'
+    - cron: '37 0 * * *'
   workflow_dispatch:
     inputs:
       slot:
@@ -81,20 +84,30 @@ jobs:
           RAW_FMT="${{ github.event.inputs.format || 'auto' }}"
           RAW_WARMUP="${{ github.event.inputs.warmup_stage || vars.ZOOBEAT_WARMUP_STAGE || 'auto' }}"
           RAW_MODE="${{ github.event.inputs.mode || 'public' }}"
+          CRON_EXPR="${{ github.event.schedule }}"
           UTC_H=$((10#$(date -u +%H)))
 
           if [ "$RAW_SLOT" = "auto" ]; then
-            if [ "$UTC_H" -ge 12 ] && [ "$UTC_H" -le 14 ]; then
-              SLOT="1"; FMT="short"
-            elif [ "$UTC_H" -ge 15 ] && [ "$UTC_H" -le 17 ]; then
-              SLOT="2"; FMT="short"
-            elif [ "$UTC_H" -ge 18 ] && [ "$UTC_H" -le 19 ]; then
-              SLOT="5"; FMT="long"
-            elif [ "$UTC_H" -ge 20 ] && [ "$UTC_H" -le 22 ]; then
-              SLOT="3"; FMT="short"
-            else
-              SLOT="4"; FMT="short"
-            fi
+            case "$CRON_EXPR" in
+              "7 13 * * *")  SLOT="1"; FMT="short" ;;
+              "37 16 * * *") SLOT="2"; FMT="short" ;;
+              "37 18 * * *") SLOT="5"; FMT="long" ;;
+              "37 20 * * *") SLOT="3"; FMT="short" ;;
+              "37 0 * * *")  SLOT="4"; FMT="short" ;;
+              *)
+                if [ "$UTC_H" -ge 12 ] && [ "$UTC_H" -le 14 ]; then
+                  SLOT="1"; FMT="short"
+                elif [ "$UTC_H" -ge 15 ] && [ "$UTC_H" -le 17 ]; then
+                  SLOT="2"; FMT="short"
+                elif [ "$UTC_H" -ge 18 ] && [ "$UTC_H" -le 19 ]; then
+                  SLOT="5"; FMT="long"
+                elif [ "$UTC_H" -ge 20 ] && [ "$UTC_H" -le 22 ]; then
+                  SLOT="3"; FMT="short"
+                else
+                  SLOT="4"; FMT="short"
+                fi
+                ;;
+            esac
           else
             SLOT="$RAW_SLOT"
             FMT="$RAW_FMT"
@@ -106,7 +119,7 @@ jobs:
           echo "format=$FMT" >> "$GITHUB_OUTPUT"
           echo "warmup=$RAW_WARMUP" >> "$GITHUB_OUTPUT"
           echo "mode=$RAW_MODE" >> "$GITHUB_OUTPUT"
-          echo "Resolved UTC_H=$UTC_H -> slot=$SLOT format=$FMT warmup=$RAW_WARMUP mode=$RAW_MODE"
+          echo "Resolved CRON='$CRON_EXPR' UTC_H=$UTC_H -> slot=$SLOT format=$FMT warmup=$RAW_WARMUP mode=$RAW_MODE"
 
       - name: Daily Live YouTube Analytics Sync (2 API units on Slot 0/1)
         env:
@@ -165,6 +178,19 @@ jobs:
             jobs/*/captions_en.srt
           retention-days: 7
 
+      - name: Notify Telegram on Failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            MSG="⚠️ ZooBeat Studio Actions FAILED! Slot=${{ steps.resolve.outputs.slot }} | Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              -d "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=${MSG}" || true
+          fi
+
       - name: Commit Anti-Duplication & Analytics State Back to GitHub
         if: always()
         run: |
@@ -176,7 +202,7 @@ jobs:
           if ! git diff --staged --quiet; then
             git commit -m "chore(state): sync ZooBeat Studio anti-dup registry [skip ci]"
             for i in 1 2 3; do
-              git pull --rebase origin main && git push && break
+              git pull --rebase --autostash origin main && git push && break
               sleep 3
             done
           fi

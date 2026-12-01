@@ -1,9 +1,12 @@
 name: ZooBeat Studio — Weekly Wildlife Data Scrape & Viral Idea Evaluation
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 on:
   schedule:
-    # Every Sunday 04:00 UTC (11:00 VN): discover fresh real species & score next week's viral ideas!
-    - cron: '0 4 * * 0'
+    # Every Sunday 04:11 UTC (11:11 VN): discover fresh real species & score next week's viral ideas!
+    - cron: '11 4 * * 0'
   workflow_dispatch:
     inputs:
       discover_species:
@@ -64,7 +67,7 @@ jobs:
           if ! git diff --staged --quiet; then
             git commit -m "chore(ideas): weekly wildlife scrape & viral idea evaluation [skip ci]"
             for i in 1 2 3; do
-              git pull --rebase origin main && git push && break
+              git pull --rebase --autostash origin main && git push && break
               sleep 3
             done
           fi
