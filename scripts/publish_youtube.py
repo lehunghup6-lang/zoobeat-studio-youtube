@@ -115,19 +115,41 @@ def get_youtube_client() -> Any:
     return build("youtube", "v3", credentials=creds)
 
 
+def _assert_expected_channel(yt: Any) -> str:
+    """Abort immediately if OAuth credentials point to any channel other than CHANNEL_ID."""
+    ch_resp = yt.channels().list(part="snippet", mine=True).execute()
+    items = ch_resp.get("items", [])
+    if not items:
+        raise RuntimeError("No YouTube channel found on authorized OAuth credentials.")
+    ch = items[0]
+    cid = ch.get("id", "")
+    sn = ch.get("snippet", {})
+    title = sn.get("title", "")
+    handle = sn.get("customUrl", "")
+    if cid != CHANNEL_ID:
+        raise RuntimeError(
+            f"WRONG YOUTUBE CHANNEL AUTHORIZED! Got '{title}' ({handle}, id={cid}), "
+            f"expected '{CHANNEL_NAME}' (id={CHANNEL_ID}). Aborting cleanly without saving/uploading."
+        )
+    return title
+
+
 def run_oauth_auth() -> None:
     from google_auth_oauthlib.flow import InstalledAppFlow
+    from googleapiclient.discovery import build
 
     secrets = STATE_DIR / "client_secrets.json"
     if not secrets.exists():
         raise FileNotFoundError(f"Place Google Desktop OAuth JSON at {secrets} first.")
     flow = InstalledAppFlow.from_client_secrets_file(str(secrets), SCOPES)
     creds = flow.run_local_server(port=0, prompt="consent", access_type="offline")
+    yt = build("youtube", "v3", credentials=creds)
+    ch_title = _assert_expected_channel(yt)
     tok_json = creds.to_json()
     (STATE_DIR / "yt_oauth_token.json").write_text(tok_json, encoding="utf-8")
     b64 = base64.b64encode(tok_json.encode("utf-8")).decode("ascii")
     (STATE_DIR / "yt_oauth_token.b64").write_text(b64, encoding="utf-8")
-    print(f"[04_publish] OAuth SUCCESS! Saved token & base64 to {STATE_DIR}", flush=True)
+    print(f"[04_publish] OAuth SUCCESS for verified channel '{ch_title}' ({CHANNEL_ID})! Saved token & base64 to {STATE_DIR}", flush=True)
 
 
 def upload_brand_assets_via_api() -> None:
@@ -135,6 +157,7 @@ def upload_brand_assets_via_api() -> None:
     from googleapiclient.http import MediaFileUpload
 
     yt = get_youtube_client()
+    _assert_expected_channel(yt)
     # Verify connected channel matches ZooBeat Studio
     ch_resp = yt.channels().list(part="snippet,brandingSettings", mine=True).execute()
     items = ch_resp.get("items", [])
@@ -245,6 +268,7 @@ def publish_job(job_dir: Path, backend: str = "api", mode: str = "public", uploa
     from googleapiclient.http import MediaFileUpload
 
     yt = get_youtube_client()
+    _assert_expected_channel(yt)
     status_body: dict[str, Any] = {
         "selfDeclaredMadeForKids": MADE_FOR_KIDS,
         "containsSyntheticMedia": False,
