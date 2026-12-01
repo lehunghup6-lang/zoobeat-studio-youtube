@@ -1,5 +1,15 @@
 [
   {
+    "episode_key": "1656475b0fc36df5",
+    "format": "short",
+    "pillar": "showdown",
+    "title": "Red Panda vs Koala: Ultimate Tree Ninja Showdown #Shorts",
+    "animals_json": "[\"red_panda\", \"koala\"]",
+    "status": "planned",
+    "created_at": "2026-12-01 20:01:04",
+    "updated_at": "2026-12-01 20:01:04"
+  },
+  {
     "episode_key": "f41e698e294f8bfe",
     "format": "long",
     "pillar": "mega_mix",
