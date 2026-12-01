@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "episode_key": "7199d1d81b06e0dd",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "title": "Hear The Hidden Ninja Beasts? #Shorts",
+    "animals_json": "[\"hippopotamus\", \"humpback_whale\", \"great_horned_owl\"]",
+    "status": "planned",
+    "created_at": "2026-12-01 12:20:15",
+    "updated_at": "2026-12-01 12:20:15"
+  }
+]
