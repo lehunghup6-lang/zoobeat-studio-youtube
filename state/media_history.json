@@ -1,11 +1,18 @@
 {
   "hippopotamus": [
-    "pexels:35633693"
+    "pexels:35633693",
+    "pexels:30561040"
   ],
   "humpback_whale": [
     "pexels:11279748"
   ],
   "great_horned_owl": [
     "pexels:10906676"
+  ],
+  "domestic_cat": [
+    "pexels:14458880"
+  ],
+  "bengal_tiger": [
+    "pexels:7378625"
   ]
 }
