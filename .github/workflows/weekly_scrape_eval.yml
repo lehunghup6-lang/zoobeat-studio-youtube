@@ -4,9 +4,7 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 on:
-  schedule:
-    # Every Sunday 04:11 UTC (11:11 VN): discover fresh real species & score next week's viral ideas!
-    - cron: '11 4 * * 0'
+  # Triggered reliably on exact schedule via cron-job.org (every Sunday 11:00 GMT+7 / 04:00 UTC)
   workflow_dispatch:
     inputs:
       discover_species:

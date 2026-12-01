@@ -4,24 +4,13 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 on:
-  schedule:
-    # 4 Daily Shorts Peak Slots + 1 Daily 16:9 Full Episode Slot (shifted off congested :00/:30 slots!)
-    # Slot 1 (Short — Sound Quiz):   13:07 UTC (08:07 EST / 20:07 VN)
-    # Slot 2 (Short — Animal Beats): 16:37 UTC (11:37 EST / 23:37 VN)
-    # Slot 5 (Long  — Mega Episode): 18:37 UTC (13:37 EST / 01:37 VN)
-    # Slot 3 (Short — Showdown VS):  20:37 UTC (15:37 EST / 03:37 VN)
-    # Slot 4 (Short — Spot Hidden):  00:37 UTC (19:37 EST / 07:37 VN)
-    - cron: '7 13 * * *'
-    - cron: '37 16 * * *'
-    - cron: '37 18 * * *'
-    - cron: '37 20 * * *'
-    - cron: '37 0 * * *'
+  # Triggered reliably on exact schedule via cron-job.org (20:00, 23:00, 01:00, 03:00, 07:00 GMT+7)
   workflow_dispatch:
     inputs:
       slot:
         description: 'Slot (auto | 0=daily_full | 1=sound_quiz | 2=animal_beats | 3=showdown | 4=hidden_spot | 5=long_mega)'
         required: false
-        default: '1'
+        default: 'auto'
       format:
         description: 'Format (auto | short | long | daily_full)'
         required: false
