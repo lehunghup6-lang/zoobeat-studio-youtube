@@ -1220,5 +1220,93 @@
     },
     "top_speed_label": "45 mph",
     "emoji": "🐾"
+  },
+  {
+    "id": "lynx",
+    "name": "Lynx",
+    "scientific_name": "Lynx lynx",
+    "habitat": "Wild Habitats",
+    "sound_word": "Wild Call",
+    "sound_query": "lynx sound",
+    "direct_aeo_answer": "Lynxs are remarkable wild animals: A lynx is any of the four extant species within the medium-sized wild cat genus Lynx.",
+    "fun_fact": "A lynx is any of the four extant species within the medium-sized wild cat genus Lynx.",
+    "clue": "Rare wildlife star known in nature: A lynx is any of the four extant species within the medium-sized wild cat genu",
+    "camouflage_clue": "Look closely to spot the Lynx blending into its natural habitat.",
+    "has_real_sound": true,
+    "stats": {
+      "speed": 52,
+      "volume": 91,
+      "cuteness": 75,
+      "stealth": 60,
+      "iq": 89
+    },
+    "top_speed_label": "17 mph",
+    "emoji": "🐾"
+  },
+  {
+    "id": "walrus",
+    "name": "Walrus",
+    "scientific_name": "Odobenus rosmarus",
+    "habitat": "Ocean & Reefs",
+    "sound_word": "Wild Call",
+    "sound_query": "walrus sound",
+    "direct_aeo_answer": "Walruss are remarkable wild animals: The walrus is a large pinniped marine mammal with discontinuous distribution about the North Pole in the Arctic Ocean and subarctic seas of the.",
+    "fun_fact": "The walrus is a large pinniped marine mammal with discontinuous distribution about the North Pole in the Arctic Ocean and subarctic seas of the.",
+    "clue": "Rare wildlife star known in nature: The walrus is a large pinniped marine mammal with discontinuous distribution a",
+    "camouflage_clue": "Look closely to spot the Walrus blending into its natural habitat.",
+    "has_real_sound": true,
+    "stats": {
+      "speed": 44,
+      "volume": 83,
+      "cuteness": 92,
+      "stealth": 78,
+      "iq": 71
+    },
+    "top_speed_label": "26 mph",
+    "emoji": "🐾"
+  },
+  {
+    "id": "manatee",
+    "name": "Manatee",
+    "scientific_name": "Trichechus manatus",
+    "habitat": "Ocean & Reefs",
+    "sound_word": "Wild Call",
+    "sound_query": "manatee sound",
+    "direct_aeo_answer": "Manatees are remarkable wild animals: Manatees are large, fully aquatic, mostly herbivorous marine mammals sometimes known as sea cows.",
+    "fun_fact": "Manatees are large, fully aquatic, mostly herbivorous marine mammals sometimes known as sea cows.",
+    "clue": "Rare wildlife star known in nature: Manatees are large, fully aquatic, mostly herbivorous marine mammals sometimes",
+    "camouflage_clue": "Look closely to spot the Manatee blending into its natural habitat.",
+    "has_real_sound": true,
+    "stats": {
+      "speed": 49,
+      "volume": 74,
+      "cuteness": 85,
+      "stealth": 73,
+      "iq": 75
+    },
+    "top_speed_label": "30 mph",
+    "emoji": "🐾"
+  },
+  {
+    "id": "moose",
+    "name": "Moose",
+    "scientific_name": "Alces alces",
+    "habitat": "Arctic & Tundra",
+    "sound_word": "Wild Call",
+    "sound_query": "moose sound",
+    "direct_aeo_answer": "Mooses are remarkable wild animals: The moose or elk is the world's tallest, largest and heaviest extant species of deer and the only extant species in the genus Alces.",
+    "fun_fact": "The moose or elk is the world's tallest, largest and heaviest extant species of deer and the only extant species in the genus Alces.",
+    "clue": "Rare wildlife star known in nature: The moose or elk is the world's tallest, largest and heaviest extant species o",
+    "camouflage_clue": "Look closely to spot the Moose blending into its natural habitat.",
+    "has_real_sound": true,
+    "stats": {
+      "speed": 70,
+      "volume": 89,
+      "cuteness": 97,
+      "stealth": 88,
+      "iq": 77
+    },
+    "top_speed_label": "24 mph",
+    "emoji": "🐾"
   }
 ]

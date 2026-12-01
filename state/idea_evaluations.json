@@ -24,8 +24,8 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00",
-    "polished_title": "Snow Leopard vs Quokka: The Ultimate Survival Shock! #Shorts"
+    "evaluated_at": "2026-12-01T12:19:09.473473+00:00",
+    "polished_title": "Snow Leopard vs Quokka: Who Wins? #Shorts"
   },
   {
     "episode_key": "81b8b34d1a9f994b",
@@ -52,8 +52,36 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00",
-    "polished_title": "Humpback Whale vs Quokka: Insane Size Difference! #Shorts"
+    "evaluated_at": "2026-12-01T12:19:09.473400+00:00",
+    "polished_title": "Humpback Whale vs Quokka: Who Wins? #Shorts"
+  },
+  {
+    "episode_key": "b9d0ad2fdd595296",
+    "format": "short",
+    "pillar": "showdown",
+    "animal_ids": [
+      "beluga_whale",
+      "octopus"
+    ],
+    "animal_names": [
+      "Beluga Whale",
+      "Common Octopus"
+    ],
+    "draft_title": "Beluga Whale vs Common Octopus: Who Wins? #Shorts",
+    "shock_hook": "SHOCKING!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 97.3,
+    "score_breakdown": {
+      "shock_ctr": 25.0,
+      "audio_visual": 23.8,
+      "seo_aeo": 20.0,
+      "retention": 18.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475136+00:00",
+    "polished_title": "Beluga Whale vs Common Octopus: Who Wins? #Shorts"
   },
   {
     "episode_key": "e15075c0b108bc34",
@@ -68,7 +96,7 @@
       "Hippopotamus"
     ],
     "draft_title": "Quokka vs Hippopotamus: Who Wins? #Shorts",
-    "shock_hook": "99% FAIL!",
+    "shock_hook": "NO WAY!",
     "status": "scraped",
     "scraped_at": "2026-12-01T10:48:06.811217+00:00",
     "viral_score": 97.2,
@@ -80,8 +108,8 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00",
-    "polished_title": "Quokka vs Hippopotamus: You Won't Believe This! #Shorts"
+    "evaluated_at": "2026-12-01T12:19:09.474043+00:00",
+    "polished_title": "Quokka vs Hippopotamus: Who Wins? #Shorts"
   },
   {
     "episode_key": "72a5b208c8d6dd33",
@@ -96,7 +124,7 @@
       "Cheetah"
     ],
     "draft_title": "Hippopotamus vs Cheetah: Who Wins? #Shorts",
-    "shock_hook": "REAL BEAST!",
+    "shock_hook": "FATAL HIT!",
     "status": "scraped",
     "scraped_at": "2026-12-01T10:17:18.917099+00:00",
     "viral_score": 96.5,
@@ -108,8 +136,8 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00",
-    "polished_title": "Hippopotamus vs Cheetah: Speed vs Pure Power! #Shorts"
+    "evaluated_at": "2026-12-01T12:19:09.473485+00:00",
+    "polished_title": "Hippopotamus vs Cheetah: Who Wins? #Shorts"
   },
   {
     "episode_key": "0d99f50356d06c66",
@@ -124,7 +152,7 @@
       "Gray Wolf"
     ],
     "draft_title": "Snow Leopard vs Gray Wolf: Who Wins? #Shorts",
-    "shock_hook": "WHO WINS?",
+    "shock_hook": "ULTIMATE!",
     "status": "scraped",
     "scraped_at": "2026-12-01T12:09:40.549813+00:00",
     "viral_score": 96.3,
@@ -136,8 +164,8 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00",
-    "polished_title": "Snow Leopard vs Gray Wolf: Ultimate Predator Clash! #Shorts"
+    "evaluated_at": "2026-12-01T12:19:09.474770+00:00",
+    "polished_title": "Snow Leopard vs Gray Wolf: Who Wins? #Shorts"
   },
   {
     "episode_key": "1685740eb90004c2",
@@ -152,7 +180,7 @@
       "Snow Leopard"
     ],
     "draft_title": "Cheetah vs Snow Leopard: Who Wins? #Shorts",
-    "shock_hook": "TOO FAST!",
+    "shock_hook": "FASTEST?!",
     "status": "scraped",
     "scraped_at": "2026-12-01T10:48:06.811217+00:00",
     "viral_score": 96.1,
@@ -164,8 +192,8 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00",
-    "polished_title": "Cheetah vs Snow Leopard: Fastest Hunter Battle! #Shorts"
+    "evaluated_at": "2026-12-01T12:19:09.474063+00:00",
+    "polished_title": "Cheetah vs Snow Leopard: Who Wins? #Shorts"
   },
   {
     "episode_key": "7199d1d81b06e0dd",
@@ -182,7 +210,7 @@
       "Great Horned Owl"
     ],
     "draft_title": "99% Fail This Real Animal Sound Test! (Hippopotamus?) #Shorts",
-    "shock_hook": "99% FAIL THIS!",
+    "shock_hook": "99% FAIL!",
     "status": "scraped",
     "scraped_at": "2026-12-01T10:17:18.917099+00:00",
     "viral_score": 95.8,
@@ -194,7 +222,8 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473193+00:00",
+    "polished_title": "99% Fail This Real Animal Sound Test! #Shorts"
   },
   {
     "episode_key": "fdf25ae551b936a4",
@@ -211,7 +240,7 @@
       "Bengal Tiger"
     ],
     "draft_title": "99% Fail This Real Animal Sound Test! (Hippopotamus?) #Shorts",
-    "shock_hook": "99% FAIL THIS!",
+    "shock_hook": "REAL VOICE?",
     "status": "scraped",
     "scraped_at": "2026-12-01T12:09:40.549813+00:00",
     "viral_score": 95.5,
@@ -223,7 +252,36 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474563+00:00",
+    "polished_title": "Can You Guess This Secret Animal Sound? #Shorts"
+  },
+  {
+    "episode_key": "58ed2d1b7c7c79f5",
+    "format": "short",
+    "pillar": "showdown",
+    "animal_ids": [
+      "african_lion",
+      "bottlenose_dolphin"
+    ],
+    "animal_names": [
+      "African Lion",
+      "Bottlenose Dolphin"
+    ],
+    "draft_title": "African Lion vs Bottlenose Dolphin: Who Wins? #Shorts",
+    "shock_hook": "WILD SHOW!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 95.3,
+    "score_breakdown": {
+      "shock_ctr": 23.6,
+      "audio_visual": 23.2,
+      "seo_aeo": 20.0,
+      "retention": 18.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475121+00:00",
+    "polished_title": "African Lion vs Bottlenose Dolphin: Who Wins? #Shorts"
   },
   {
     "episode_key": "c90e515c5d9fd801",
@@ -252,7 +310,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473884+00:00"
   },
   {
     "episode_key": "e0f9af837c062c1c",
@@ -281,7 +339,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473796+00:00"
   },
   {
     "episode_key": "2f530d10f1d50142",
@@ -310,7 +368,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473543+00:00"
   },
   {
     "episode_key": "c85cf5b375b77658",
@@ -339,7 +397,36 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474192+00:00"
+  },
+  {
+    "episode_key": "f5c1e9fb1870c925",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "bald_eagle",
+      "cheetah",
+      "snow_leopard"
+    ],
+    "animal_names": [
+      "Bald Eagle",
+      "Cheetah",
+      "Snow Leopard"
+    ],
+    "draft_title": "Can You Spot All 3 Hidden Animals? (Bald Eagle) #Shorts",
+    "shock_hook": "SPOT ALL 3!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 94.7,
+    "score_breakdown": {
+      "shock_ctr": 23.0,
+      "audio_visual": 23.7,
+      "seo_aeo": 20.0,
+      "retention": 18.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475207+00:00"
   },
   {
     "episode_key": "961bc613073d809b",
@@ -366,7 +453,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473446+00:00"
   },
   {
     "episode_key": "f41e698e294f8bfe",
@@ -413,7 +500,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473747+00:00"
   },
   {
     "episode_key": "525aeb9547a4252f",
@@ -460,7 +547,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474354+00:00"
   },
   {
     "episode_key": "2d8a0e0574a8efa9",
@@ -507,7 +594,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474464+00:00"
   },
   {
     "episode_key": "a008c286dd33cb3e",
@@ -554,7 +641,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474328+00:00"
   },
   {
     "episode_key": "d35387bb2d4773d8",
@@ -581,7 +668,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474122+00:00"
   },
   {
     "episode_key": "26670a8c9a747b0b",
@@ -628,7 +715,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474410+00:00"
   },
   {
     "episode_key": "52cfa85f063aec5e",
@@ -675,7 +762,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474881+00:00"
   },
   {
     "episode_key": "a8153ddde611fc19",
@@ -702,7 +789,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474796+00:00"
   },
   {
     "episode_key": "6410b19971764883",
@@ -749,7 +836,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473722+00:00"
   },
   {
     "episode_key": "a486e3f0d5f492fc",
@@ -776,7 +863,36 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474082+00:00"
+  },
+  {
+    "episode_key": "e076437e1c5ac8f8",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "gray_wolf",
+      "african_elephant",
+      "american_flamingo"
+    ],
+    "animal_names": [
+      "Gray Wolf",
+      "African Elephant",
+      "American Flamingo"
+    ],
+    "draft_title": "99% Fail This Real Animal Sound Test! (Gray Wolf?) #Shorts",
+    "shock_hook": "99% FAIL THIS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 92.5,
+    "score_breakdown": {
+      "shock_ctr": 19.7,
+      "audio_visual": 23.9,
+      "seo_aeo": 20.0,
+      "retention": 19.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475008+00:00"
   },
   {
     "episode_key": "9ad81ccb5f1585b5",
@@ -823,7 +939,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473655+00:00"
   },
   {
     "episode_key": "18a99aee23749901",
@@ -852,7 +968,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473220+00:00"
   },
   {
     "episode_key": "e58450da7a0a65ab",
@@ -881,7 +997,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473843+00:00"
   },
   {
     "episode_key": "00e28947f18f9c88",
@@ -910,7 +1026,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.896814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473177+00:00"
   },
   {
     "episode_key": "ae38717295a17bb6",
@@ -957,7 +1073,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473707+00:00"
   },
   {
     "episode_key": "129b94e3cc0878c3",
@@ -984,7 +1100,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474728+00:00"
   },
   {
     "episode_key": "5ce9abfbcdd6cff5",
@@ -1013,7 +1129,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473251+00:00"
   },
   {
     "episode_key": "8920f61451bf13b4",
@@ -1042,7 +1158,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473772+00:00"
   },
   {
     "episode_key": "70627747f9ce22a0",
@@ -1073,7 +1189,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474683+00:00"
   },
   {
     "episode_key": "84d34d537a276d66",
@@ -1102,7 +1218,54 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474543+00:00"
+  },
+  {
+    "episode_key": "07af78278770dffc",
+    "format": "long",
+    "pillar": "mega_mix",
+    "animal_ids": [
+      "african_grey_parrot",
+      "hippopotamus",
+      "orca",
+      "african_elephant",
+      "lynx",
+      "pallas_s_cat",
+      "ring_tailed_lemur",
+      "secretarybird",
+      "siberian_husky",
+      "beluga_whale",
+      "kookaburra",
+      "great_horned_owl"
+    ],
+    "animal_names": [
+      "African Grey Parrot",
+      "Hippopotamus",
+      "Orca Whale",
+      "African Elephant",
+      "Lynx",
+      "Pallas's Cat",
+      "Ring-Tailed Lemur",
+      "Secretarybird",
+      "Siberian Husky",
+      "Beluga Whale",
+      "Laughing Kookaburra",
+      "Great Horned Owl"
+    ],
+    "draft_title": "Guess All 12 REAL Animal Sounds! (Only 1% Score 12/12)",
+    "shock_hook": "12 REAL SOUNDS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 92.0,
+    "score_breakdown": {
+      "shock_ctr": 18.8,
+      "audio_visual": 23.7,
+      "seo_aeo": 20.0,
+      "retention": 19.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475289+00:00"
   },
   {
     "episode_key": "443a2428c54d3ebc",
@@ -1129,7 +1292,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473416+00:00"
   },
   {
     "episode_key": "e6ee055412b7d799",
@@ -1158,7 +1321,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473581+00:00"
   },
   {
     "episode_key": "b4277a1913ef15e1",
@@ -1187,7 +1350,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473822+00:00"
   },
   {
     "episode_key": "95e1c7cf017fb2a9",
@@ -1216,7 +1379,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473265+00:00"
   },
   {
     "episode_key": "20024321eb5b6336",
@@ -1247,7 +1410,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473310+00:00"
   },
   {
     "episode_key": "44013c2fa8bb3507",
@@ -1276,7 +1439,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473567+00:00"
   },
   {
     "episode_key": "f4948688689997a6",
@@ -1305,7 +1468,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474212+00:00"
   },
   {
     "episode_key": "ca83306818f33879",
@@ -1336,7 +1499,36 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473296+00:00"
+  },
+  {
+    "episode_key": "869bc27f67596cb2",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "kookaburra",
+      "golden_retriever",
+      "honey_badger"
+    ],
+    "animal_names": [
+      "Laughing Kookaburra",
+      "Golden Retriever",
+      "Honey Badger"
+    ],
+    "draft_title": "99% Fail This Real Animal Sound Test! (Laughing Kookaburra?) #Shorts",
+    "shock_hook": "99% FAIL THIS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 91.6,
+    "score_breakdown": {
+      "shock_ctr": 19.7,
+      "audio_visual": 23.0,
+      "seo_aeo": 20.0,
+      "retention": 19.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.474993+00:00"
   },
   {
     "episode_key": "a8f4c1ab28727b0e",
@@ -1365,7 +1557,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473516+00:00"
   },
   {
     "episode_key": "0503a003d9d4f50e",
@@ -1412,7 +1604,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473692+00:00"
   },
   {
     "episode_key": "2a16b581a8c295d6",
@@ -1441,7 +1633,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474169+00:00"
   },
   {
     "episode_key": "ba2c2b2864224d38",
@@ -1488,7 +1680,36 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474435+00:00"
+  },
+  {
+    "episode_key": "d185446665849417",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "domestic_cat",
+      "snow_leopard",
+      "hummingbird"
+    ],
+    "animal_names": [
+      "Orange Tabby Cat",
+      "Snow Leopard",
+      "Ruby-Throated Hummingbird"
+    ],
+    "draft_title": "Can You Spot All 3 Hidden Animals? (Orange Tabby Cat) #Shorts",
+    "shock_hook": "SPOT ALL 3!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 91.5,
+    "score_breakdown": {
+      "shock_ctr": 19.7,
+      "audio_visual": 23.9,
+      "seo_aeo": 20.0,
+      "retention": 18.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475269+00:00"
   },
   {
     "episode_key": "7f481537a56f22c9",
@@ -1535,7 +1756,54 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473638+00:00"
+  },
+  {
+    "episode_key": "80f9133f0525d688",
+    "format": "long",
+    "pillar": "mega_mix",
+    "animal_ids": [
+      "gray_wolf",
+      "emperor_penguin",
+      "grizzly_bear",
+      "bengal_tiger",
+      "manatee",
+      "golden_retriever",
+      "humpback_whale",
+      "domestic_cat",
+      "honey_badger",
+      "secretarybird",
+      "siberian_husky",
+      "meerkat"
+    ],
+    "animal_names": [
+      "Gray Wolf",
+      "Emperor Penguin",
+      "Brown Bear",
+      "Bengal Tiger",
+      "Manatee",
+      "Golden Retriever",
+      "Humpback Whale",
+      "Orange Tabby Cat",
+      "Honey Badger",
+      "Secretarybird",
+      "Siberian Husky",
+      "Meerkat"
+    ],
+    "draft_title": "Guess All 12 REAL Animal Sounds! (Only 1% Score 12/12)",
+    "shock_hook": "12 REAL SOUNDS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 91.4,
+    "score_breakdown": {
+      "shock_ctr": 18.8,
+      "audio_visual": 23.1,
+      "seo_aeo": 20.0,
+      "retention": 19.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475305+00:00"
   },
   {
     "episode_key": "e872d3ad0ab05ad6",
@@ -1564,7 +1832,54 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473555+00:00"
+  },
+  {
+    "episode_key": "6207d21f53e44c68",
+    "format": "long",
+    "pillar": "mega_mix",
+    "animal_ids": [
+      "humpback_whale",
+      "narwhal",
+      "hippopotamus",
+      "bald_eagle",
+      "orca",
+      "beluga_whale",
+      "bengal_tiger",
+      "manatee",
+      "arctic_fox",
+      "golden_retriever",
+      "walrus",
+      "toucan"
+    ],
+    "animal_names": [
+      "Humpback Whale",
+      "Narwhal",
+      "Hippopotamus",
+      "Bald Eagle",
+      "Orca Whale",
+      "Beluga Whale",
+      "Bengal Tiger",
+      "Manatee",
+      "Arctic Fox",
+      "Golden Retriever",
+      "Walrus",
+      "Toco Toucan"
+    ],
+    "draft_title": "Guess All 12 REAL Animal Sounds! (Only 1% Score 12/12)",
+    "shock_hook": "12 REAL SOUNDS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 91.3,
+    "score_breakdown": {
+      "shock_ctr": 18.8,
+      "audio_visual": 22.9,
+      "seo_aeo": 20.0,
+      "retention": 19.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475368+00:00"
   },
   {
     "episode_key": "1b3d6bf47cedfa50",
@@ -1593,7 +1908,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474826+00:00"
   },
   {
     "episode_key": "b16016b8446bdc55",
@@ -1620,7 +1935,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473500+00:00"
   },
   {
     "episode_key": "f0354db6b8661684",
@@ -1667,7 +1982,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474912+00:00"
   },
   {
     "episode_key": "9effa38fb57b9a70",
@@ -1696,7 +2011,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474864+00:00"
   },
   {
     "episode_key": "6bbb5be107b4a522",
@@ -1743,7 +2058,63 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473677+00:00"
+  },
+  {
+    "episode_key": "d16ca7e2ebbd1fe5",
+    "format": "short",
+    "pillar": "showdown",
+    "animal_ids": [
+      "bengal_tiger",
+      "red_kangaroo"
+    ],
+    "animal_names": [
+      "Bengal Tiger",
+      "Red Kangaroo"
+    ],
+    "draft_title": "Bengal Tiger vs Red Kangaroo: Who Wins? #Shorts",
+    "shock_hook": "TIGER VS KANGAROO",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 90.8,
+    "score_breakdown": {
+      "shock_ctr": 19.3,
+      "audio_visual": 23.0,
+      "seo_aeo": 20.0,
+      "retention": 18.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475172+00:00"
+  },
+  {
+    "episode_key": "8af938d70c68a514",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "great_horned_owl",
+      "koala",
+      "hummingbird"
+    ],
+    "animal_names": [
+      "Great Horned Owl",
+      "Koala",
+      "Ruby-Throated Hummingbird"
+    ],
+    "draft_title": "Can You Spot All 3 Hidden Animals? (Great Horned Owl) #Shorts",
+    "shock_hook": "SPOT ALL 3!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 90.8,
+    "score_breakdown": {
+      "shock_ctr": 19.7,
+      "audio_visual": 23.1,
+      "seo_aeo": 20.0,
+      "retention": 18.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475195+00:00"
   },
   {
     "episode_key": "c448a5045dbab100",
@@ -1772,7 +2143,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.896814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473126+00:00"
   },
   {
     "episode_key": "91633e536ab8adb1",
@@ -1819,7 +2190,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473622+00:00"
   },
   {
     "episode_key": "95ec3906992b37f2",
@@ -1866,7 +2237,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474942+00:00"
   },
   {
     "episode_key": "cdf8f88d95cb3df9",
@@ -1913,7 +2284,54 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474928+00:00"
+  },
+  {
+    "episode_key": "f8773880f8a5fdb5",
+    "format": "long",
+    "pillar": "mega_mix",
+    "animal_ids": [
+      "african_grey_parrot",
+      "meerkat",
+      "bald_eagle",
+      "kookaburra",
+      "great_horned_owl",
+      "honey_badger",
+      "african_elephant",
+      "bengal_tiger",
+      "koala",
+      "secretarybird",
+      "shoebill",
+      "manta_ray"
+    ],
+    "animal_names": [
+      "African Grey Parrot",
+      "Meerkat",
+      "Bald Eagle",
+      "Laughing Kookaburra",
+      "Great Horned Owl",
+      "Honey Badger",
+      "African Elephant",
+      "Bengal Tiger",
+      "Koala",
+      "Secretarybird",
+      "Shoebill",
+      "Manta Ray"
+    ],
+    "draft_title": "Guess All 12 REAL Animal Sounds! (Only 1% Score 12/12)",
+    "shock_hook": "12 REAL SOUNDS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 90.3,
+    "score_breakdown": {
+      "shock_ctr": 18.0,
+      "audio_visual": 22.8,
+      "seo_aeo": 20.0,
+      "retention": 19.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475353+00:00"
   },
   {
     "episode_key": "31b8c8983c92eeab",
@@ -1940,7 +2358,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474102+00:00"
   },
   {
     "episode_key": "a8ff34daa3feab21",
@@ -1987,7 +2405,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474384+00:00"
   },
   {
     "episode_key": "87903d69aa31c438",
@@ -2018,7 +2436,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474000+00:00"
   },
   {
     "episode_key": "2ca143b115b8a79e",
@@ -2049,7 +2467,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474610+00:00"
   },
   {
     "episode_key": "f39e3764cdab79ae",
@@ -2078,7 +2496,54 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474505+00:00"
+  },
+  {
+    "episode_key": "50e59c0e2becd182",
+    "format": "long",
+    "pillar": "mega_mix",
+    "animal_ids": [
+      "domestic_cat",
+      "narwhal",
+      "grizzly_bear",
+      "siberian_husky",
+      "kookaburra",
+      "bengal_tiger",
+      "lynx",
+      "meerkat",
+      "emperor_penguin",
+      "arctic_fox",
+      "walrus",
+      "manatee"
+    ],
+    "animal_names": [
+      "Orange Tabby Cat",
+      "Narwhal",
+      "Brown Bear",
+      "Siberian Husky",
+      "Laughing Kookaburra",
+      "Bengal Tiger",
+      "Lynx",
+      "Meerkat",
+      "Emperor Penguin",
+      "Arctic Fox",
+      "Walrus",
+      "Manatee"
+    ],
+    "draft_title": "Guess All 12 REAL Animal Sounds! (Only 1% Score 12/12)",
+    "shock_hook": "12 REAL SOUNDS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 89.3,
+    "score_breakdown": {
+      "shock_ctr": 17.2,
+      "audio_visual": 22.7,
+      "seo_aeo": 20.0,
+      "retention": 19.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475320+00:00"
   },
   {
     "episode_key": "f94de403e70df859",
@@ -2109,7 +2574,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473977+00:00"
   },
   {
     "episode_key": "1a5f79af75e67e49",
@@ -2138,7 +2603,38 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474524+00:00"
+  },
+  {
+    "episode_key": "6d1b9b3777a249a8",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "gray_wolf",
+      "red_panda",
+      "harbor_seal",
+      "narwhal"
+    ],
+    "animal_names": [
+      "Gray Wolf",
+      "Red Panda",
+      "Harbor Seal",
+      "Narwhal"
+    ],
+    "draft_title": "Wait For Gray Wolf On This Beat Drop! #Shorts",
+    "shock_hook": "WAIT FOR DROP!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 89.1,
+    "score_breakdown": {
+      "shock_ctr": 18.0,
+      "audio_visual": 23.6,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475046+00:00"
   },
   {
     "episode_key": "edcd1be99cf59dc4",
@@ -2185,7 +2681,63 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474896+00:00"
+  },
+  {
+    "episode_key": "889f1a21106ed80a",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "scarlet_macaw",
+      "lynx",
+      "koala"
+    ],
+    "animal_names": [
+      "Scarlet Macaw",
+      "Lynx",
+      "Koala"
+    ],
+    "draft_title": "99% Fail This Real Animal Sound Test! (Scarlet Macaw?) #Shorts",
+    "shock_hook": "99% FAIL THIS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 89.0,
+    "score_breakdown": {
+      "shock_ctr": 16.3,
+      "audio_visual": 23.7,
+      "seo_aeo": 20.0,
+      "retention": 19.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.474955+00:00"
+  },
+  {
+    "episode_key": "860f16b1f45091ce",
+    "format": "short",
+    "pillar": "showdown",
+    "animal_ids": [
+      "manta_ray",
+      "hedgehog"
+    ],
+    "animal_names": [
+      "Manta Ray",
+      "European Hedgehog"
+    ],
+    "draft_title": "Manta Ray vs European Hedgehog: Who Wins? #Shorts",
+    "shock_hook": "RAY VS HEDGEHOG",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 89.0,
+    "score_breakdown": {
+      "shock_ctr": 15.9,
+      "audio_visual": 24.5,
+      "seo_aeo": 20.0,
+      "retention": 18.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475109+00:00"
   },
   {
     "episode_key": "efeaf20c1fe8fc4c",
@@ -2216,7 +2768,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473384+00:00"
   },
   {
     "episode_key": "7dae305767e3745c",
@@ -2245,7 +2797,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474485+00:00"
   },
   {
     "episode_key": "0ce5c6e185e5a855",
@@ -2274,7 +2826,54 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474253+00:00"
+  },
+  {
+    "episode_key": "765d73589abadfed",
+    "format": "long",
+    "pillar": "mega_mix",
+    "animal_ids": [
+      "lynx",
+      "gray_wolf",
+      "walrus",
+      "shoebill",
+      "moose",
+      "honey_badger",
+      "peacock",
+      "scarlet_macaw",
+      "grizzly_bear",
+      "beluga_whale",
+      "bengal_tiger",
+      "african_grey_parrot"
+    ],
+    "animal_names": [
+      "Lynx",
+      "Gray Wolf",
+      "Walrus",
+      "Shoebill",
+      "Moose",
+      "Honey Badger",
+      "Indian Peacock",
+      "Scarlet Macaw",
+      "Brown Bear",
+      "Beluga Whale",
+      "Bengal Tiger",
+      "African Grey Parrot"
+    ],
+    "draft_title": "Guess All 12 REAL Animal Sounds! (Only 1% Score 12/12)",
+    "shock_hook": "12 REAL SOUNDS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 88.6,
+    "score_breakdown": {
+      "shock_ctr": 15.5,
+      "audio_visual": 23.6,
+      "seo_aeo": 20.0,
+      "retention": 19.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475338+00:00"
   },
   {
     "episode_key": "9de21416cbeac3bd",
@@ -2303,7 +2902,36 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473605+00:00"
+  },
+  {
+    "episode_key": "e81f35affef4de79",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "emperor_penguin",
+      "secretarybird",
+      "peacock"
+    ],
+    "animal_names": [
+      "Emperor Penguin",
+      "Secretarybird",
+      "Indian Peacock"
+    ],
+    "draft_title": "99% Fail This Real Animal Sound Test! (Emperor Penguin?) #Shorts",
+    "shock_hook": "99% FAIL THIS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 88.3,
+    "score_breakdown": {
+      "shock_ctr": 16.3,
+      "audio_visual": 23.0,
+      "seo_aeo": 20.0,
+      "retention": 19.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.474979+00:00"
   },
   {
     "episode_key": "99c394ad7f4a1106",
@@ -2332,7 +2960,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473863+00:00"
   },
   {
     "episode_key": "c8b15c4a42b13183",
@@ -2361,7 +2989,36 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474838+00:00"
+  },
+  {
+    "episode_key": "94df4fce4b084e02",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "bottlenose_dolphin",
+      "american_flamingo",
+      "ring_tailed_lemur"
+    ],
+    "animal_names": [
+      "Bottlenose Dolphin",
+      "American Flamingo",
+      "Ring-Tailed Lemur"
+    ],
+    "draft_title": "99% Fail This Real Animal Sound Test! (Bottlenose Dolphin?) #Shorts",
+    "shock_hook": "99% FAIL THIS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 88.1,
+    "score_breakdown": {
+      "shock_ctr": 16.3,
+      "audio_visual": 22.8,
+      "seo_aeo": 20.0,
+      "retention": 19.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475021+00:00"
   },
   {
     "episode_key": "ab437ab8cc13284b",
@@ -2390,7 +3047,34 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474813+00:00"
+  },
+  {
+    "episode_key": "7713b579c0ec2073",
+    "format": "short",
+    "pillar": "showdown",
+    "animal_ids": [
+      "tree_frog",
+      "hummingbird"
+    ],
+    "animal_names": [
+      "Red-Eyed Tree Frog",
+      "Ruby-Throated Hummingbird"
+    ],
+    "draft_title": "Red-Eyed Tree Frog vs Ruby-Throated Hummingbird: Who Wins? #Shorts",
+    "shock_hook": "FROG VS HUMMINGBIRD",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 88.0,
+    "score_breakdown": {
+      "shock_ctr": 15.5,
+      "audio_visual": 24.0,
+      "seo_aeo": 20.0,
+      "retention": 18.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475160+00:00"
   },
   {
     "episode_key": "6f4db9eeec52f3a0",
@@ -2419,7 +3103,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474850+00:00"
   },
   {
     "episode_key": "bb90cf1d475f62e6",
@@ -2448,7 +3132,36 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474276+00:00"
+  },
+  {
+    "episode_key": "814307f8f26c3227",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "fennec_fox",
+      "tree_frog",
+      "honey_badger"
+    ],
+    "animal_names": [
+      "Fennec Fox",
+      "Red-Eyed Tree Frog",
+      "Honey Badger"
+    ],
+    "draft_title": "Can You Spot All 3 Hidden Animals? (Fennec Fox) #Shorts",
+    "shock_hook": "SPOT ALL 3!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 87.8,
+    "score_breakdown": {
+      "shock_ctr": 16.3,
+      "audio_visual": 23.4,
+      "seo_aeo": 20.0,
+      "retention": 18.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475254+00:00"
   },
   {
     "episode_key": "658f30c7a6f3597d",
@@ -2477,7 +3190,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473207+00:00"
   },
   {
     "episode_key": "0b59c3d2c51c584d",
@@ -2506,7 +3219,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473593+00:00"
   },
   {
     "episode_key": "e74e7be57292dcb9",
@@ -2533,7 +3246,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474707+00:00"
   },
   {
     "episode_key": "3b24606295988f42",
@@ -2564,7 +3277,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473907+00:00"
   },
   {
     "episode_key": "2eb78c1f4f4fe490",
@@ -2591,7 +3304,67 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474148+00:00"
+  },
+  {
+    "episode_key": "f0ad373ad36428df",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "caracal",
+      "sloth",
+      "red_panda"
+    ],
+    "animal_names": [
+      "Caracal",
+      "Three-Toed Sloth",
+      "Red Panda"
+    ],
+    "draft_title": "Can You Spot All 3 Hidden Animals? (Caracal) #Shorts",
+    "shock_hook": "SPOT ALL 3!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 87.5,
+    "score_breakdown": {
+      "shock_ctr": 16.3,
+      "audio_visual": 23.2,
+      "seo_aeo": 20.0,
+      "retention": 18.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475218+00:00"
+  },
+  {
+    "episode_key": "1daa2a87bf919c93",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "red_kangaroo",
+      "meerkat",
+      "sloth",
+      "quokka"
+    ],
+    "animal_names": [
+      "Red Kangaroo",
+      "Meerkat",
+      "Three-Toed Sloth",
+      "Quokka"
+    ],
+    "draft_title": "Wait For Red Kangaroo On This Beat Drop! #Shorts",
+    "shock_hook": "WAIT FOR DROP!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 87.3,
+    "score_breakdown": {
+      "shock_ctr": 15.5,
+      "audio_visual": 24.3,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475084+00:00"
   },
   {
     "episode_key": "5c98a7afed827c61",
@@ -2622,7 +3395,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473278+00:00"
   },
   {
     "episode_key": "0ae4007846010416",
@@ -2653,7 +3426,67 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473354+00:00"
+  },
+  {
+    "episode_key": "6f69aa9f9ac1b9e6",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "walrus",
+      "arctic_fox",
+      "meerkat",
+      "snow_leopard"
+    ],
+    "animal_names": [
+      "Walrus",
+      "Arctic Fox",
+      "Meerkat",
+      "Snow Leopard"
+    ],
+    "draft_title": "Wait For Walrus On This Beat Drop! #Shorts",
+    "shock_hook": "WAIT FOR DROP!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 87.2,
+    "score_breakdown": {
+      "shock_ctr": 15.5,
+      "audio_visual": 24.2,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475034+00:00"
+  },
+  {
+    "episode_key": "b6b36259e4a7b96e",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "caracal",
+      "meerkat",
+      "bald_eagle"
+    ],
+    "animal_names": [
+      "Caracal",
+      "Meerkat",
+      "Bald Eagle"
+    ],
+    "draft_title": "Can You Spot All 3 Hidden Animals? (Caracal) #Shorts",
+    "shock_hook": "SPOT ALL 3!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 87.1,
+    "score_breakdown": {
+      "shock_ctr": 16.3,
+      "audio_visual": 22.8,
+      "seo_aeo": 20.0,
+      "retention": 18.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475184+00:00"
   },
   {
     "episode_key": "b3ef4a5f1ab50b0e",
@@ -2684,7 +3517,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473336+00:00"
   },
   {
     "episode_key": "6ab32288461372af",
@@ -2715,7 +3548,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474022+00:00"
   },
   {
     "episode_key": "986707cdb2515143",
@@ -2746,7 +3579,38 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474657+00:00"
+  },
+  {
+    "episode_key": "05e9344f5807e530",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "pallas_s_cat",
+      "moose",
+      "giant_panda",
+      "american_flamingo"
+    ],
+    "animal_names": [
+      "Pallas's Cat",
+      "Moose",
+      "Giant Panda",
+      "American Flamingo"
+    ],
+    "draft_title": "Wait For Pallas's Cat On This Beat Drop! #Shorts",
+    "shock_hook": "WAIT FOR DROP!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 86.8,
+    "score_breakdown": {
+      "shock_ctr": 15.5,
+      "audio_visual": 23.8,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475070+00:00"
   },
   {
     "episode_key": "1c709b1c6a37752c",
@@ -2777,7 +3641,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474588+00:00"
   },
   {
     "episode_key": "8af01065972f130a",
@@ -2804,7 +3668,38 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.899812+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474750+00:00"
+  },
+  {
+    "episode_key": "bd3fca2b4f274153",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "scarlet_macaw",
+      "tree_frog",
+      "gray_wolf",
+      "red_kangaroo"
+    ],
+    "animal_names": [
+      "Scarlet Macaw",
+      "Red-Eyed Tree Frog",
+      "Gray Wolf",
+      "Red Kangaroo"
+    ],
+    "draft_title": "Wait For Scarlet Macaw On This Beat Drop! #Shorts",
+    "shock_hook": "WAIT FOR DROP!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 86.5,
+    "score_breakdown": {
+      "shock_ctr": 15.5,
+      "audio_visual": 23.5,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475058+00:00"
   },
   {
     "episode_key": "61e008a609517b93",
@@ -2831,7 +3726,34 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473460+00:00"
+  },
+  {
+    "episode_key": "0f0caeee00df3117",
+    "format": "short",
+    "pillar": "showdown",
+    "animal_ids": [
+      "ring_tailed_lemur",
+      "walrus"
+    ],
+    "animal_names": [
+      "Ring-Tailed Lemur",
+      "Walrus"
+    ],
+    "draft_title": "Ring-Tailed Lemur vs Walrus: Who Wins? #Shorts",
+    "shock_hook": "LEMUR VS WALRUS",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 86.2,
+    "score_breakdown": {
+      "shock_ctr": 13.5,
+      "audio_visual": 24.2,
+      "seo_aeo": 20.0,
+      "retention": 18.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475148+00:00"
   },
   {
     "episode_key": "21f997c3a8cee023",
@@ -2862,7 +3784,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473949+00:00"
   },
   {
     "episode_key": "4b245bb6abf36210",
@@ -2889,7 +3811,36 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473430+00:00"
+  },
+  {
+    "episode_key": "109a60e146f538ef",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "secretarybird",
+      "walrus",
+      "moose"
+    ],
+    "animal_names": [
+      "Secretarybird",
+      "Walrus",
+      "Moose"
+    ],
+    "draft_title": "99% Fail This Real Animal Sound Test! (Secretarybird?) #Shorts",
+    "shock_hook": "99% FAIL THIS!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 85.3,
+    "score_breakdown": {
+      "shock_ctr": 13.0,
+      "audio_visual": 23.3,
+      "seo_aeo": 20.0,
+      "retention": 19.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.474967+00:00"
   },
   {
     "episode_key": "dc60c201ee9f5c86",
@@ -2918,7 +3869,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.896814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473158+00:00"
   },
   {
     "episode_key": "40cbcc21e701946f",
@@ -2947,7 +3898,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474300+00:00"
   },
   {
     "episode_key": "5318fe434d66713a",
@@ -2978,7 +3929,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473323+00:00"
   },
   {
     "episode_key": "507f41467237ed4f",
@@ -3009,7 +3960,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.474632+00:00"
   },
   {
     "episode_key": "02d48db370de852b",
@@ -3040,7 +3991,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473370+00:00"
   },
   {
     "episode_key": "2fb205750d8272fc",
@@ -3069,7 +4020,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.897814+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473530+00:00"
   },
   {
     "episode_key": "df7422abb92958c8",
@@ -3100,6 +4051,37 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T12:09:40.898813+00:00"
+    "evaluated_at": "2026-12-01T12:19:09.473928+00:00"
+  },
+  {
+    "episode_key": "37c42db95ed15aaa",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "manatee",
+      "peacock",
+      "pallas_s_cat",
+      "spotted_hyena"
+    ],
+    "animal_names": [
+      "Manatee",
+      "Indian Peacock",
+      "Pallas's Cat",
+      "Spotted Hyena"
+    ],
+    "draft_title": "Wait For Manatee On This Beat Drop! #Shorts",
+    "shock_hook": "WAIT FOR DROP!",
+    "status": "scraped",
+    "scraped_at": "2026-12-01T12:19:09.322361+00:00",
+    "viral_score": 82.9,
+    "score_breakdown": {
+      "shock_ctr": 13.0,
+      "audio_visual": 22.4,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-01T12:19:09.475096+00:00"
   }
 ]
