@@ -1,5 +1,22 @@
 [
   {
+    "job_id": "20261202_130057_short_s1_sound_quiz_1e754a",
+    "episode_key": "1e754aaa50ea2f81",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "title": "Can You Identify These 3 Wild Forest Calls? #Shorts",
+    "youtube_video_id": "DOCMz5PgAdU",
+    "youtube_url": "https://www.youtube.com/shorts/DOCMz5PgAdU",
+    "visibility": "public",
+    "scheduled_for": "",
+    "status": "uploaded",
+    "duration_sec": 42.29,
+    "views": 0,
+    "likes": 0,
+    "created_at": "2026-12-02 13:04:37",
+    "updated_at": "2026-12-02 13:04:46"
+  },
+  {
     "job_id": "20261201_200103_short_s3_showdown_165647",
     "episode_key": "1656475b0fc36df5",
     "format": "short",
@@ -11,8 +28,8 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 35.7,
-    "views": 0,
-    "likes": 0,
+    "views": 95,
+    "likes": 1,
     "created_at": "2026-12-01 20:03:11",
     "updated_at": "2026-12-01 20:03:21"
   },
@@ -28,7 +45,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 246.0,
-    "views": 0,
+    "views": 11,
     "likes": 0,
     "created_at": "2026-12-01 17:27:02",
     "updated_at": "2026-12-01 17:27:34"
@@ -45,7 +62,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 39.8,
-    "views": 0,
+    "views": 2,
     "likes": 0,
     "created_at": "2026-12-01 17:08:48",
     "updated_at": "2026-12-01 17:08:59"
@@ -79,7 +96,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 53.4,
-    "views": 0,
+    "views": 1,
     "likes": 0,
     "created_at": "2026-12-01 12:40:18",
     "updated_at": "2026-12-01 12:40:26"

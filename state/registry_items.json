@@ -1,5 +1,15 @@
 [
   {
+    "episode_key": "1e754aaa50ea2f81",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "title": "Can You Identify These 3 Wild Forest Calls? #Shorts",
+    "animals_json": "[\"red_panda\", \"moose\", \"african_lion\"]",
+    "status": "planned",
+    "created_at": "2026-12-02 13:00:58",
+    "updated_at": "2026-12-02 13:00:58"
+  },
+  {
     "episode_key": "1656475b0fc36df5",
     "format": "short",
     "pillar": "showdown",
