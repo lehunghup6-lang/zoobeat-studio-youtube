@@ -1,31 +1,295 @@
 [
   {
-    "episode_key": "1656475b0fc36df5",
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "b507118eba5655b0",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "chameleon"
+    ],
+    "animal_names": [
+      "Veiled Chameleon"
+    ],
+    "draft_title": "Why You Will Never Spot This Glowing Tree Lizard #Shorts",
+    "polished_title": "Why You Will Never Spot This Glowing Tree Lizard #Shorts",
+    "shock_hook": "99% MISS THIS!",
+    "cover_sub_bait": "NEON GLOW SECRET!",
+    "story_premise": "Tree-dwelling reptiles and porcupines can glow brilliant neon colors under invisible ultraviolet light in the dark. Researchers only recently captured this hidden light show on camera.",
+    "inspired_by": "LiveScience: Mexican hairy dwarf porcupines glow bright colors under UV light",
+    "remix_axis": "myth_contradiction",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 99.0,
+    "score_breakdown": {
+      "shock_ctr": 23.0,
+      "audio_visual": 23.4,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
+  },
+  {
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "e357fc2f2df911c9",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "fennec_fox"
+    ],
+    "animal_names": [
+      "Fennec Fox"
+    ],
+    "draft_title": "Why Desert Foxes Have Ears Bigger Than Their Body #Shorts",
+    "polished_title": "Why Desert Foxes Have Ears Bigger Than Their Body #Shorts",
+    "shock_hook": "99% MISS THIS!",
+    "cover_sub_bait": "BUILT-IN AC SYSTEM!",
+    "story_premise": "Desert foxes use massive blood-vessel-packed ears to dump excess body heat during extreme desert heatwaves. It acts as a natural cooling tower that keeps them alive in scorching dunes.",
+    "inspired_by": "MinuteEarth: Why Do We Have 3 Or 4 Holes?",
+    "remix_axis": "you_what_if",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 99.0,
+    "score_breakdown": {
+      "shock_ctr": 23.0,
+      "audio_visual": 24.9,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
+  },
+  {
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "8b2b13123c7128d4",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "snow_leopard",
+      "chameleon",
+      "arctic_fox"
+    ],
+    "animal_names": [
+      "Snow Leopard",
+      "Veiled Chameleon",
+      "Arctic Fox"
+    ],
+    "draft_title": "Find the Hidden Predator Before It Attacks You #Shorts",
+    "polished_title": "Find the Hidden Predator Before It Attacks You #Shorts",
+    "shock_hook": "99% FAIL!",
+    "cover_sub_bait": "SPOT IT IN 3 SECONDS!",
+    "story_premise": "Three master camouflage experts are hiding directly inside their natural habitats right now. Test your visual focus to spot the deadly ambush predator before the timer runs out.",
+    "inspired_by": "Glivaro: The Most INSANE Animal Moments Ever Caught On Camera",
+    "remix_axis": "you_what_if",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 99.0,
+    "score_breakdown": {
+      "shock_ctr": 19.7,
+      "audio_visual": 24.9,
+      "seo_aeo": 20.0,
+      "retention": 18.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
+  },
+  {
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "36b53745193620a5",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "animal_ids": [
+      "great_horned_owl",
+      "sloth",
+      "red_panda"
+    ],
+    "animal_names": [
+      "Great Horned Owl",
+      "Three-Toed Sloth",
+      "Red Panda"
+    ],
+    "draft_title": "Spot These 3 Invisible Animals in the Jungle #Shorts",
+    "polished_title": "Spot These 3 Invisible Animals in the Jungle #Shorts",
+    "shock_hook": "99% FAIL!",
+    "cover_sub_bait": "WHERE ARE THEY?!",
+    "story_premise": "Mother nature built absolute perfection into the fur and feathers of these three rainforest masters. Look past the foliage and see if you can track down their exact coordinates.",
+    "inspired_by": "TheRandomKnowledge: This Eagle Tried to Hatch a Rock",
+    "remix_axis": "myth_contradiction",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 99.0,
+    "score_breakdown": {
+      "shock_ctr": 19.7,
+      "audio_visual": 23.8,
+      "seo_aeo": 20.0,
+      "retention": 18.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
+  },
+  {
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "a90c89c38b66572d",
+    "format": "long",
+    "pillar": "mega_mix",
+    "animal_ids": [
+      "cheetah",
+      "bottlenose_dolphin",
+      "humpback_whale",
+      "meerkat",
+      "bald_eagle",
+      "hippopotamus",
+      "platypus",
+      "orca",
+      "red_panda",
+      "african_lion"
+    ],
+    "animal_names": [
+      "Cheetah",
+      "Bottlenose Dolphin",
+      "Humpback Whale",
+      "Meerkat",
+      "Bald Eagle",
+      "Hippopotamus",
+      "Platypus",
+      "Orca Whale",
+      "Red Panda",
+      "African Lion"
+    ],
+    "draft_title": "99% Fail Act 3! 10 Real Animal Sounds (Easy to Impossible)",
+    "polished_title": "99% Fail Act 3! 10 Real Animal Sounds (Easy to Impossible)",
+    "shock_hook": "99% FAIL!",
+    "cover_sub_bait": "CAN YOU BEAT LEVEL 10?",
+    "story_premise": "Journey through an escalating three-act audio gauntlet featuring ten iconic wild animal calls from across the globe. Act 1 starts easy with familiar mammals, Act 2 introduces ocean giants, and Act 3 features silent hunters whose real vocalizations shock everyone.",
+    "inspired_by": "One Wild Story: How To Survive a Zombie Apocalypse",
+    "remix_axis": "three_act_long",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 99.0,
+    "score_breakdown": {
+      "shock_ctr": 21.0,
+      "audio_visual": 21.9,
+      "seo_aeo": 20.0,
+      "retention": 19.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
+  },
+  {
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "090fb29cde4caaba",
     "format": "short",
     "pillar": "showdown",
     "animal_ids": [
-      "red_panda",
-      "koala"
+      "honey_badger",
+      "african_lion"
     ],
     "animal_names": [
-      "Red Panda",
-      "Koala"
+      "Honey Badger",
+      "African Lion"
     ],
-    "draft_title": "Red Panda vs Koala: Who Wins? #Shorts",
-    "shock_hook": "WHO WINS?",
-    "status": "scraped",
-    "scraped_at": "2026-12-01T13:35:15.747664+00:00",
-    "viral_score": 98.3,
+    "draft_title": "Honey Badger vs African Lion: Why Big Cats Walk Away #Shorts",
+    "polished_title": "Honey Badger vs African Lion: Why Big Cats Walk Away #Shorts",
+    "shock_hook": "REAL FIGHT!!",
+    "cover_sub_bait": "NO REGRETS PREDATOR!",
+    "story_premise": "Despite weighing a fraction of a pride leader, the unhinged small fighter routinely forces giant lions to back down. Loose skin and absolute rage make it the worst possible meal in the savanna.",
+    "inspired_by": "Animals Recapped: Why Honey Badgers Are the Most Unhinged Creatures on Earth",
+    "remix_axis": "myth_contradiction",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 98.9,
     "score_breakdown": {
-      "shock_ctr": 25.0,
-      "audio_visual": 24.8,
+      "shock_ctr": 19.6,
+      "audio_visual": 22.8,
       "seo_aeo": 20.0,
       "retention": 18.5,
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911035+00:00",
-    "polished_title": "Red Panda vs Koala: Who Wins? #Shorts"
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
+  },
+  {
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "1e754aaa50ea2f81",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "red_panda",
+      "moose",
+      "african_lion"
+    ],
+    "animal_names": [
+      "Red Panda",
+      "Moose",
+      "African Lion"
+    ],
+    "draft_title": "Can You Identify These 3 Wild Forest Calls? #Shorts",
+    "polished_title": "Can You Identify These 3 Wild Forest Calls? #Shorts",
+    "shock_hook": "EXPERT LEVEL ONLY!",
+    "cover_sub_bait": "DONT GET FOOLED!",
+    "story_premise": "Listen closely as we play three distinct wilderness vocalizations that sound nothing like what you expect. Even seasoned outdoor explorers miss the second one.",
+    "inspired_by": "Pack Vibes: Why Moose Brainworm is a Biological Nightmare",
+    "remix_axis": "three_act_long",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 98.6,
+    "score_breakdown": {
+      "shock_ctr": 19.7,
+      "audio_visual": 21.9,
+      "seo_aeo": 20.0,
+      "retention": 19.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
+  },
+  {
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "7c3a239c5852753a",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "animal_ids": [
+      "koala",
+      "snow_leopard",
+      "shoebill"
+    ],
+    "animal_names": [
+      "Koala",
+      "Snow Leopard",
+      "Shoebill"
+    ],
+    "draft_title": "99% Fail Act 3! 3 Real Animal Sounds Easy to Impossible #Shorts",
+    "polished_title": "99% Fail Act 3! 3 Real Animal Sounds Easy to Impossible #Shorts",
+    "shock_hook": "99% FAIL!",
+    "cover_sub_bait": "GUESS THE FINAL NOISE!",
+    "story_premise": "Test your ear against three bizarre wild animal vocalizations ranging from a gentle chirp to a terrifying machine-gun snap. Most viewers completely fail the final bonus round.",
+    "inspired_by": "Pack Vibes: Why Whale Measles is a Biological Nightmare",
+    "remix_axis": "three_act_long",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 98.2,
+    "score_breakdown": {
+      "shock_ctr": 19.7,
+      "audio_visual": 21.6,
+      "seo_aeo": 20.0,
+      "retention": 19.0,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
   },
   {
     "episode_key": "915581cf693610c1",
@@ -40,7 +304,7 @@
       "Quokka"
     ],
     "draft_title": "Snow Leopard vs Quokka: Who Wins? #Shorts",
-    "shock_hook": "IMPOSSIBLE!",
+    "shock_hook": "WHO WINS?!",
     "status": "scraped",
     "scraped_at": "2026-12-01T10:17:18.917099+00:00",
     "viral_score": 97.7,
@@ -52,7 +316,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909359+00:00",
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00",
     "polished_title": "Snow Leopard vs Quokka: Who Wins? #Shorts"
   },
   {
@@ -68,7 +332,7 @@
       "Quokka"
     ],
     "draft_title": "Humpback Whale vs Quokka: Who Wins? #Shorts",
-    "shock_hook": "GIANT SHOCK!",
+    "shock_hook": "NO WAY!!",
     "status": "scraped",
     "scraped_at": "2026-12-01T10:17:18.917099+00:00",
     "viral_score": 97.4,
@@ -80,7 +344,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909296+00:00",
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00",
     "polished_title": "Humpback Whale vs Quokka: Who Wins? #Shorts"
   },
   {
@@ -96,7 +360,7 @@
       "Common Octopus"
     ],
     "draft_title": "Beluga Whale vs Common Octopus: Who Wins? #Shorts",
-    "shock_hook": "REAL FIGHT!",
+    "shock_hook": "IMPOSSIBLE!",
     "status": "scraped",
     "scraped_at": "2026-12-01T12:19:09.322361+00:00",
     "viral_score": 97.3,
@@ -108,7 +372,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910408+00:00",
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00",
     "polished_title": "Beluga Whale vs Common Octopus: Who Wins? #Shorts"
   },
   {
@@ -136,7 +400,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909734+00:00",
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00",
     "polished_title": "Quokka vs Hippopotamus: Who Wins? #Shorts"
   },
   {
@@ -152,7 +416,7 @@
       "Cheetah"
     ],
     "draft_title": "Hippopotamus vs Cheetah: Who Wins? #Shorts",
-    "shock_hook": "WHO WINS?",
+    "shock_hook": "WHO WINS?!",
     "status": "scraped",
     "scraped_at": "2026-12-01T10:17:18.917099+00:00",
     "viral_score": 96.5,
@@ -164,7 +428,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909370+00:00",
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00",
     "polished_title": "Hippopotamus vs Cheetah: Who Wins? #Shorts"
   },
   {
@@ -180,7 +444,7 @@
       "Gray Wolf"
     ],
     "draft_title": "Snow Leopard vs Gray Wolf: Who Wins? #Shorts",
-    "shock_hook": "DEATH MATCH",
+    "shock_hook": "NO WAY!!",
     "status": "scraped",
     "scraped_at": "2026-12-01T12:09:40.549813+00:00",
     "viral_score": 96.3,
@@ -192,7 +456,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910093+00:00",
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00",
     "polished_title": "Snow Leopard vs Gray Wolf: Who Wins? #Shorts"
   },
   {
@@ -208,7 +472,7 @@
       "Snow Leopard"
     ],
     "draft_title": "Cheetah vs Snow Leopard: Who Wins? #Shorts",
-    "shock_hook": "FASTEST?!",
+    "shock_hook": "99% MISS IT!",
     "status": "scraped",
     "scraped_at": "2026-12-01T10:48:06.811217+00:00",
     "viral_score": 96.1,
@@ -220,7 +484,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909746+00:00",
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00",
     "polished_title": "Cheetah vs Snow Leopard: Who Wins? #Shorts"
   },
   {
@@ -236,7 +500,7 @@
       "Bottlenose Dolphin"
     ],
     "draft_title": "African Lion vs Bottlenose Dolphin: Who Wins? #Shorts",
-    "shock_hook": "EPIC CLASH",
+    "shock_hook": "WHO WINS?!",
     "status": "scraped",
     "scraped_at": "2026-12-01T12:19:09.322361+00:00",
     "viral_score": 95.3,
@@ -248,7 +512,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910395+00:00",
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00",
     "polished_title": "African Lion vs Bottlenose Dolphin: Who Wins? #Shorts"
   },
   {
@@ -266,7 +530,7 @@
       "Emperor Penguin"
     ],
     "draft_title": "99% Fail This Real Animal Sound Test! (Beluga Whale?) #Shorts",
-    "shock_hook": "99% FAIL!",
+    "shock_hook": "99% FAIL THIS!",
     "status": "scraped",
     "scraped_at": "2026-12-01T10:48:06.811217+00:00",
     "viral_score": 95.2,
@@ -278,8 +542,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909652+00:00",
-    "polished_title": "99% Fail This Real Animal Sound Test! #Shorts"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "e0f9af837c062c1c",
@@ -308,7 +571,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909610+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "2f530d10f1d50142",
@@ -337,7 +600,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909418+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "c85cf5b375b77658",
@@ -366,7 +629,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909814+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
   },
   {
     "episode_key": "f5c1e9fb1870c925",
@@ -395,7 +658,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910475+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "961bc613073d809b",
@@ -422,54 +685,41 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909336+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
-    "episode_key": "f41e698e294f8bfe",
-    "format": "long",
-    "pillar": "mega_mix",
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "61eae3d407b08c0d",
+    "format": "short",
+    "pillar": "showdown",
     "animal_ids": [
-      "gray_wolf",
-      "hippopotamus",
-      "african_lion",
-      "bengal_tiger",
-      "grizzly_bear",
-      "peacock",
-      "orca",
-      "siberian_husky",
-      "humpback_whale",
-      "beluga_whale",
-      "great_horned_owl",
-      "tree_frog"
+      "jaguar",
+      "spotted_hyena"
     ],
     "animal_names": [
-      "Gray Wolf",
-      "Hippopotamus",
-      "African Lion",
-      "Bengal Tiger",
-      "Brown Bear",
-      "Indian Peacock",
-      "Orca Whale",
-      "Siberian Husky",
-      "Humpback Whale",
-      "Beluga Whale",
-      "Great Horned Owl",
-      "Red-Eyed Tree Frog"
+      "Jaguar",
+      "Spotted Hyena"
     ],
-    "draft_title": "Guess All 12 REAL Animal Sounds! (Only 1% Score 12/12)",
-    "shock_hook": "12 REAL SOUNDS!",
-    "status": "scraped",
-    "scraped_at": "2026-12-01T10:17:18.917099+00:00",
-    "viral_score": 93.9,
+    "draft_title": "Jaguar vs Spotted Hyena: Who Survives This Real Fight #Shorts",
+    "polished_title": "Jaguar vs Spotted Hyena: Who Survives This Real Fight #Shorts",
+    "shock_hook": "REAL FIGHT!!",
+    "cover_sub_bait": "ONE WINNER TAKES ALL!",
+    "story_premise": "When bone-crushing jaw power meets stealth ambush tactics in the wild, the physics of the clash determine the winner. We break down the exact weight, speed, and skull stats of both apex hunters.",
+    "inspired_by": "Mark Rober: I Tested The World's Most Dangerous Animals",
+    "remix_axis": "adjacent_animal",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 93.7,
     "score_breakdown": {
-      "shock_ctr": 20.5,
-      "audio_visual": 23.9,
+      "shock_ctr": 14.5,
+      "audio_visual": 22.7,
       "seo_aeo": 20.0,
-      "retention": 19.5,
+      "retention": 18.5,
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909587+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
   },
   {
     "episode_key": "525aeb9547a4252f",
@@ -516,7 +766,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909884+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
   },
   {
     "episode_key": "2d8a0e0574a8efa9",
@@ -563,7 +813,39 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909944+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
+  },
+  {
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "86ab303fd945ae06",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "moose"
+    ],
+    "animal_names": [
+      "Moose"
+    ],
+    "draft_title": "Why Moose Brainworms Are A Real Nightmare #Shorts",
+    "polished_title": "Why Moose Brainworms Are A Real Nightmare #Shorts",
+    "shock_hook": "99% MISS THIS!",
+    "cover_sub_bait": "MIND CONTROL PARASITE!",
+    "story_premise": "A tiny microscopic parasite hijacks the nervous system of giant forest mammals, forcing them to walk in endless circles. It is one of the most ruthless survival strategies found in nature.",
+    "inspired_by": "Pack Vibes: Why Moose Brainworm is a Biological Nightmare",
+    "remix_axis": "adjacent_animal",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 93.1,
+    "score_breakdown": {
+      "shock_ctr": 13.0,
+      "audio_visual": 24.6,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
   },
   {
     "episode_key": "2964bd32064c64d0",
@@ -590,7 +872,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910947+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "a008c286dd33cb3e",
@@ -637,7 +919,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909871+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
   },
   {
     "episode_key": "d35387bb2d4773d8",
@@ -664,7 +946,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909780+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "26670a8c9a747b0b",
@@ -711,7 +993,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909915+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
   },
   {
     "episode_key": "52cfa85f063aec5e",
@@ -758,7 +1040,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910178+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "f90025af1295021a",
@@ -785,7 +1067,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911045+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "a8153ddde611fc19",
@@ -812,38 +1094,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910104+00:00"
-  },
-  {
-    "episode_key": "739fe18487609614",
-    "format": "short",
-    "pillar": "animal_beats",
-    "animal_ids": [
-      "beluga_whale",
-      "red_panda",
-      "quokka",
-      "sloth"
-    ],
-    "animal_names": [
-      "Beluga Whale",
-      "Red Panda",
-      "Quokka",
-      "Three-Toed Sloth"
-    ],
-    "draft_title": "Wait For Beluga Whale On This Beat Drop! #Shorts",
-    "shock_hook": "WAIT FOR DROP!",
-    "status": "scraped",
-    "scraped_at": "2026-12-01T13:35:15.747664+00:00",
-    "viral_score": 92.7,
-    "score_breakdown": {
-      "shock_ctr": 20.5,
-      "audio_visual": 24.7,
-      "seo_aeo": 20.0,
-      "retention": 17.5,
-      "safety": 10.0
-    },
-    "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910875+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "c8d81fd1698388ca",
@@ -870,7 +1121,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910980+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "b98bc283f7c51b9c",
@@ -897,7 +1148,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911000+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "1be11db9c9b02970",
@@ -924,7 +1175,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911078+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "6410b19971764883",
@@ -971,7 +1222,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909572+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "b852f7f96e0abcd9",
@@ -1000,7 +1251,39 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910704+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
+  },
+  {
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "ab84e05b093f496c",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "green_sea_turtle"
+    ],
+    "animal_names": [
+      "Green Sea Turtle"
+    ],
+    "draft_title": "Why Giant Sea Turtles Just Moved to a Cooler Beach #Shorts",
+    "polished_title": "Why Giant Sea Turtles Just Moved to a Cooler Beach #Shorts",
+    "shock_hook": "99% MISS THIS!",
+    "cover_sub_bait": "NEW NESTING SHOCK!",
+    "story_premise": "The world's largest sea turtles are secretly establishing brand new nesting grounds along freezing shorelines to escape rising global temperatures. Scientists captured this massive behavioral shift for the very first time.",
+    "inspired_by": "ScienceDaily_Animals: Facing extinction, the world’s largest sea turtle is makin",
+    "remix_axis": "adjacent_animal",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 92.5,
+    "score_breakdown": {
+      "shock_ctr": 13.0,
+      "audio_visual": 24.0,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
   },
   {
     "episode_key": "a486e3f0d5f492fc",
@@ -1027,7 +1310,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909757+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "e076437e1c5ac8f8",
@@ -1056,7 +1339,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910293+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "073eeaf5c9839c61",
@@ -1085,7 +1368,39 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910670+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
+  },
+  {
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "dfa8d65393335661",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "northern_cardinal"
+    ],
+    "animal_names": [
+      "Northern Cardinal"
+    ],
+    "draft_title": "Why Red Birds Always Spot Hidden Snakes First #Shorts",
+    "polished_title": "Why Red Birds Always Spot Hidden Snakes First #Shorts",
+    "shock_hook": "99% MISS THIS!",
+    "cover_sub_bait": "ZERO FEAR ENCOUNTERS!",
+    "story_premise": "Certain birds instinctively recognize venomous snake patterns without ever having seen one in their entire lives. This hardcoded genetic memory saves them from fatal bites on day one.",
+    "inspired_by": "ScienceDaily_Animals: Blackbirds may recognize venomous snakes without ever enco",
+    "remix_axis": "you_what_if",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 92.4,
+    "score_breakdown": {
+      "shock_ctr": 13.0,
+      "audio_visual": 23.9,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
   },
   {
     "episode_key": "9ad81ccb5f1585b5",
@@ -1132,7 +1447,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909516+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "18a99aee23749901",
@@ -1161,7 +1476,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909152+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "e58450da7a0a65ab",
@@ -1190,7 +1505,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909632+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "00e28947f18f9c88",
@@ -1219,7 +1534,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909125+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "ae38717295a17bb6",
@@ -1266,7 +1581,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909559+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "129b94e3cc0878c3",
@@ -1293,7 +1608,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910071+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "91222f876dff820f",
@@ -1320,7 +1635,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910958+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "9044c5b11c6bef8d",
@@ -1347,7 +1662,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910969+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "5ce9abfbcdd6cff5",
@@ -1376,7 +1691,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909163+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "8920f61451bf13b4",
@@ -1405,7 +1720,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909598+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "be4f4b04d65bcd30",
@@ -1434,7 +1749,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910660+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "84d34d537a276d66",
@@ -1463,7 +1778,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910000+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "07af78278770dffc",
@@ -1510,7 +1825,39 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910523+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
+  },
+  {
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "9d0f14fc4f786db8",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "honey_badger"
+    ],
+    "animal_names": [
+      "Honey Badger"
+    ],
+    "draft_title": "Why Honey Badgers Smile While Getting Attacked #Shorts",
+    "polished_title": "Why Honey Badgers Smile While Getting Attacked #Shorts",
+    "shock_hook": "99% MISS THIS!",
+    "cover_sub_bait": "THEY FAKE IT!",
+    "story_premise": "Honey badgers trick predators into thinking an attack is useless by maintaining a completely relaxed face even when cornered. This bizarre neurological trick completely confuses attackers and gives them time to escape.",
+    "inspired_by": "Wildvious: Why Do Some Animals Look Calm While Being Eaten Alive?",
+    "remix_axis": "myth_contradiction",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 91.9,
+    "score_breakdown": {
+      "shock_ctr": 13.0,
+      "audio_visual": 23.4,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
   },
   {
     "episode_key": "443a2428c54d3ebc",
@@ -1537,7 +1884,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909311+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "e6ee055412b7d799",
@@ -1566,7 +1913,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909451+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "b4277a1913ef15e1",
@@ -1595,7 +1942,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909621+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "95e1c7cf017fb2a9",
@@ -1624,7 +1971,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909181+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "20024321eb5b6336",
@@ -1655,7 +2002,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909221+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "44013c2fa8bb3507",
@@ -1684,7 +2031,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909440+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "f4948688689997a6",
@@ -1713,7 +2060,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909824+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
   },
   {
     "episode_key": "1bb7e5c180c8a441",
@@ -1740,7 +2087,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911113+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "ca83306818f33879",
@@ -1771,7 +2118,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909208+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "869bc27f67596cb2",
@@ -1800,7 +2147,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910281+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "a8f4c1ab28727b0e",
@@ -1829,7 +2176,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909396+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "0503a003d9d4f50e",
@@ -1876,7 +2223,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909544+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "2a16b581a8c295d6",
@@ -1905,7 +2252,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909803+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "ba2c2b2864224d38",
@@ -1952,7 +2299,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909930+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
   },
   {
     "episode_key": "d185446665849417",
@@ -1981,7 +2328,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910506+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "7f481537a56f22c9",
@@ -2028,7 +2375,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909502+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "80f9133f0525d688",
@@ -2075,7 +2422,39 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910537+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
+  },
+  {
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "f99cf9aaa44b832d",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "wombat"
+    ],
+    "animal_names": [
+      "Wombat"
+    ],
+    "draft_title": "Why Wombats Never Leak Their Cube Poop #Shorts",
+    "polished_title": "Why Wombats Never Leak Their Cube Poop #Shorts",
+    "shock_hook": "99% MISS THIS!",
+    "cover_sub_bait": "HOW IS THIS POSSIBLE?",
+    "story_premise": "These burrowing mammals are the only creatures on earth that naturally produce square-shaped waste to mark their territory without rolling away. Their unique intestinal elasticity makes this engineering feat possible.",
+    "inspired_by": "One Wild Story: Why Animals Take Your Stare as a Threat",
+    "remix_axis": "adjacent_animal",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 91.3,
+    "score_breakdown": {
+      "shock_ctr": 13.0,
+      "audio_visual": 22.8,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
   },
   {
     "episode_key": "e872d3ad0ab05ad6",
@@ -2104,7 +2483,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909429+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "6207d21f53e44c68",
@@ -2151,7 +2530,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910591+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "eff18514f8d3cc59",
@@ -2178,7 +2557,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911067+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "1b3d6bf47cedfa50",
@@ -2207,7 +2586,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910127+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "b16016b8446bdc55",
@@ -2234,7 +2613,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909382+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "f0354db6b8661684",
@@ -2281,7 +2660,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910206+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "b6ad164e27ba40c4",
@@ -2310,7 +2689,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911135+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "9effa38fb57b9a70",
@@ -2339,7 +2718,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910162+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "6bbb5be107b4a522",
@@ -2386,7 +2765,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909530+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "d16ca7e2ebbd1fe5",
@@ -2413,7 +2792,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910443+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "8af938d70c68a514",
@@ -2442,7 +2821,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910464+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "c448a5045dbab100",
@@ -2471,7 +2850,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909071+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
   },
   {
     "episode_key": "91633e536ab8adb1",
@@ -2518,7 +2897,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909488+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "95ec3906992b37f2",
@@ -2565,7 +2944,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910236+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "de45a1f272df8e91",
@@ -2594,7 +2973,39 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911201+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
+  },
+  {
+    "version": 4,
+    "source": "weekly_outlier_radar_v2",
+    "episode_key": "3d0f5e83242b53b7",
+    "format": "short",
+    "pillar": "animal_beats",
+    "animal_ids": [
+      "narwhal"
+    ],
+    "animal_names": [
+      "Narwhal"
+    ],
+    "draft_title": "Why The Narwhal Horn Is Not A Horn At All #Shorts",
+    "polished_title": "Why The Narwhal Horn Is Not A Horn At All #Shorts",
+    "shock_hook": "99% MISS THIS!",
+    "cover_sub_bait": "SECRET SENSOR TOOTH!",
+    "story_premise": "The legendary unicorn tusk of the narwhal is actually a giant spiral tooth packed with millions of tiny nerve endings. It acts as an underwater radar system to detect water changes miles away.",
+    "inspired_by": "ScienceDaily_Animals: The narwhal’s legendary “unicorn horn” holds a remarkable ",
+    "remix_axis": "myth_contradiction",
+    "filter_score": 5,
+    "created_utc": "2026-12-02T08:34:17.710462+00:00",
+    "viral_score": 90.5,
+    "score_breakdown": {
+      "shock_ctr": 13.0,
+      "audio_visual": 22.0,
+      "seo_aeo": 20.0,
+      "retention": 17.5,
+      "safety": 10.0
+    },
+    "approved": true,
+    "evaluated_at": "2026-12-02T08:34:17.753594+00:00"
   },
   {
     "episode_key": "cdf8f88d95cb3df9",
@@ -2641,7 +3052,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910222+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "f8773880f8a5fdb5",
@@ -2688,7 +3099,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910578+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "d9b89ccb63ded627",
@@ -2715,7 +3126,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911012+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "8e557461bf84a340",
@@ -2762,7 +3173,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911349+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.762592+00:00"
   },
   {
     "episode_key": "31b8c8983c92eeab",
@@ -2789,7 +3200,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909769+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "a8ff34daa3feab21",
@@ -2836,7 +3247,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909898+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
   },
   {
     "episode_key": "2fb23c0b3ad0718f",
@@ -2883,7 +3294,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911391+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.762592+00:00"
   },
   {
     "episode_key": "5fef71883532214c",
@@ -2914,7 +3325,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910912+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "bcf169567898ca5c",
@@ -2961,7 +3372,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911307+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.762592+00:00"
   },
   {
     "episode_key": "87903d69aa31c438",
@@ -2992,7 +3403,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909711+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "5f53d2c8d2d575a0",
@@ -3039,7 +3450,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911377+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.762592+00:00"
   },
   {
     "episode_key": "a6019a901fe65b00",
@@ -3086,7 +3497,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911450+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.763590+00:00"
   },
   {
     "episode_key": "4083e012d9410b5b",
@@ -3133,7 +3544,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911492+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.763590+00:00"
   },
   {
     "episode_key": "7ffecedba634aaf4",
@@ -3164,7 +3575,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910769+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "2ca143b115b8a79e",
@@ -3195,7 +3606,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910023+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "40b9be0af5f2c712",
@@ -3226,7 +3637,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910792+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "f39e3764cdab79ae",
@@ -3255,7 +3666,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909966+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
   },
   {
     "episode_key": "50e59c0e2becd182",
@@ -3302,7 +3713,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910551+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "f94de403e70df859",
@@ -3333,7 +3744,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909700+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "1a5f79af75e67e49",
@@ -3362,7 +3773,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909976+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
   },
   {
     "episode_key": "6d1b9b3777a249a8",
@@ -3393,7 +3804,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910326+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "32bd1974afca4e6b",
@@ -3440,7 +3851,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911421+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.763590+00:00"
   },
   {
     "episode_key": "edcd1be99cf59dc4",
@@ -3487,7 +3898,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910191+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "889f1a21106ed80a",
@@ -3516,7 +3927,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910248+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "860f16b1f45091ce",
@@ -3543,7 +3954,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910384+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "ef9fd56275c9bdd2",
@@ -3570,7 +3981,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911100+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "eeb5e51eb9458d6d",
@@ -3599,7 +4010,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910715+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "efeaf20c1fe8fc4c",
@@ -3630,7 +4041,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909281+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "7dae305767e3745c",
@@ -3659,7 +4070,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909955+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
   },
   {
     "episode_key": "a8f92e4dd2be450d",
@@ -3690,7 +4101,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910781+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "2cae09ccc9df3dab",
@@ -3719,7 +4130,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911224+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "870a4e0b9beaa0bb",
@@ -3748,7 +4159,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911267+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.762592+00:00"
   },
   {
     "episode_key": "88769ba6c9fb56ed",
@@ -3795,7 +4206,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911293+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.762592+00:00"
   },
   {
     "episode_key": "7a43b24e331a710d",
@@ -3842,7 +4253,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911407+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.763590+00:00"
   },
   {
     "episode_key": "518b73ca9af573ed",
@@ -3871,7 +4282,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910682+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "b2f0bdad144e761e",
@@ -3918,7 +4329,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911320+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.762592+00:00"
   },
   {
     "episode_key": "f1a01f3176aa676d",
@@ -3965,7 +4376,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911334+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.762592+00:00"
   },
   {
     "episode_key": "0ce5c6e185e5a855",
@@ -3994,7 +4405,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909834+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
   },
   {
     "episode_key": "765d73589abadfed",
@@ -4041,7 +4452,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910564+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "9b3013c3a01d1608",
@@ -4070,7 +4481,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910747+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "5394b9ce2b708440",
@@ -4099,7 +4510,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910758+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "9de21416cbeac3bd",
@@ -4128,7 +4539,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909473+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "e81f35affef4de79",
@@ -4157,7 +4568,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910270+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "533d6864550a34e8",
@@ -4186,7 +4597,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911256+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.762592+00:00"
   },
   {
     "episode_key": "99c394ad7f4a1106",
@@ -4215,7 +4626,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909642+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "c8b15c4a42b13183",
@@ -4244,7 +4655,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910138+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "94df4fce4b084e02",
@@ -4273,7 +4684,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910304+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "3285a3ad097f58d9",
@@ -4302,7 +4713,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910725+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "269eca69164a469f",
@@ -4329,7 +4740,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911089+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "ab437ab8cc13284b",
@@ -4358,7 +4769,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910116+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "7713b579c0ec2073",
@@ -4385,7 +4796,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910432+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "6f4db9eeec52f3a0",
@@ -4414,7 +4825,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910149+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "63d839c0bc1cfc0e",
@@ -4443,7 +4854,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910636+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "d60ca6d3be15901a",
@@ -4472,7 +4883,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910736+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "bb90cf1d475f62e6",
@@ -4501,7 +4912,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909846+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
   },
   {
     "episode_key": "814307f8f26c3227",
@@ -4530,7 +4941,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910495+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "b1b9668889d514f9",
@@ -4559,7 +4970,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911277+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.762592+00:00"
   },
   {
     "episode_key": "91acd0c9a874387b",
@@ -4606,7 +5017,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911464+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.763590+00:00"
   },
   {
     "episode_key": "658f30c7a6f3597d",
@@ -4635,7 +5046,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909139+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "0b59c3d2c51c584d",
@@ -4664,7 +5075,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909462+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "e74e7be57292dcb9",
@@ -4691,7 +5102,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910059+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "0bed00b849599396",
@@ -4738,7 +5149,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911363+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.762592+00:00"
   },
   {
     "episode_key": "917fbef7a840c2a6",
@@ -4767,7 +5178,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911245+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.762592+00:00"
   },
   {
     "episode_key": "3b24606295988f42",
@@ -4798,7 +5209,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909665+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "2eb78c1f4f4fe490",
@@ -4825,7 +5236,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909792+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "f0ad373ad36428df",
@@ -4854,7 +5265,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910485+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "c5ab83028c02bf39",
@@ -4883,7 +5294,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910694+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "8e60a779ad07700b",
@@ -4912,7 +5323,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911158+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "f6fa09af91c2d2bd",
@@ -4941,7 +5352,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911180+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "806c7c426e5282db",
@@ -4988,7 +5399,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911435+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.763590+00:00"
   },
   {
     "episode_key": "1daa2a87bf919c93",
@@ -5019,7 +5430,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910360+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "e812cd51047a812f",
@@ -5050,7 +5461,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910923+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "5c98a7afed827c61",
@@ -5081,7 +5492,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909195+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "0ae4007846010416",
@@ -5112,7 +5523,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909257+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "6f69aa9f9ac1b9e6",
@@ -5143,7 +5554,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910315+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "b6b36259e4a7b96e",
@@ -5172,7 +5583,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910454+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "a9c81aeb122a5adf",
@@ -5203,7 +5614,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910886+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "b3ef4a5f1ab50b0e",
@@ -5234,7 +5645,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909245+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "6ab32288461372af",
@@ -5265,7 +5676,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909722+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "986707cdb2515143",
@@ -5296,7 +5707,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910047+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "05e9344f5807e530",
@@ -5327,7 +5738,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910349+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "87aef31fc3a09b32",
@@ -5358,7 +5769,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910818+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "1c709b1c6a37752c",
@@ -5389,7 +5800,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910012+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "8af01065972f130a",
@@ -5416,7 +5827,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910082+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "9581bd544de32945",
@@ -5463,7 +5874,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911477+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.763590+00:00"
   },
   {
     "episode_key": "03a7a6f052d6a629",
@@ -5494,7 +5905,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910936+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "bd3fca2b4f274153",
@@ -5525,7 +5936,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910337+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "61e008a609517b93",
@@ -5552,7 +5963,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909347+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "0f0caeee00df3117",
@@ -5579,7 +5990,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910419+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "ab056dc6d7b6ba98",
@@ -5610,7 +6021,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910829+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "355bf9685ea80007",
@@ -5637,7 +6048,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911024+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "21f997c3a8cee023",
@@ -5668,7 +6079,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909689+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "1cef049454bb1c35",
@@ -5695,7 +6106,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911056+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "41b9127894947215",
@@ -5726,7 +6137,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910808+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "4b245bb6abf36210",
@@ -5753,7 +6164,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909323+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "752a3526a642b91a",
@@ -5782,7 +6193,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910649+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "109a60e146f538ef",
@@ -5811,7 +6222,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910259+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   },
   {
     "episode_key": "1e1cfdb1cdc3d313",
@@ -5840,7 +6251,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910602+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "dc60c201ee9f5c86",
@@ -5869,7 +6280,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909106+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "40cbcc21e701946f",
@@ -5898,7 +6309,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909857+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.756597+00:00"
   },
   {
     "episode_key": "fcb347f50ed45ef6",
@@ -5927,7 +6338,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910624+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "5318fe434d66713a",
@@ -5958,7 +6369,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909233+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "507f41467237ed4f",
@@ -5989,7 +6400,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910033+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.757594+00:00"
   },
   {
     "episode_key": "c3fd5a873168c0cf",
@@ -6018,7 +6429,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911147+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "aae9c6c8da53a602",
@@ -6049,7 +6460,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910899+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "082f699c45e3d487",
@@ -6078,7 +6489,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911191+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "d1ea8baba70035fb",
@@ -6107,7 +6518,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911212+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "248d87ce4c0a4dfe",
@@ -6136,7 +6547,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910612+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.759593+00:00"
   },
   {
     "episode_key": "8bba041752242274",
@@ -6167,7 +6578,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910852+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "29c028231af5dedc",
@@ -6196,7 +6607,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911235+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.762592+00:00"
   },
   {
     "episode_key": "02d48db370de852b",
@@ -6227,7 +6638,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909269+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "3f258c8584d3d6f9",
@@ -6258,7 +6669,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910840+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "2fb205750d8272fc",
@@ -6287,7 +6698,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909407+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.754594+00:00"
   },
   {
     "episode_key": "df7422abb92958c8",
@@ -6318,7 +6729,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.909677+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.755596+00:00"
   },
   {
     "episode_key": "20a7359b58fab499",
@@ -6347,7 +6758,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911124+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "2747051bd92926e2",
@@ -6378,7 +6789,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910863+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.760594+00:00"
   },
   {
     "episode_key": "51ab93ea338c0cab",
@@ -6407,7 +6818,7 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.911169+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.761592+00:00"
   },
   {
     "episode_key": "37c42db95ed15aaa",
@@ -6438,6 +6849,6 @@
       "safety": 10.0
     },
     "approved": true,
-    "evaluated_at": "2026-12-01T13:35:15.910371+00:00"
+    "evaluated_at": "2026-12-02T08:34:17.758594+00:00"
   }
 ]

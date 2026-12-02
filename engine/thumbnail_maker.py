@@ -140,12 +140,12 @@ def _draw_giant_floating_text(
     sd = ImageDraw.Draw(shadow_layer)
 
     fs = font_size
-    while fs > 42:
+    while fs > 36:
         f = _font("display", fs)
         widest = max((sd.textbbox((0, 0), txt, font=f)[2] - sd.textbbox((0, 0), txt, font=f)[0]) for txt, _ in lines)
-        if widest <= max_w:
+        if widest + 24 <= max_w:
             break
-        fs -= 6
+        fs -= 4
     f = _font("display", fs)
 
     y = top_y
@@ -309,8 +309,8 @@ def generate_vertical_cover(
             [(sub_clean, (56, 242, 224))],
             W // 2,
             1375,
-            font_size=74,
-            max_w=W - 84,
+            font_size=70,
+            max_w=W - 110,
             line_gap=4,
         )
 

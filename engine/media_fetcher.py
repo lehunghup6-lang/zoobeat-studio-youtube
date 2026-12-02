@@ -718,3 +718,97 @@ def fetch_animal_video(animal: dict[str, Any], clip_sec: float = 8.0, variant_se
 
     local_clips = sorted(CACHE_DIR.glob(f"{aid}_clip*.mp4"))
     return local_clips[variant_seed % len(local_clips)] if local_clips else None
+
+
+def fetch_animal_videos(
+    animal: dict[str, Any],
+    count: int = 3,
+    clip_sec: float = 4.5,
+    variant_seed: int = 0,
+) -> list[Path]:
+    """Fetch `count` distinct real HD moving video clips for fast-cut (2.2s/shot) retention editing."""
+    aid = animal["id"]
+    history = _load_media_history()
+    used_keys = history.get(aid, [])
+    used_set = set(used_keys)
+
+    pexels_page = 1 + (len(used_keys) // 8) % 6
+    candidates: list[tuple[str, float, str]] = []
+    candidates.extend(_query_pexels_videos(f"{animal['name']} animal", limit=12, page=pexels_page))
+    if len(candidates) < count + 2:
+        candidates.extend(_query_pexels_videos(animal["name"], limit=8, page=((pexels_page + 1) % 6) + 1))
+    candidates.extend(_query_pixabay_videos(animal["name"], limit=6))
+    candidates.extend(_query_wikimedia_videos(animal, limit=10))
+
+    # Deduplicate candidate URLs/keys while preserving priority
+    deduped: list[tuple[str, float, str]] = []
+    seen_vkeys: set[str] = set()
+    for c in candidates:
+        if c[2] not in seen_vkeys:
+            seen_vkeys.add(c[2])
+            deduped.append(c)
+
+    fresh = [c for c in deduped if c[2] not in used_set]
+    seen_cands = [c for c in deduped if c[2] in used_set]
+    if seen_cands and variant_seed:
+        rot = variant_seed % len(seen_cands)
+        seen_cands = seen_cands[rot:] + seen_cands[:rot]
+    ordered = fresh + seen_cands
+
+    clips: list[Path] = []
+    used_paths: set[Path] = set()
+    long_sources: list[tuple[str, float, str]] = []
+
+    for url, dur, vkey in ordered[: max(count * 3, 8)]:
+        if len(clips) >= count:
+            break
+        key_hash = hashlib.md5(vkey.encode("utf-8")).hexdigest()[:8]
+        out_mp4 = CACHE_DIR / f"{aid}_clip_{key_hash}.mp4"
+        if out_mp4 in used_paths:
+            continue
+        if out_mp4.exists() and out_mp4.stat().st_size > 40_000:
+            _record_used_video(aid, vkey)
+            clips.append(out_mp4)
+            used_paths.add(out_mp4)
+            if dur >= clip_sec * 2 + 1.5:
+                long_sources.append((url, dur, vkey))
+            continue
+
+        start = 0.5 if dur >= clip_sec + 1.5 else 0.1
+        if dur > clip_sec + 2.0 and vkey in used_set:
+            frac = 0.25 + 0.4 * ((variant_seed + len(clips)) % 4) / 3.0
+            start = min(max(0.4, dur * frac), max(0.4, dur - clip_sec - 0.5))
+        if _trim_remote_video_to_clip(url, out_mp4, clip_sec=clip_sec, start_sec=start):
+            _record_used_video(aid, vkey)
+            clips.append(out_mp4)
+            used_paths.add(out_mp4)
+            if dur >= clip_sec * 2 + 1.5:
+                long_sources.append((url, dur, vkey))
+
+    # If fewer than `count` clips downloaded, slice a second window from any long remote source
+    for s_idx, (url, dur, vkey) in enumerate(long_sources):
+        if len(clips) >= count:
+            break
+        key_hash = hashlib.md5(vkey.encode("utf-8")).hexdigest()[:8]
+        alt_mp4 = CACHE_DIR / f"{aid}_clip_{key_hash}_p{s_idx + 1}.mp4"
+        if alt_mp4 in used_paths:
+            continue
+        if alt_mp4.exists() and alt_mp4.stat().st_size > 40_000:
+            clips.append(alt_mp4)
+            used_paths.add(alt_mp4)
+            continue
+        start2 = min(max(clip_sec + 0.8, dur * 0.52), max(0.5, dur - clip_sec - 0.4))
+        if _trim_remote_video_to_clip(url, alt_mp4, clip_sec=clip_sec, start_sec=start2):
+            clips.append(alt_mp4)
+            used_paths.add(alt_mp4)
+
+    # Pad from local cached clips if network returned fewer than `count`
+    local_clips = sorted(CACHE_DIR.glob(f"{aid}_clip*.mp4"))
+    for lc in local_clips:
+        if len(clips) >= count:
+            break
+        if lc not in used_paths:
+            clips.append(lc)
+            used_paths.add(lc)
+
+    return clips[:count]

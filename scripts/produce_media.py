@@ -23,7 +23,7 @@ import edge_tts
 import numpy as np
 
 from config.settings import VOICE_POOL
-from engine.media_fetcher import fetch_animal_photos, fetch_animal_video, fetch_real_animal_sound
+from engine.media_fetcher import fetch_animal_photos, fetch_animal_videos, fetch_real_animal_sound
 from engine.music_engine import (
     FPS,
     SR,
@@ -154,11 +154,12 @@ def produce_job(job_dir: Path) -> Path:
     media_dir.mkdir(exist_ok=True)
     audio_dir.mkdir(exist_ok=True)
 
-    # 1. Fetch 100% REAL HD Animal Videos, Photography & Authentic Field Audio
+    # 1. Fetch 100% REAL HD Animal Videos (multi-clip for Shorts fast cuts), Photography & Authentic Field Audio
     animal_photos: dict[str, list[Path]] = {}
-    animal_videos: dict[str, Path | None] = {}
+    animal_videos: dict[str, list[Path]] = {}
     animal_sounds: dict[str, Path | None] = {}
     catalog_by_id = {a["id"]: a for a in load_catalog()}
+    clip_cnt = 4 if (fmt == "short" and pillar == "animal_beats") else (2 if fmt == "short" else 1)
 
     for idx, an in enumerate(plan["animals"]):
         aid = an["id"]
@@ -166,13 +167,13 @@ def produce_job(job_dir: Path) -> Path:
         if not photos:
             raise RuntimeError(f"Could not fetch real CC0/CC-BY photo for {an['name']} ({an['scientific_name']})")
         animal_photos[aid] = photos
-        vid = fetch_animal_video(an, clip_sec=8.0, variant_seed=seed_int + idx)
-        animal_videos[aid] = vid
+        vids = fetch_animal_videos(an, count=clip_cnt, clip_sec=4.5, variant_seed=seed_int + idx)
+        animal_videos[aid] = vids
         snd = fetch_real_animal_sound(an, target_sec=2.9)
         animal_sounds[aid] = snd
         print(
             f"[02_media] {an['name']}: {len(photos)} real HD photo(s) | "
-            f"real video={'YES' if vid else 'photo-fallback'} | real audio={'YES' if snd else 'BGM-only'}",
+            f"real clips={len(vids)} | real audio={'YES' if snd else 'BGM-only'}",
             flush=True,
         )
 
@@ -201,15 +202,30 @@ def produce_job(job_dir: Path) -> Path:
         sc["photo_path"] = str(photos[0]) if photos else ""
         if len(photos) > 1:
             sc["photo_path_2"] = str(photos[1])
-        vid_main = animal_videos.get(aid)
-        sc["video_path"] = str(vid_main) if vid_main else ""
+        vlist = animal_videos.get(aid) or []
+        if vlist:
+            shift = idx % len(vlist)
+            rot_v = vlist[shift:] + vlist[:shift]
+            sc["video_clips"] = [str(p) for p in rot_v]
+            sc["video_path"] = str(rot_v[0])
+        else:
+            sc["video_clips"] = []
+            sc["video_path"] = ""
         if sc.get("animal_b_id"):
             pb = animal_photos.get(sc["animal_b_id"], [])
             sc["photo_a"] = str(photos[0]) if photos else ""
             sc["photo_b"] = str(pb[0]) if pb else ""
-            vb = animal_videos.get(sc["animal_b_id"])
-            sc["video_a"] = str(vid_main) if vid_main else ""
-            sc["video_b"] = str(vb) if vb else ""
+            sc["video_a_clips"] = sc["video_clips"]
+            sc["video_a"] = sc["video_path"]
+            vblist = animal_videos.get(sc["animal_b_id"]) or []
+            if vblist:
+                shift_b = idx % len(vblist)
+                rot_vb = vblist[shift_b:] + vblist[:shift_b]
+                sc["video_b_clips"] = [str(p) for p in rot_vb]
+                sc["video_b"] = str(rot_vb[0])
+            else:
+                sc["video_b_clips"] = []
+                sc["video_b"] = ""
 
         if sc.get("chapter_title"):
             chapters.append((_fmt_chapter_time(cursor_sec), sc["chapter_title"]))
@@ -224,8 +240,8 @@ def produce_job(job_dir: Path) -> Path:
             raw_wav = decode_audio_file(mp3_p, sr=SR)
             tts_wav, trim_off = trim_tts_cleanly(raw_wav, sr=SR)
             for wd in raw_words:
-                st = max(0.0, wd["start"] - trim_off) + 0.14
-                en = max(st + 0.04, wd["end"] - trim_off + 0.14)
+                st = max(0.0, wd["start"] - trim_off) + 0.08
+                en = max(st + 0.04, wd["end"] - trim_off + 0.08)
                 words.append({"word": wd["word"], "start": st, "end": en})
 
         # Load real animal sound if requested on this scene
@@ -242,15 +258,15 @@ def produce_job(job_dir: Path) -> Path:
         mode = sc.get("visual_mode", "animal_beats")
 
         if mode == "quiz_guess":
-            call_offset = (tts_dur + 0.16) if tts_dur > 0 else 0.18
-            countdown_target = float(sc.get("countdown_sec", 3.4))
-            dur_sec = max(countdown_target, call_offset + max(call_dur, 2.2) + 0.25)
+            call_offset = (tts_dur + 0.12) if tts_dur > 0 else 0.14
+            countdown_target = float(sc.get("countdown_sec", 2.8))
+            dur_sec = max(countdown_target, call_offset + max(call_dur, 2.0) + 0.18)
         elif mode == "spot_guess":
-            call_offset = 0.22
-            dur_sec = max(float(sc.get("countdown_sec", 3.8)), tts_dur + 1.15)
+            call_offset = 0.16
+            dur_sec = max(float(sc.get("countdown_sec", 3.2)), tts_dur + 0.85)
         else:
-            call_offset = (tts_dur + 0.14) if (call_dur > 0 and sc.get("play_animal_sound")) else 0.0
-            dur_sec = max(2.6, tts_dur + (min(call_dur, 1.8) if call_offset > 0 else 0.0) + 0.55)
+            call_offset = (tts_dur + 0.10) if (call_dur > 0 and sc.get("play_animal_sound")) else 0.0
+            dur_sec = max(2.4, tts_dur + (min(call_dur, 1.8) if call_offset > 0 else 0.0) + 0.28)
 
         sc["duration_sec"] = round(dur_sec, 3)
         sc["words"] = words
@@ -298,10 +314,10 @@ def produce_job(job_dir: Path) -> Path:
                     ev["tts_wav"] = _time_stretch_wav(ev["tts_wav"], spd, sr=SR)
                     ev["tts_dur"] = len(ev["tts_wav"]) / SR
                     for wd in scenes[idx_e].get("words", []) or []:
-                        wd["start"] = max(0.0, (wd["start"] - 0.14) / spd) + 0.14
-                        wd["end"] = max(wd["start"] + 0.03, (wd["end"] - 0.14) / spd + 0.14)
+                        wd["start"] = max(0.0, (wd["start"] - 0.08) / spd) + 0.08
+                        wd["end"] = max(wd["start"] + 0.03, (wd["end"] - 0.08) / spd + 0.08)
                 if ev["call_offset"] > 0 and ev["tts_dur"] > 0:
-                    ev["call_offset"] = (ev["tts_dur"] + 0.14) if ev["mode"] != "spot_guess" else 0.22
+                    ev["call_offset"] = (ev["tts_dur"] + 0.10) if ev["mode"] != "spot_guess" else 0.16
                 call_d = len(ev["call_wav"]) / SR if len(ev["call_wav"]) > 0 else 0.0
                 floor_d = max(2.2, ev["tts_dur"] + (min(call_d, 1.8) if ev["call_offset"] > 0 else 0.0) + 0.22)
                 ev["dur_sec"] = max(floor_d, ev["dur_sec"] / spd)
@@ -341,12 +357,13 @@ def produce_job(job_dir: Path) -> Path:
     total_samples = int(round(total_sec * SR)) + SR // 4
     total_frames = max(1, int(round(total_sec * FPS)))
 
-    # 3. Load drop-in BGM (`assets/bgm/`) or synthesize 100% Original Royalty-Free Procedural BGM
+    # 3. Load mood-matched CC0 BGM (`assets/bgm/`) or synthesize fallback procedural BGM
     bgm = load_or_synthesize_bgm(
         duration_sec=total_sec + 0.3,
         style=theme.get("music_style", "funky_marimba"),
         bpm=int(theme.get("bpm", 122)),
         seed=seed_int,
+        pillar=pillar,
     )
     bgm = bgm[:total_samples] if len(bgm) >= total_samples else np.pad(bgm, (0, total_samples - len(bgm)))
 
@@ -372,7 +389,7 @@ def produce_job(job_dir: Path) -> Path:
 
         # Narration placement + smooth ducking
         if len(ev["tts_wav"]) > 0:
-            v_pos = s_idx + int(0.14 * SR)
+            v_pos = s_idx + int(0.08 * SR)
             _place_add(voice_bus, ev["tts_wav"], v_pos, 1.05)
             d0 = max(0, v_pos - int(0.08 * SR))
             d1 = min(total_samples, v_pos + len(ev["tts_wav"]) + int(0.12 * SR))
@@ -419,7 +436,12 @@ def produce_job(job_dir: Path) -> Path:
         plan["chapters"] = chapters
 
     # 5. Generate High-CTR Cover (9:16) & Landscape Thumbnail (16:9)
-    hero_photos = [animal_photos[a["id"]][0] for a in plan["animals"][:2] if animal_photos.get(a["id"])]
+    hero_animals = list(plan["animals"])
+    if plan.get("subformat") in ("scale_compare", "ranking_top5") and len(hero_animals) >= 2:
+        hero_pair = [hero_animals[-1], hero_animals[0]]
+    else:
+        hero_pair = hero_animals[:2]
+    hero_photos = [animal_photos[a["id"]][0] for a in hero_pair if animal_photos.get(a["id"])]
     cover_p = job_dir / "cover_1080x1920.png"
     thumb_p = job_dir / "thumbnail_1280x720.jpg"
     generate_vertical_cover(hero_photos, pillar, plan["cover_headline"], plan["cover_badge"], cover_p)

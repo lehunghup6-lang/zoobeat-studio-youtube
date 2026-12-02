@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+CONFIG_DIR = ROOT_DIR / "config"
 SCRIPTS_DIR = ROOT_DIR / "scripts"
 ENGINE_DIR = ROOT_DIR / "engine"
 STATE_DIR = ROOT_DIR / "state"
@@ -21,7 +22,7 @@ ASSETS_DIR = ROOT_DIR / "assets"
 FONTS_DIR = ASSETS_DIR / "fonts"
 DOCS_DIR = ROOT_DIR / "docs"
 
-for _d in (STATE_DIR, DATA_DIR, JOBS_DIR, ASSETS_DIR, FONTS_DIR, DOCS_DIR):
+for _d in (CONFIG_DIR, STATE_DIR, DATA_DIR, JOBS_DIR, ASSETS_DIR, FONTS_DIR, DOCS_DIR):
     _d.mkdir(parents=True, exist_ok=True)
 
 DB_PATH = STATE_DIR / "content_hub.db"
@@ -34,6 +35,8 @@ GROWTH_INSIGHTS_PATH = STATE_DIR / "growth_insights.json"
 REPLIED_COMMENTS_JSON = STATE_DIR / "replied_comments.json"
 SCRAPER_CURSOR_JSON = STATE_DIR / "scraper_cursor.json"
 MEDIA_HISTORY_JSON = STATE_DIR / "media_history.json"
+OUTLIER_WATCHLIST_JSON = CONFIG_DIR / "outlier_watchlist.json"
+WEEKLY_OUTLIERS_REPORT_JSON = STATE_DIR / "weekly_outliers_report.json"
 ANIMAL_CATALOG_JSON = DATA_DIR / "animal_catalog.json"
 
 # Channel Identity (Global English / Universal Visual-Music Family-Friendly Channel)
@@ -78,11 +81,11 @@ PILLAR_PLAYLISTS = {
 }
 
 PILLAR_BADGES = {
-    "sound_quiz": "SOUND QUIZ",
-    "animal_beats": "ANIMAL BEATS",
-    "showdown": "ANIMAL VS",
+    "sound_quiz": "SOUND TWIST",
+    "animal_beats": "WILD SECRET",
+    "showdown": "REAL FIGHT",
     "hidden_spot": "SPOT IT!",
-    "mega_mix": "MEGA CHALLENGE",
+    "mega_mix": "3-ACT QUIZ",
 }
 
 # 4 Daily Shorts Slots + 1 Daily Long Slot = 5 uploads/day
@@ -204,13 +207,13 @@ FORMAT_SPECS = {
     },
 }
 
-# Energetic, crisp General-Audience English voices (upbeat hosts, NOT baby-talk)
+# Energetic, crisp General-Audience English voices (punchy viral Shorts pacing, NOT baby-talk)
 VOICE_POOL = [
-    {"voice": "en-US-JennyNeural", "rate": "+10%", "pitch": "+2Hz", "style": "bright_host"},
-    {"voice": "en-US-GuyNeural", "rate": "+11%", "pitch": "+1Hz", "style": "game_show"},
-    {"voice": "en-US-AriaNeural", "rate": "+9%", "pitch": "+2Hz", "style": "friendly_guide"},
-    {"voice": "en-US-AndrewNeural", "rate": "+10%", "pitch": "+1Hz", "style": "warm_narrator"},
-    {"voice": "en-GB-SoniaNeural", "rate": "+8%", "pitch": "+1Hz", "style": "playful_uk"},
+    {"voice": "en-US-JennyNeural", "rate": "+14%", "pitch": "+2Hz", "style": "bright_host"},
+    {"voice": "en-US-GuyNeural", "rate": "+15%", "pitch": "+1Hz", "style": "game_show"},
+    {"voice": "en-US-AriaNeural", "rate": "+13%", "pitch": "+2Hz", "style": "friendly_guide"},
+    {"voice": "en-US-AndrewNeural", "rate": "+14%", "pitch": "+1Hz", "style": "warm_narrator"},
+    {"voice": "en-GB-SoniaNeural", "rate": "+13%", "pitch": "+1Hz", "style": "playful_uk"},
 ]
 
 # Vivid High-Contrast Studio Palettes (Bright, Joyful, OLED-Pop — zero dark horror look)

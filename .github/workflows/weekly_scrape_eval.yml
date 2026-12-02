@@ -50,6 +50,13 @@ jobs:
             --discover-species "${{ github.event.inputs.discover_species || '12' }}" \
             --per-pillar "${{ github.event.inputs.per_pillar || '15' }}"
 
+      - name: Stage 1B — Weekly Zero-Quota Outlier Radar v2 (RSS + Global Discovery + Pre-YouTube Feeds)
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m scripts.harvest_weekly_outliers --count 20 --no-eval --notify
+
       - name: Stage 2 — Score & Polish Top Viral Ideas (SEO/AEO + Shock CTR + COPPA Gate)
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
@@ -59,7 +66,7 @@ jobs:
         run: |
           git config user.name "ZooBeat Studio Bot"
           git config user.email "bot@zoobeatstudio.local"
-          for f in data/animal_catalog.json state/ideas_pool.json state/idea_evaluations.json state/scraper_cursor.json; do
+          for f in data/animal_catalog.json config/outlier_watchlist.json state/ideas_pool.json state/idea_evaluations.json state/scraper_cursor.json state/weekly_outliers_report.json; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --staged --quiet; then

@@ -1,0 +1,297 @@
+{
+  "updated_at": "2026-12-02",
+  "source": "YOUTUBE_IDEA_MINING_PLAYBOOK — Wildlife Outliers (Shorts + Long-Form)",
+  "title_patterns": {
+    "shorts": [
+      "Counter-intuitive 'Why' Curiosity Question (e.g., 'Why Cheetahs Chirp Like Birds Instead of Roaring', 'Why Wombats Make Cube-Shaped Poop')",
+      "Direct Punchy Shock/Behavior Twist (e.g., 'Swans Learned To Ring Their Own Dinner Bell', 'Hollywood Lied About Every Bald Eagle Sound')",
+      "Personal 'YOU / What If' or Cute-vs-Deadly Warning (e.g., 'Why You Never Touch This Cute Ocean Octopus', 'Why One Shrimp Snaps Hotter Than the Sun')",
+      "Head-to-Head Real Fight Specs Breakdown (e.g., 'Jaguar vs Spotted Hyena: Who Survives This Real Fight?')",
+      "Ranking Top 5 Unique Animal Voices (#1 Is Unreal)",
+      "Extreme Scale Comparison (Human to Apex Predator)"
+    ],
+    "long": [
+      "3-Act Escalating Sound & Mystery Challenge (e.g., '99% Fail Act 3! 10 Real Animal Sounds (Easy to Impossible)')",
+      "Why [Shocking Animal Trait] Is Almost Impossible in Nature",
+      "The Real Reason Why [Animal] Does [Bizarre Behavior]",
+      "Animals So [Rare / Camouflaged / Clever] Almost Nobody Spots Them"
+    ]
+  },
+  "channels": [
+    {
+      "channel_id": "UCmAcO9K0JwyJoIkVdtj1GJA",
+      "name": "Think Bigger",
+      "pillar_hint": "animal_beats",
+      "format_focus": "shorts",
+      "seed_outlier_title": "Why Do Animals Fear Something as Weak as Us?",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCOG1DuW9BI_pm8-J_uT0C1w",
+      "name": "TheEssencea",
+      "pillar_hint": "animal_beats",
+      "format_focus": "shorts",
+      "seed_outlier_title": "Swans Learned To Ring Their Own Dinner Bell.",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCvgB83am2RqgHRvvGcTmmOg",
+      "name": "ZooMind",
+      "pillar_hint": "animal_beats",
+      "format_focus": "shorts",
+      "seed_outlier_title": "THE SOFT WEAPON",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCwUW5FqzfXYRZYrTZH8P-gg",
+      "name": "TimeQuest Facts",
+      "pillar_hint": "animal_beats",
+      "format_focus": "shorts",
+      "seed_outlier_title": "The Unwritten Rule of the Wild #shorts",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCmIQKT-RzmE1qFTpMK9a_rA",
+      "name": "A Curious Birb",
+      "pillar_hint": "animal_beats",
+      "format_focus": "long",
+      "seed_outlier_title": "Bees Have Discovered... Fun?",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCPa-p9gggz3XlQGSJH_NIxQ",
+      "name": "Pack Vibes",
+      "pillar_hint": "animal_beats",
+      "format_focus": "long",
+      "seed_outlier_title": "Why Purple is So Hard for Animals to Make",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UC41l_Utsx2TEx3LbWFhtO0w",
+      "name": "Fishy Science",
+      "pillar_hint": "animal_beats",
+      "format_focus": "long",
+      "seed_outlier_title": "Do Dragonflies Get Dizzy Like We Do? I Tested the Viral Finger Trick",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCm17VXHNs8VhKOzVrnAmPCw",
+      "name": "One Wild Story",
+      "pillar_hint": "animal_beats",
+      "format_focus": "shorts",
+      "seed_outlier_title": "Wild Survival & Animal Stories",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCY1kMZp36IQSyNx_9h4mpCg",
+      "name": "Mark Rober",
+      "pillar_hint": "showdown",
+      "format_focus": "long",
+      "seed_outlier_title": "I Tested The World's Most Dangerous Animals",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCeiYXex_fwgYDonaTcSIk6w",
+      "name": "MinuteEarth",
+      "pillar_hint": "animal_beats",
+      "format_focus": "long",
+      "seed_outlier_title": "Why Do We Have 3 Or 4 Holes?",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCw50uhS7NdIrTz4Ob70M-vQ",
+      "name": "Wildvious",
+      "pillar_hint": "animal_beats",
+      "format_focus": "long",
+      "seed_outlier_title": "Why Do Some Animals Look Calm While Being Eaten Alive?",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCZDaYGD_N2fXt5mmkIvbPYA",
+      "name": "TheRandomKnowledge",
+      "pillar_hint": "animal_beats",
+      "format_focus": "shorts",
+      "seed_outlier_title": "This Eagle Tried to Hatch a Rock #animals #animalintelligence",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCDTFKi3--1Mf2aE9kaJ-Sig",
+      "name": "Animals Recapped",
+      "pillar_hint": "animal_beats",
+      "format_focus": "long",
+      "seed_outlier_title": "Why Honey Badgers Are the Most Unhinged Creatures on Earth",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCXaUIWS6ZoF07bPIf_RxFSA",
+      "name": "Final Sight",
+      "pillar_hint": "animal_beats",
+      "format_focus": "long",
+      "seed_outlier_title": "If The Zoo Animals Start Laughing At You... DONT MOVE",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UC_vbeSni6XSnwO8GElrf6KA",
+      "name": "QuizMelt",
+      "pillar_hint": "sound_quiz",
+      "format_focus": "long",
+      "seed_outlier_title": "Guess The Animal Sound",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCc9YtMO8jgHWqa2fnFYUw7Q",
+      "name": "Simply Curious",
+      "pillar_hint": "mega_mix",
+      "format_focus": "long",
+      "seed_outlier_title": "Scary Prehistoric Animal Sounds Tier List",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCVFeSZvalASZIwErDbBsYpg",
+      "name": "True Data Sphere",
+      "pillar_hint": "mega_mix",
+      "format_focus": "long",
+      "seed_outlier_title": "Animal Speed Comparison",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UC6x7Z0GtWqvSs7k-ItP1ZJQ",
+      "name": "Pure Data Comparison",
+      "pillar_hint": "mega_mix",
+      "format_focus": "long",
+      "seed_outlier_title": "ANIMAL LIFESPANS Comparison",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCp0pjAt8FtOu4DnauqLzwmA",
+      "name": "Nature with Taha",
+      "pillar_hint": "animal_beats",
+      "format_focus": "long",
+      "seed_outlier_title": "Why Nobody Talks About the Only Whale of Its Kind",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCuxBXxhBXw9LoPxIIY_APDA",
+      "name": "OctoLab",
+      "pillar_hint": "animal_beats",
+      "format_focus": "long",
+      "seed_outlier_title": "Why Sperm Whales Are The Most Bizarre Deep-Sea Creatures",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCOf0CzjuS5rjLju4muJi7Gg",
+      "name": "Fossil",
+      "pillar_hint": "showdown",
+      "format_focus": "long",
+      "seed_outlier_title": "Could a Polar Bear Beat Every Ice Age Predator?",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCJqWj6DtSJ8WBqEUjcxG5Uw",
+      "name": "Primal Buzz",
+      "pillar_hint": "animal_beats",
+      "format_focus": "long",
+      "seed_outlier_title": "Snow Leopard Silent Ambush",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCMrvKDTb2p7wH5gafbDiWWg",
+      "name": "Hostile Planet",
+      "pillar_hint": "showdown",
+      "format_focus": "long",
+      "seed_outlier_title": "Predator vs Prey Deadly Ambush",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCKUuRVDIuTE6t043yGOYqWg",
+      "name": "Rank Eagle",
+      "pillar_hint": "sound_quiz",
+      "format_focus": "shorts",
+      "seed_outlier_title": "Ranking The Most Unique Animal Voices",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCkLPlj3YDH-Dsd7I7_xyIeQ",
+      "name": "The Prince Ranks",
+      "pillar_hint": "sound_quiz",
+      "format_focus": "shorts",
+      "seed_outlier_title": "Ranking What Sound Does A Dinosaur Make",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCMR8QqSfPKsnSH3HlOW-lFA",
+      "name": "Clipix",
+      "pillar_hint": "animal_beats",
+      "format_focus": "shorts",
+      "seed_outlier_title": "Ranking The FUNNIEST Red Panda Moments",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UChkC24Vye7U25jXApsOQzQw",
+      "name": "Katsumi Fsl",
+      "pillar_hint": "hidden_spot",
+      "format_focus": "shorts",
+      "seed_outlier_title": "You will spot them only if they let you",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCwxeaMjmPayCiXm3Ce5O3wQ",
+      "name": "Corvus Archive",
+      "pillar_hint": "animal_beats",
+      "format_focus": "shorts",
+      "seed_outlier_title": "This Bird Can Hunt Snakes!",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UC7R-Sb56swBcy9QqG0tFiLA",
+      "name": "DK Biosolutions",
+      "pillar_hint": "animal_beats",
+      "format_focus": "shorts",
+      "seed_outlier_title": "Foxes: Cats Running on Dog Hardware",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UC5l1pyNrEI1uFrkHqgD7eWg",
+      "name": "Apex Instincts",
+      "pillar_hint": "showdown",
+      "format_focus": "shorts",
+      "seed_outlier_title": "Falcon vs. Eagle: Split-Second Escape!",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCtMoAuLDWFP5a7P4HEENzjw",
+      "name": "PreyClash",
+      "pillar_hint": "showdown",
+      "format_focus": "shorts",
+      "seed_outlier_title": "One Leap Into the Reeds Left the Lion Searching",
+      "discovered_via": "youtube_studio_research",
+      "last_breakout_at": "2026-12-02"
+    }
+  ]
+}

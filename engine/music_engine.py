@@ -238,28 +238,66 @@ def synthesize_bgm(duration_sec: float, style: str = "funky_marimba", bpm: int =
     return buf
 
 
-def load_or_synthesize_bgm(duration_sec: float, style: str = "funky_marimba", bpm: int = 122, seed: int = 2026) -> np.ndarray:
-    """Load drop-in royalty-free music from `assets/bgm/` if present, else synthesize original procedural BGM."""
+def _loop_with_crossfade(raw: np.ndarray, n_samples: int, xfade_sec: float = 0.8, sr: int = SR) -> np.ndarray:
+    """Loop a music track cleanly to `n_samples` with smooth linear crossfades so seams never click."""
+    if len(raw) >= n_samples:
+        return raw[:n_samples].astype(np.float32).copy()
+    xf = min(int(xfade_sec * sr), max(1, len(raw) // 5))
+    step = max(1, len(raw) - xf)
+    out = np.zeros(n_samples + xf, dtype=np.float32)
+    pos = 0
+    while pos < n_samples:
+        seg = raw.astype(np.float32).copy()
+        if pos > 0 and xf > 4:
+            seg[:xf] *= np.linspace(0.0, 1.0, xf, dtype=np.float32)
+        seg_end = pos + len(seg)
+        if seg_end < n_samples and xf > 4:
+            seg[-xf:] *= np.linspace(1.0, 0.0, xf, dtype=np.float32)
+        take = min(len(seg), len(out) - pos)
+        out[pos : pos + take] += seg[:take]
+        pos += step
+    return out[:n_samples].astype(np.float32)
+
+
+def load_or_synthesize_bgm(
+    duration_sec: float,
+    style: str = "funky_marimba",
+    bpm: int = 122,
+    seed: int = 2026,
+    pillar: str = "",
+) -> np.ndarray:
+    """Load mood-matched CC0/royalty-free music from `assets/bgm/` if present, else synthesize procedural BGM."""
     bgm_dir = Path(__file__).resolve().parent.parent / "assets" / "bgm"
     if bgm_dir.exists():
         tracks = sorted(
             [p for p in bgm_dir.iterdir() if p.is_file() and p.suffix.lower() in {".mp3", ".wav", ".ogg", ".m4a"}]
         )
         if tracks:
-            chosen = tracks[seed % len(tracks)]
+            prefix_map = {
+                "sound_quiz": ("quiz_", "story_"),
+                "mega_mix": ("quiz_", "story_"),
+                "animal_beats": ("story_", "quiz_"),
+                "showdown": ("vs_", "spot_"),
+                "hidden_spot": ("spot_", "vs_"),
+            }
+            prefs = prefix_map.get(pillar, ())
+            pool = [p for p in tracks if any(p.name.lower().startswith(pre) for pre in prefs)] if prefs else []
+            if not pool:
+                pool = tracks
+            chosen = pool[seed % len(pool)]
             try:
                 raw = decode_audio_file(chosen, sr=SR)
                 if len(raw) > SR * 2:
                     n_samples = int(math.ceil(duration_sec * SR))
-                    reps = max(1, math.ceil(n_samples / len(raw)))
-                    tiled = np.tile(raw, reps)[:n_samples].astype(np.float32)
+                    tiled = _loop_with_crossfade(raw, n_samples, xfade_sec=0.8, sr=SR)
                     fi = min(int(0.25 * SR), len(tiled) // 6)
                     fo = min(int(0.45 * SR), len(tiled) // 6)
                     tiled[:fi] *= np.linspace(0.0, 1.0, fi, dtype=np.float32)
                     tiled[-fo:] *= np.linspace(1.0, 0.0, fo, dtype=np.float32)
                     pk = float(np.max(np.abs(tiled)))
                     if pk > 0:
-                        tiled = tiled * (0.62 / pk)
+                        tiled = tiled * (0.64 / pk)
+                    print(f"[02_audio] Loaded CC0 studio BGM: {chosen.name}", flush=True)
                     return tiled
             except Exception:
                 pass
@@ -377,6 +415,22 @@ def make_sfx(kind: str, sr: int = SR) -> np.ndarray:
         t = np.linspace(0, 0.24, n, dtype=np.float32)
         freq = 1900.0 * np.exp(-t * 14.0) + 140.0
         return (np.sin(2 * np.pi * np.cumsum(freq) / sr) * np.exp(-t * 9.0) * 0.58).astype(np.float32)
+    if kind == "boom_impact":
+        n = int(0.45 * sr)
+        t = np.linspace(0, 0.45, n, dtype=np.float32)
+        freq = 34.0 + 61.0 * np.exp(-t * 12.0)
+        sub = np.sin(2.0 * np.pi * np.cumsum(freq) / sr) * np.exp(-t * 6.5) * 0.88
+        snap = rng.standard_normal(n).astype(np.float32) * np.exp(-t * 48.0) * 0.38
+        return np.tanh((sub + snap) * 1.25).astype(np.float32)
+    if kind == "riser":
+        n = int(0.65 * sr)
+        t = np.linspace(0, 0.65, n, dtype=np.float32)
+        noise = rng.standard_normal(n).astype(np.float32)
+        smooth = np.convolve(noise, np.ones(12, dtype=np.float32) / 12.0, mode="same")
+        freq = 180.0 + 920.0 * ((t / 0.65) ** 2.1)
+        tone = np.sin(2.0 * np.pi * np.cumsum(freq) / sr) * 0.34
+        env = ((t / 0.65) ** 1.6) * (1.0 - np.exp(-(0.65 - t) * 40.0))
+        return ((smooth * 0.45 + tone) * env * 0.72).astype(np.float32)
     # Default soft chime
     n = int(0.22 * sr)
     t = np.linspace(0, 0.22, n, dtype=np.float32)

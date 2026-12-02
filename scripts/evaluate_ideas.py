@@ -104,6 +104,8 @@ def _score_idea_deterministic(
     safety_score = 0.0 if coppa_hit else 10.0
 
     total = round(shock_score + av_score + seo_score + ret_score + safety_score, 1)
+    if idea.get("version") == 4 and idea.get("source") == "weekly_outlier_radar_v2" and not coppa_hit:
+        total = min(99.0, round(total + 8.0, 1))
     return {
         "total_score": total,
         "breakdown": {
@@ -169,8 +171,8 @@ def evaluate_all_ideas(polish_top: int = 10) -> list[dict[str, Any]]:
         from scripts.scrape_ideas import generate_candidate_ideas
         generate_candidate_ideas()
 
-    pool: list[dict[str, Any]] = json.loads(IDEAS_POOL_JSON.read_text(encoding="utf-8"))
-    catalog: list[dict[str, Any]] = json.loads(ANIMAL_CATALOG_JSON.read_text(encoding="utf-8"))
+    pool: list[dict[str, Any]] = json.loads(IDEAS_POOL_JSON.read_text(encoding="utf-8-sig"))
+    catalog: list[dict[str, Any]] = json.loads(ANIMAL_CATALOG_JSON.read_text(encoding="utf-8-sig"))
     cat_map = {a["id"]: a for a in catalog}
     used_keys = load_used_episode_keys()
     boosts = _load_growth_boosts()
@@ -191,8 +193,11 @@ def evaluate_all_ideas(polish_top: int = 10) -> list[dict[str, Any]]:
 
     evaluated.sort(key=lambda x: x["viral_score"], reverse=True)
 
-    # Polish highest-scoring ideas with Gemini for ultra-punchy giant thumbnail hooks
-    to_polish = [x for x in evaluated if x["approved"] and not x.get("polished_title")][:polish_top]
+    # Polish highest-scoring ideas with Gemini if not already polished by Outlier Radar v2
+    to_polish = [
+        x for x in evaluated
+        if x["approved"] and not (x.get("polished_title") and x.get("shock_hook"))
+    ][:polish_top]
     polished_map = _gemini_polish_batch(to_polish)
     for rec in evaluated:
         p = polished_map.get(rec["episode_key"])
@@ -219,7 +224,7 @@ def pop_best_evaluated_idea(fmt: str, pillar: str) -> dict[str, Any] | None:
     used = load_used_episode_keys()
     if not IDEA_EVAL_JSON.exists():
         evaluate_all_ideas()
-    items: list[dict[str, Any]] = json.loads(IDEA_EVAL_JSON.read_text(encoding="utf-8"))
+    items: list[dict[str, Any]] = json.loads(IDEA_EVAL_JSON.read_text(encoding="utf-8-sig"))
     matches = [
         it for it in items
         if it.get("approved")
@@ -242,6 +247,7 @@ def pop_best_evaluated_idea(fmt: str, pillar: str) -> dict[str, Any] | None:
             and it.get("pillar") == pillar
             and it.get("episode_key") not in used
         ]
+    matches.sort(key=lambda x: (1 if x.get("version") == 4 else 0, float(x.get("viral_score", 0))), reverse=True)
     return matches[0] if matches else None
 
 

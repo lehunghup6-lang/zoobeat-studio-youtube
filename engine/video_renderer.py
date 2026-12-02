@@ -204,14 +204,15 @@ def _apply_motion_punch(
     local_f: int,
     beat: float,
     shake_active: bool = False,
+    extra_zoom: float = 0.0,
 ) -> Image.Image:
     """Apply subtle beat-synced micro zoom-pop / Whip-Zoom entry and reveal micro-shake on real video frames."""
     w, h = im.size
-    zoom = 1.0
-    if local_f < 6:
-        zoom = 1.12 - 0.12 * _ease_out_cubic(local_f / 6.0)
+    zoom = 1.0 + max(0.0, extra_zoom)
+    if local_f < 5:
+        zoom = max(zoom, 1.13 - 0.13 * _ease_out_cubic(local_f / 5.0))
     elif beat > 0.58:
-        zoom = 1.0 + (beat - 0.58) * 0.13
+        zoom += (beat - 0.58) * 0.13
 
     dx, dy = 0, 0
     if shake_active and local_f < 5:
@@ -487,14 +488,15 @@ def render_episode_video(
 
     scale_256, tint_u16 = _build_vignette_u16_lut(H, top_h=440 if is_short else 210, bot_h=720 if is_short else 340)
     ray_masks = _build_ray_masks(W, H, cy=int(H * 0.44), n_angles=24)
-    mascot_frames = _load_mascot_frames(98 if is_short else 90)
+    mascot_frames = _load_mascot_frames(76 if is_short else 72)
 
-    f_tag = _font("display", 34 if is_short else 32)
-    f_prompt = _font("display", 68 if is_short else 54)
+    f_tag = _font("display", 32 if is_short else 30)
+    f_prompt = _font("display", 66 if is_short else 52)
+    f_impact = _font("display", 78 if is_short else 66)
     f_animal = _font("display", 92 if is_short else 88)
     f_sub = _font("bold", 32 if is_short else 30)
     f_cap = _font("display", 54 if is_short else 42)
-    f_stat = _font("display", 32 if is_short else 30)
+    f_stat = _font("display", 29 if is_short else 28)
     f_choice_ltr = _font("display", 42 if is_short else 44)
     f_choice_name = _font("display", 30 if is_short else 32)
 
@@ -560,9 +562,11 @@ def render_episode_video(
         cur_f += nf
 
     active_scene_id: int | None = None
+    active_cut_idx: int = -1
     reader_main: _ClipFrameReader | None = None
     reader_a: _ClipFrameReader | None = None
     reader_b: _ClipFrameReader | None = None
+    fast_cut_frames = 66  # 2.2s per shot at 30fps
 
     def _close_readers() -> None:
         nonlocal reader_main, reader_a, reader_b
@@ -581,19 +585,26 @@ def render_episode_video(
                     sc_idx = cand_i
                     break
             sc_start, sc_end, sc = scene_spans[sc_idx]
+            local_f = f_idx - sc_start
+            cut_idx = local_f // fast_cut_frames
 
             if sc_idx != active_scene_id:
                 _close_readers()
                 active_scene_id = sc_idx
+                active_cut_idx = 0
                 mode_new = sc.get("visual_mode", "animal_beats")
                 if mode_new == "showdown":
-                    va, vb = sc.get("video_a", ""), sc.get("video_b", "")
+                    vac = [p for p in (sc.get("video_a_clips") or []) if p and Path(p).exists()]
+                    vbc = [p for p in (sc.get("video_b_clips") or []) if p and Path(p).exists()]
+                    va = vac[0] if vac else sc.get("video_a", "")
+                    vb = vbc[0] if vbc else sc.get("video_b", "")
                     if va and Path(va).exists():
                         reader_a = _ClipFrameReader(Path(va), vs_w, vs_h)
                     if vb and Path(vb).exists():
                         reader_b = _ClipFrameReader(Path(vb), vs_w, vs_h)
                 elif mode_new != "quiz_guess":
-                    vp = sc.get("video_path", "")
+                    vclips = [p for p in (sc.get("video_clips") or []) if p and Path(p).exists()]
+                    vp = vclips[0] if vclips else sc.get("video_path", "")
                     if vp and Path(vp).exists():
                         reader_main = _ClipFrameReader(Path(vp), W, H)
 
@@ -601,7 +612,29 @@ def render_episode_video(
                 proc.stdin.write(cover_bytes)
                 continue
 
-            local_f = f_idx - sc_start
+            # Fast-cut clip rotation mid-scene every 2.2s when multiple distinct real clips exist
+            if cut_idx != active_cut_idx:
+                active_cut_idx = cut_idx
+                mode_cur = sc.get("visual_mode", "animal_beats")
+                if mode_cur in ("story_beat", "animal_beats", "quiz_reveal", "spot_reveal", "ranking_top5", "scale_compare"):
+                    vclips = [p for p in (sc.get("video_clips") or []) if p and Path(p).exists()]
+                    if len(vclips) > 1:
+                        if reader_main is not None:
+                            reader_main.close()
+                        reader_main = _ClipFrameReader(Path(vclips[cut_idx % len(vclips)]), W, H)
+                elif mode_cur == "showdown":
+                    vac = [p for p in (sc.get("video_a_clips") or []) if p and Path(p).exists()]
+                    vbc = [p for p in (sc.get("video_b_clips") or []) if p and Path(p).exists()]
+                    if len(vac) > 1:
+                        if reader_a is not None:
+                            reader_a.close()
+                        reader_a = _ClipFrameReader(Path(vac[cut_idx % len(vac)]), vs_w, vs_h)
+                    if len(vbc) > 1:
+                        if reader_b is not None:
+                            reader_b.close()
+                        reader_b = _ClipFrameReader(Path(vbc[cut_idx % len(vbc)]), vs_w, vs_h)
+
+            cut_local_f = local_f % fast_cut_frames
             sc_len = max(1, sc_end - sc_start)
             prog = local_f / sc_len
             t_in_sc = local_f / FPS
@@ -619,13 +652,13 @@ def render_episode_video(
                 if pa is None:
                     pa = _crop_ken_burns(get_prepped(sc["photo_a"], vs_w, vs_h), vs_w, vs_h, prog, "zoom_in", beat)
                 else:
-                    pa = _apply_motion_punch(pa, local_f, beat, shake_active=True)
+                    pa = _apply_motion_punch(pa, cut_local_f, beat, shake_active=True)
 
                 pb = reader_b.read_frame() if reader_b else None
                 if pb is None:
                     pb = _crop_ken_burns(get_prepped(sc["photo_b"], vs_w, vs_h), vs_w, vs_h, prog, "zoom_out", beat)
                 else:
-                    pb = _apply_motion_punch(pb, local_f, beat, shake_active=True)
+                    pb = _apply_motion_punch(pb, cut_local_f, beat, shake_active=True)
 
                 if is_short:
                     frame.paste(pa, (0, 0))
@@ -659,18 +692,26 @@ def render_episode_video(
 
                 stats_rows = sc.get("stats_compare", [])
                 if stats_rows:
-                    bar_y = 1135 if is_short else 705
+                    bar_y = 1105 if is_short else 705
                     bar_scale = _ease_out_cubic(min(1.0, prog * 1.8))
-                    for s_lbl, va, vb in stats_rows[:3]:
+                    for row in stats_rows[:3]:
+                        s_lbl = str(row[0])
+                        va, vb = int(row[1]), int(row[2])
+                        ta = str(row[3]) if len(row) >= 5 else f"{va}"
+                        tb = str(row[4]) if len(row) >= 5 else f"{vb}"
                         mid = W // 2
-                        half = 310 if is_short else 440
-                        wa = int(half * (va / 100.0) * bar_scale)
-                        wb = int(half * (vb / 100.0) * bar_scale)
-                        draw.rounded_rectangle([mid - 105 - wa, bar_y + 4, mid - 105, bar_y + 26], radius=11, fill=theme["accent2"])
-                        draw.rounded_rectangle([mid + 105, bar_y + 4, mid + 105 + wb, bar_y + 26], radius=11, fill=theme["pop"])
+                        half = 200 if is_short else 380
+                        gap_mid = 105 if is_short else 130
+                        wa = max(14, int(half * (va / 100.0) * bar_scale))
+                        wb = max(14, int(half * (vb / 100.0) * bar_scale))
+                        draw.rounded_rectangle([mid - gap_mid - wa, bar_y + 4, mid - gap_mid, bar_y + 26], radius=11, fill=theme["accent2"])
+                        draw.rounded_rectangle([mid + gap_mid, bar_y + 4, mid + gap_mid + wb, bar_y + 26], radius=11, fill=theme["pop"])
                         lbb = draw.textbbox((0, 0), s_lbl.upper(), font=f_stat)
                         _draw_floating_text(draw, s_lbl.upper(), mid - (lbb[2] - lbb[0]) // 2, bar_y - 4, f_stat, (255, 255, 255), stroke=5)
-                        bar_y += 50
+                        _draw_floating_text(draw, ta.upper(), 56 if is_short else 110, bar_y - 4, f_stat, theme["accent2"], stroke=5)
+                        tbb = draw.textbbox((0, 0), tb.upper(), font=f_stat)
+                        _draw_floating_text(draw, tb.upper(), (W - (56 if is_short else 110)) - (tbb[2] - tbb[0]), bar_y - 4, f_stat, theme["accent"], stroke=5)
+                        bar_y += 52
 
                 if sc.get("winner_name") and prog > 0.55:
                     _draw_confetti(draw, W // 2, H // 2 - 80, (prog - 0.55) * float(sc["duration_sec"]), seed=f_idx // 30 + 99)
@@ -687,7 +728,8 @@ def render_episode_video(
                 elif reader_main is not None:
                     vid_f = reader_main.read_frame()
                     if vid_f is not None:
-                        vid_f = _apply_motion_punch(vid_f, local_f, beat, shake_active=(mode in ("quiz_reveal", "spot_reveal")))
+                        ez = 0.16 * _ease_out_cubic(prog) if mode == "spot_reveal" else 0.0
+                        vid_f = _apply_motion_punch(vid_f, cut_local_f, beat, shake_active=(mode in ("quiz_reveal", "spot_reveal")), extra_zoom=ez)
                         frame = _apply_vignette_and_fx_rgb(vid_f, scale_256, tint_u16, ray_mask=ray_m, flash_boost=flash_b)
                     elif photo_p and Path(photo_p).exists():
                         bg_im = _crop_ken_burns(get_prepped(photo_p, W, H), W, H, prog, sc.get("motion", "zoom_in"), beat)
@@ -696,7 +738,7 @@ def render_episode_video(
                         frame = Image.new("RGB", (W, H), theme["bg_bot"])
                 elif photo_p and Path(photo_p).exists():
                     alt_p = sc.get("photo_path_2", "")
-                    active_p = alt_p if (alt_p and Path(alt_p).exists() and prog > 0.52 and mode == "animal_beats") else photo_p
+                    active_p = alt_p if (alt_p and Path(alt_p).exists() and prog > 0.52 and mode in ("animal_beats", "story_beat")) else photo_p
                     bg_im = _crop_ken_burns(get_prepped(active_p, W, H), W, H, prog, sc.get("motion", "zoom_in"), beat)
                     frame = _apply_vignette_and_fx_rgb(bg_im, scale_256, tint_u16, ray_mask=ray_m, flash_boost=flash_b)
                 else:
@@ -773,6 +815,95 @@ def render_episode_video(
                     draw.line([(scan_x, scan_y - 28), (scan_x, scan_y + 28)], fill=theme["accent"], width=5)
                     _draw_minimal_countdown(draw, W - 155, 250 if is_short else 175, 86, rem, float(sc["duration_sec"]), theme, 70)
 
+                elif mode == "ranking_top5":
+                    # Pinned #1-#5 Ranking Ladder top-left + clean full-bleed animal action!
+                    rlist = sc.get("rank_list") or []
+                    lx0 = 52 if is_short else 72
+                    ly0 = 185 if is_short else 125
+                    pill_w = 465 if is_short else 520
+                    pill_h = 56 if is_short else 54
+                    gap_y = 10
+                    num_cols = {
+                        1: (255, 214, 38),
+                        2: (215, 226, 244),
+                        3: (255, 152, 82),
+                    }
+                    pop_ease = _ease_out_back(min(1.0, t_in_sc * 4.2))
+                    for ri, ritem in enumerate(rlist[:5]):
+                        rk = int(ritem.get("rank", ri + 1))
+                        is_act = bool(ritem.get("active"))
+                        is_rev = bool(ritem.get("revealed", True))
+                        lbl_txt = str(ritem.get("label", "???")).upper()
+                        shift_x = int(14 * pop_ease) if is_act else 0
+                        px = lx0 + shift_x
+                        py = ly0 + ri * (pill_h + gap_y)
+                        bg_col = (24, 34, 84) if is_act else (12, 16, 40)
+                        bd_col = theme["accent"] if is_act else ((76, 98, 152) if is_rev else (48, 58, 92))
+                        draw.rounded_rectangle([px, py, px + pill_w, py + pill_h], radius=16, fill=bg_col, outline=bd_col, width=5 if is_act else 2)
+                        n_col = num_cols.get(rk, theme["accent2"])
+                        draw.text((px + 18, py + 11), f"{rk}.", font=f_stat, fill=n_col)
+                        # Fit label strictly inside pill_w - 86px
+                        show_lbl = lbl_txt if is_rev else "???"
+                        while len(show_lbl) > 6 and draw.textbbox((0, 0), show_lbl, font=f_stat)[2] > (pill_w - 88):
+                            show_lbl = show_lbl[:-4].rstrip() + "..."
+                        t_col = (255, 255, 255) if (is_act or is_rev) else (150, 162, 198)
+                        draw.text((px + 68, py + 11), show_lbl, font=f_stat, fill=t_col)
+
+                    snd_lbl = str(sc.get("sound_label", "")).strip().upper()
+                    if snd_lbl:
+                        _draw_centered_floating_wrapped(
+                            draw, snd_lbl, W // 2, 1235 if is_short else 845,
+                            W - 120, f_sub, theme["accent2"], stroke=6, max_lines=1,
+                        )
+                    if sc.get("rank_pos") == 1 and t_in_sc < 1.45:
+                        _draw_confetti(draw, W // 2, int(H * 0.45), t_in_sc, seed=sc_start + 11)
+
+                elif mode == "scale_compare":
+                    # Top-center stat pop + multiplier badge + bottom Human-vs-Wild animated scale bar!
+                    val_txt = str(sc.get("scale_value_label", "")).strip().upper()
+                    an_txt = str(sc.get("animal_name", "")).strip().upper()
+                    ratio_txt = str(sc.get("scale_ratio_label", "")).strip().upper()
+                    human_txt = str(sc.get("scale_human_label", "")).strip().upper()
+                    fill_f = max(0.15, min(1.0, float(sc.get("scale_fill_frac", 0.5))))
+
+                    pop_sc = _ease_out_back(min(1.0, t_in_sc * 4.5))
+                    vy = int((195 if is_short else 115) + (1.0 - pop_sc) * 32)
+                    if val_txt:
+                        _draw_centered_floating_wrapped(draw, val_txt, W // 2, vy, W - 120, f_impact, theme["accent"], stroke=9, max_lines=1)
+                    if an_txt:
+                        _draw_centered_floating_wrapped(draw, an_txt, W // 2, vy + (92 if is_short else 80), W - 120, f_prompt, theme["accent2"], stroke=7, max_lines=1)
+                    if ratio_txt:
+                        rbb = draw.textbbox((0, 0), ratio_txt, font=f_stat)
+                        rw = (rbb[2] - rbb[0]) + 42
+                        ry = vy + (174 if is_short else 150)
+                        draw.rounded_rectangle([W // 2 - rw // 2, ry, W // 2 + rw // 2, ry + 44], radius=22, fill=theme["pop"], outline=(255, 255, 255), width=3)
+                        draw.text((W // 2 - (rbb[2] - rbb[0]) // 2, ry + 6), ratio_txt, font=f_stat, fill=(255, 255, 255))
+
+                    # Animated Progression Meter cleanly above karaoke captions
+                    bx = 64 if is_short else 140
+                    bw = W - 2 * bx
+                    by_h = 1130 if is_short else 745
+                    draw.text((bx, by_h), human_txt, font=f_stat, fill=(216, 224, 245))
+                    draw.rounded_rectangle([bx, by_h + 38, bx + bw, by_h + 62], radius=12, fill=(18, 24, 52), outline=(88, 102, 146), width=2)
+                    draw.rounded_rectangle([bx, by_h + 38, bx + max(28, int(bw * 0.16)), by_h + 62], radius=12, fill=(170, 182, 210))
+
+                    by_a = by_h + 80
+                    anim_f = _ease_out_cubic(min(1.0, prog * 2.2))
+                    bar_len = max(34, int(bw * fill_f * anim_f))
+                    draw.rounded_rectangle([bx, by_a, bx + bw, by_a + 44], radius=16, fill=(14, 20, 48), outline=theme["accent2"], width=3)
+                    draw.rounded_rectangle([bx, by_a, bx + bar_len, by_a + 44], radius=16, fill=theme["accent"] if fill_f >= 0.92 else theme["accent2"])
+                    bar_lbl = f"{an_txt}: {val_txt}"
+                    _draw_floating_text(draw, bar_lbl, bx + 18, by_a + 5, f_stat, (255, 255, 255), stroke=4)
+
+                elif mode == "story_beat":
+                    imp_txt = str(sc.get("impact_text", "")).strip().upper()
+                    if imp_txt:
+                        pop_sc = _ease_out_back(min(1.0, t_in_sc * 4.5))
+                        iy = int((230 if is_short else 135) + (1.0 - pop_sc) * 34)
+                        _draw_centered_floating_wrapped(
+                            draw, imp_txt, W // 2, iy, W - 120, f_impact, theme["accent"], stroke=9, max_lines=2, line_gap=4
+                        )
+
                 elif mode in ("quiz_reveal", "spot_reveal", "animal_beats"):
                     an_name = str(sc.get("animal_name", "")).upper()
                     c_ltr = str(sc.get("correct_letter", "")).strip().upper()
@@ -823,38 +954,38 @@ def render_episode_video(
             if is_short and sc.get("top_prompt"):
                 _draw_centered_floating_wrapped(draw, str(sc["top_prompt"]).upper(), W // 2, 166, W - 110, f_prompt, (255, 255, 255), stroke=8, max_lines=2, line_gap=4)
 
-            # --- 3. JOYFUL SPARKLES & 24-BAND EQUALIZER ---
-            _draw_sparkle_vfx(draw, W, H, f_idx, beat, theme)
-
-            if mode != "showdown":
+            # --- 3. JOYFUL SPARKLES & SLEEK AUDIO EQUALIZER (Quiz/Beat modes only — decluttered cinema!) ---
+            if mode in ("quiz_guess", "quiz_reveal", "animal_beats"):
+                _draw_sparkle_vfx(draw, W, H, f_idx, beat, theme)
                 if is_short:
-                    _draw_sleek_equalizer(draw, bars, 84, 1300, 860, 108, theme)
+                    _draw_sleek_equalizer(draw, bars, 84, 1300, 860, 96, theme)
                 else:
-                    _draw_sleek_equalizer(draw, bars, W // 2 - 310, 882, 620, 74, theme)
+                    _draw_sleek_equalizer(draw, bars, W // 2 - 310, 882, 620, 72, theme)
 
-            # --- 4. HEAD-BOBBING DJ RED PANDA MASCOT + VECTOR MUSIC NOTES ---
+            # --- 4. HEAD-BOBBING DJ RED PANDA MASCOT (Clean watermark) ---
             if mascot_frames:
-                bob = int(-beat * 20)
-                ang_idx = int(round((math.sin(f_idx * 0.28) * 0.5 + 0.5) * (len(mascot_frames) - 1)))
+                bob = int(-beat * 14)
+                ang_idx = int(round((math.sin(f_idx * 0.24) * 0.5 + 0.5) * (len(mascot_frames) - 1)))
                 m_im = mascot_frames[max(0, min(len(mascot_frames) - 1, ang_idx))]
                 mx = 64
-                my = (1558 if is_short else H - 152) + bob
+                my = (1570 if is_short else H - 134) + bob
                 mcx, mcy = mx + m_im.width // 2, my + m_im.height // 2
-                if beat > 0.50:
-                    rr = int(m_im.width // 2 + 8 + beat * 22)
-                    draw.ellipse([mcx - rr, mcy - rr, mcx + rr, mcy + rr], outline=theme["accent2"], width=4)
+                if beat > 0.54:
+                    rr = int(m_im.width // 2 + 6 + beat * 16)
+                    draw.ellipse([mcx - rr, mcy - rr, mcx + rr, mcy + rr], outline=theme["accent2"], width=3)
                 frame.paste(m_im, (mx, my), m_im)
-                for ni in range(2):
-                    np_ph = (f_idx * 0.032 + ni * 0.5) % 1.0
-                    nx = mx + 86 + int(22 * math.sin(f_idx * 0.14 + ni * 2.1))
-                    ny_p = my - int(16 + np_ph * 54)
-                    _draw_vector_music_note(draw, nx, ny_p, theme["accent"] if ni == 0 else theme["accent2"])
+                if pillar in ("sound_quiz", "mega_mix") and mode in ("quiz_guess", "quiz_reveal", "animal_beats"):
+                    for ni in range(2):
+                        np_ph = (f_idx * 0.032 + ni * 0.5) % 1.0
+                        nx = mx + 72 + int(18 * math.sin(f_idx * 0.14 + ni * 2.1))
+                        ny_p = my - int(14 + np_ph * 46)
+                        _draw_vector_music_note(draw, nx, ny_p, theme["accent"] if ni == 0 else theme["accent2"])
                 if is_short:
-                    _draw_floating_text(draw, "@ZooBeatStudio", 184, 1592, f_stat, (255, 255, 255), stroke=4)
+                    _draw_floating_text(draw, "@ZooBeatStudio", 158, 1594, f_stat, (255, 255, 255), stroke=4)
 
             if sc.get("bait_banner"):
                 b_txt = str(sc["bait_banner"]).upper()
-                by_b = 1152 if is_short else 792
+                by_b = (1285 if mode == "showdown" else 1152) if is_short else 792
                 _draw_centered_floating_wrapped(draw, b_txt, W // 2, by_b, W - 120, f_stat, theme["pop"], stroke=6, max_lines=1)
 
             # --- 5. TOPMOST BOX-FREE GIANT CAPTIONS (Strictly in YouTube Safe Zones!) ---
