@@ -57,19 +57,22 @@
     "pexels:32420375",
     "pexels:37513998",
     "pexels:32420379",
-    "pexels:8153196"
+    "pexels:8153196",
+    "pexels:7347645"
   ],
   "grizzly_bear": [
     "pexels:18148735",
     "pexels:17368212",
-    "pexels:7612155"
+    "pexels:7612155",
+    "pexels:15387783"
   ],
   "peacock": [
     "pexels:12260935"
   ],
   "orca": [
     "pexels:17036401",
-    "pexels:5607993"
+    "pexels:5607993",
+    "pexels:14146693"
   ],
   "siberian_husky": [
     "pexels:27927333"
@@ -125,7 +128,8 @@
   ],
   "african_elephant": [
     "pexels:11760786",
-    "pexels:11760785"
+    "pexels:11760785",
+    "pexels:17593043"
   ],
   "great_egret": [
     "pexels:19088260",
@@ -140,5 +144,11 @@
     "pexels:18900764",
     "pexels:35570879",
     "pexels:35570880"
+  ],
+  "bison": [
+    "pexels:15948518"
+  ],
+  "walrus": [
+    "pexels:18764418"
   ]
 }
