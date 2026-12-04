@@ -1,5 +1,15 @@
 [
   {
+    "episode_key": "36b53745193620a5",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "title": "Spot These 3 Invisible Animals in the Jungle #Shorts",
+    "animals_json": "[\"great_horned_owl\", \"sloth\", \"red_panda\"]",
+    "status": "planned",
+    "created_at": "2026-12-04 00:00:58",
+    "updated_at": "2026-12-04 00:00:58"
+  },
+  {
     "episode_key": "6b9030103e68fd66",
     "format": "short",
     "pillar": "showdown",
