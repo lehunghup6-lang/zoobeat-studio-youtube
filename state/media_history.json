@@ -173,14 +173,40 @@
   ],
   "spotted_hyena": [
     "pexels:36514473",
-    "pexels:5237466"
+    "pexels:5237466",
+    "pexels:15750162"
   ],
   "jaguar": [
     "pexels:19210129",
-    "pexels:30835588"
+    "pexels:30835588",
+    "pexels:30835585"
   ],
   "shoebill": [
     "pexels:20607698",
     "pexels:38911217"
+  ],
+  "komodo_dragon": [
+    "pexels:12715039"
+  ],
+  "african_grey_parrot": [
+    "pexels:35023120"
+  ],
+  "pallas_s_cat": [
+    "pexels:37209183"
+  ],
+  "emperor_penguin": [
+    "pexels:14996969"
+  ],
+  "manta_ray": [
+    "pexels:18932660"
+  ],
+  "toucan": [
+    "pexels:33257187"
+  ],
+  "golden_retriever": [
+    "pexels:18492963"
+  ],
+  "great_blue_heron": [
+    "pexels:31827809"
   ]
 }
