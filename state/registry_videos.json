@@ -1,5 +1,22 @@
 [
   {
+    "job_id": "20261204_130101_short_s1_sound_quiz_7c3a23",
+    "episode_key": "7c3a239c5852753a",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "title": "99% Fail Act 3! 3 Real Animal Sounds Easy to Impossible #Shorts",
+    "youtube_video_id": "E6VrXvqDwPA",
+    "youtube_url": "https://www.youtube.com/shorts/E6VrXvqDwPA",
+    "visibility": "public",
+    "scheduled_for": "",
+    "status": "uploaded",
+    "duration_sec": 39.29,
+    "views": 0,
+    "likes": 0,
+    "created_at": "2026-12-04 13:03:31",
+    "updated_at": "2026-12-04 13:03:39"
+  },
+  {
     "job_id": "20261204_000057_short_s4_hidden_spot_36b537",
     "episode_key": "36b53745193620a5",
     "format": "short",
@@ -11,8 +28,8 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 40.59,
-    "views": 0,
-    "likes": 0,
+    "views": 184,
+    "likes": 7,
     "created_at": "2026-12-04 00:02:51",
     "updated_at": "2026-12-04 00:02:58"
   },
@@ -28,7 +45,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 0,
+    "views": 1,
     "likes": 0,
     "created_at": "2026-12-03 20:03:18",
     "updated_at": "2026-12-03 20:03:26"
@@ -45,7 +62,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 246.0,
-    "views": 0,
+    "views": 10,
     "likes": 0,
     "created_at": "2026-12-03 18:26:28",
     "updated_at": "2026-12-03 18:26:55"
@@ -62,8 +79,8 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 0,
-    "likes": 0,
+    "views": 693,
+    "likes": 6,
     "created_at": "2026-12-03 16:04:07",
     "updated_at": "2026-12-03 16:04:14"
   },
@@ -79,8 +96,8 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 36.78,
-    "views": 0,
-    "likes": 0,
+    "views": 295,
+    "likes": 3,
     "created_at": "2026-12-03 13:04:11",
     "updated_at": "2026-12-03 13:04:21"
   },
@@ -96,8 +113,8 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 40.02,
-    "views": 831,
-    "likes": 10,
+    "views": 1056,
+    "likes": 11,
     "created_at": "2026-12-03 00:03:36",
     "updated_at": "2026-12-03 00:03:45"
   },
@@ -113,8 +130,8 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 333,
-    "likes": 2,
+    "views": 359,
+    "likes": 3,
     "created_at": "2026-12-02 20:04:06",
     "updated_at": "2026-12-02 20:04:15"
   },
@@ -130,7 +147,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 246.0,
-    "views": 13,
+    "views": 16,
     "likes": 0,
     "created_at": "2026-12-02 18:14:13",
     "updated_at": "2026-12-02 18:14:41"
@@ -147,7 +164,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 959,
+    "views": 1132,
     "likes": 6,
     "created_at": "2026-12-02 16:02:29",
     "updated_at": "2026-12-02 16:02:37"
@@ -198,7 +215,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 246.0,
-    "views": 18,
+    "views": 19,
     "likes": 0,
     "created_at": "2026-12-01 17:27:02",
     "updated_at": "2026-12-01 17:27:34"

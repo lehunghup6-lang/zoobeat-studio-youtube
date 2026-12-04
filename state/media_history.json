@@ -93,7 +93,9 @@
     "pexels:34818389"
   ],
   "koala": [
-    "pexels:37501817"
+    "pexels:37501817",
+    "pexels:36133640",
+    "pexels:36133510"
   ],
   "moose": [
     "pexels:36480643",
@@ -128,7 +130,9 @@
   ],
   "snow_leopard": [
     "pexels:35922368",
-    "pexels:35475865"
+    "pexels:35475865",
+    "pexels:35427150",
+    "pexels:35680955"
   ],
   "arctic_fox": [
     "pexels:12427830",
@@ -170,5 +174,9 @@
   "jaguar": [
     "pexels:19210129",
     "pexels:30835588"
+  ],
+  "shoebill": [
+    "pexels:20607698",
+    "pexels:38911217"
   ]
 }
