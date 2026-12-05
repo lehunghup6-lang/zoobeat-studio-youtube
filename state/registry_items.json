@@ -1,5 +1,15 @@
 [
   {
+    "episode_key": "aa04379fae422735",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "99% Fail Act 3! 10 Real Animal Sounds",
+    "animals_json": "[\"moose\", \"manatee\", \"secretarybird\", \"shoebill\", \"harbor_seal\", \"domestic_cat\", \"honey_badger\", \"arctic_fox\", \"northern_cardinal\", \"koala\"]",
+    "status": "planned",
+    "created_at": "2026-12-05 18:01:03",
+    "updated_at": "2026-12-05 18:01:03"
+  },
+  {
     "episode_key": "ab84e05b093f496c",
     "format": "short",
     "pillar": "animal_beats",

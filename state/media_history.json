@@ -17,7 +17,8 @@
     "pexels:34450881"
   ],
   "domestic_cat": [
-    "pexels:14458880"
+    "pexels:14458880",
+    "pexels:29649941"
   ],
   "bengal_tiger": [
     "pexels:7378625",
@@ -99,7 +100,8 @@
   "koala": [
     "pexels:37501817",
     "pexels:36133640",
-    "pexels:36133510"
+    "pexels:36133510",
+    "pexels:33999239"
   ],
   "moose": [
     "pexels:36480643",
@@ -107,7 +109,8 @@
     "pexels:14413884",
     "pexels:854297",
     "pexels:27117778",
-    "pexels:27544942"
+    "pexels:27544942",
+    "pexels:18771625"
   ],
   "chameleon": [
     "pexels:34649798",
@@ -138,7 +141,8 @@
   ],
   "honey_badger": [
     "pexels:10041503",
-    "pexels:10041504"
+    "pexels:10041504",
+    "pexels:20493624"
   ],
   "snow_leopard": [
     "pexels:35922368",
@@ -148,11 +152,13 @@
   ],
   "arctic_fox": [
     "pexels:12427830",
-    "pexels:38866055"
+    "pexels:38866055",
+    "pexels:37156658"
   ],
   "manatee": [
     "pexels:33485909",
-    "pexels:10155079"
+    "pexels:10155079",
+    "pexels:10155078"
   ],
   "african_elephant": [
     "pexels:11760786",
@@ -197,7 +203,8 @@
   ],
   "shoebill": [
     "pexels:20607698",
-    "pexels:38911217"
+    "pexels:38911217",
+    "pexels:36248450"
   ],
   "komodo_dragon": [
     "pexels:12715039"
@@ -238,5 +245,14 @@
   "kookaburra": [
     "pexels:33191829",
     "pexels:40581227"
+  ],
+  "secretarybird": [
+    "pexels:20607698"
+  ],
+  "harbor_seal": [
+    "pexels:11292781"
+  ],
+  "northern_cardinal": [
+    "pexels:4334551"
   ]
 }
