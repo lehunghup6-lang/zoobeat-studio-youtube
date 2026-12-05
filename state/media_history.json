@@ -120,10 +120,14 @@
     "pexels:10136766"
   ],
   "meerkat": [
-    "pexels:32027757"
+    "pexels:32027757",
+    "pexels:26631712",
+    "pexels:17480134"
   ],
   "bald_eagle": [
-    "pexels:15548687"
+    "pexels:15548687",
+    "pexels:31084235",
+    "pexels:19952487"
   ],
   "platypus": [
     "pexels:7008043"
@@ -204,10 +208,14 @@
     "pexels:14996969"
   ],
   "manta_ray": [
-    "pexels:18932660"
+    "pexels:18932660",
+    "pexels:38862146",
+    "pexels:11342028"
   ],
   "toucan": [
-    "pexels:33257187"
+    "pexels:33257187",
+    "pexels:29694938",
+    "pexels:40126884"
   ],
   "golden_retriever": [
     "pexels:18492963"
@@ -222,5 +230,9 @@
   "canada_goose": [
     "pexels:20486099",
     "pexels:20477867"
+  ],
+  "kookaburra": [
+    "pexels:33191829",
+    "pexels:40581227"
   ]
 }
