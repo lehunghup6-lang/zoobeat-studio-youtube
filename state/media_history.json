@@ -71,7 +71,9 @@
     "pexels:37513998",
     "pexels:32420379",
     "pexels:8153196",
-    "pexels:7347645"
+    "pexels:7347645",
+    "pexels:30088597",
+    "pexels:32420377"
   ],
   "grizzly_bear": [
     "pexels:18148735",
@@ -79,7 +81,9 @@
     "pexels:7612155",
     "pexels:15387783",
     "pexels:18856748",
-    "pexels:33597038"
+    "pexels:33597038",
+    "pexels:12121942",
+    "pexels:7505572"
   ],
   "peacock": [
     "pexels:12260935"
@@ -134,7 +138,9 @@
   "bald_eagle": [
     "pexels:15548687",
     "pexels:31084235",
-    "pexels:19952487"
+    "pexels:19952487",
+    "pexels:36503072",
+    "pexels:15791278"
   ],
   "platypus": [
     "pexels:7008043"
@@ -254,5 +260,13 @@
   ],
   "northern_cardinal": [
     "pexels:4334551"
+  ],
+  "red_kangaroo": [
+    "pexels:5795121",
+    "pexels:34538566"
+  ],
+  "hummingbird": [
+    "pexels:8912257",
+    "pexels:11132827"
   ]
 }
