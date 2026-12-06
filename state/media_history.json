@@ -107,7 +107,9 @@
     "pexels:37501817",
     "pexels:36133640",
     "pexels:36133510",
-    "pexels:33999239"
+    "pexels:33999239",
+    "pexels:37701903",
+    "pexels:37969268"
   ],
   "moose": [
     "pexels:36480643",
@@ -142,7 +144,9 @@
     "pexels:31084235",
     "pexels:19952487",
     "pexels:36503072",
-    "pexels:15791278"
+    "pexels:15791278",
+    "pexels:16902422",
+    "wm:9a2ca80e72"
   ],
   "platypus": [
     "pexels:7008043"
@@ -276,5 +280,9 @@
   "poison_dart_frog": [
     "pexels:36426152",
     "pexels:34818389"
+  ],
+  "giraffe": [
+    "pexels:34428368",
+    "pexels:34253852"
   ]
 }
