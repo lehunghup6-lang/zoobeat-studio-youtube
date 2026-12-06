@@ -1,0 +1,109 @@
+name: ZooBeat Studio — Auto Thumbnail Refresher
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+on:
+  schedule:
+    # Runs every 6 hours to clear any rate-limit-deferred thumbnail updates automatically
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      max_per_run:
+        description: 'Maximum thumbnails to upload per run (rate-limit safe)'
+        required: false
+        default: '2'
+      auto_rescue_stale_longs:
+        description: 'Scan stale public Longs (>=48h, <50 views) & generate fresh Editorial v7.2 thumbs (true | false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zoobeat-state-sync
+  cancel-in-progress: false
+
+jobs:
+  refresh-thumbnails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Pull latest main
+        run: git pull --ff-only origin main
+
+      - name: Fast Check Queue Before Dependency Install
+        id: check
+        run: |
+          RESCUE="${{ github.event.inputs.auto_rescue_stale_longs || 'false' }}"
+          PENDING=$(python3 -c '
+          import json
+          from pathlib import Path
+          p = Path("state/thumb_refresh_queue.json")
+          items = json.loads(p.read_text(encoding="utf-8-sig")) if p.exists() else []
+          print(sum(1 for x in items if str(x.get("status", "")).lower() == "pending"))
+          ')
+          echo "pending=$PENDING" >> "$GITHUB_OUTPUT"
+          echo "rescue=$RESCUE" >> "$GITHUB_OUTPUT"
+          if [ "$PENDING" -gt 0 ] || [ "$RESCUE" = "true" ]; then
+            echo "has_work=true" >> "$GITHUB_OUTPUT"
+            echo "Work detected: pending=$PENDING auto_rescue=$RESCUE"
+          else
+            echo "has_work=false" >> "$GITHUB_OUTPUT"
+            echo "Queue empty (pending=0, rescue=$RESCUE). Skipping pip install & API calls."
+          fi
+
+      - name: Setup Python 3.12
+        if: steps.check.outputs.has_work == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        if: steps.check.outputs.has_work == 'true'
+        run: |
+          if [ "${{ steps.check.outputs.rescue }}" = "true" ]; then
+            pip install -r requirements.txt
+          else
+            pip install google-api-python-client google-auth google-auth-oauthlib requests
+          fi
+
+      - name: Run Automated Thumbnail Refresher
+        if: steps.check.outputs.has_work == 'true'
+        env:
+          YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          MAX_RUN="${{ github.event.inputs.max_per_run || '2' }}"
+          ARGS="--max-per-run $MAX_RUN"
+          if [ "${{ steps.check.outputs.rescue }}" = "true" ]; then
+            ARGS="$ARGS --auto-rescue-stale-longs"
+          fi
+          python -m scripts.refresh_thumbnails $ARGS
+
+      - name: Commit Updated Queue & Clean Uploaded Files Back to GitHub
+        if: always() && steps.check.outputs.has_work == 'true'
+        run: |
+          git config user.name "ZooBeat Studio Bot"
+          git config user.email "bot@zoobeatstudio.local"
+          git add -A state/thumb_refresh_queue.json
+          if [ -d "assets/pending_thumbs" ] || git ls-files assets/pending_thumbs | grep -q .; then
+            git add -A assets/pending_thumbs
+          fi
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(thumbs): update thumbnail refresh queue & clean uploaded files [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && break
+              sleep 3
+            done
+          fi
