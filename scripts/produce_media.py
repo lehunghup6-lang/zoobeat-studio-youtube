@@ -442,10 +442,27 @@ def produce_job(job_dir: Path) -> Path:
     else:
         hero_pair = hero_animals[:2]
     hero_photos = [animal_photos[a["id"]][0] for a in hero_pair if animal_photos.get(a["id"])]
+    all_thumb_photos = [animal_photos[a["id"]][0] for a in plan["animals"] if animal_photos.get(a["id"])]
+    all_thumb_names = [a["name"] for a in plan["animals"] if animal_photos.get(a["id"])]
+    scale_vals = [
+        str(sc.get("scale_value_label", ""))
+        for sc in scenes
+        if sc.get("visual_mode") == "scale_compare" and sc.get("id") not in ("intro", "outro") and sc.get("scale_value_label")
+    ]
     cover_p = job_dir / "cover_1080x1920.png"
     thumb_p = job_dir / "thumbnail_1280x720.jpg"
     generate_vertical_cover(hero_photos, pillar, plan["cover_headline"], plan["cover_badge"], cover_p)
-    generate_landscape_thumbnail(hero_photos, pillar, plan["cover_headline"], plan["cover_badge"], thumb_p)
+    generate_landscape_thumbnail(
+        all_thumb_photos or hero_photos,
+        pillar,
+        plan["cover_headline"],
+        plan["cover_badge"],
+        thumb_p,
+        subformat=str(plan.get("subformat", "")),
+        animal_names=all_thumb_names,
+        scale_values=scale_vals,
+        seed=seed_int,
+    )
 
     # 6. Render 30fps Broadcast MP4
     out_mp4 = job_dir / "final_video.mp4"
