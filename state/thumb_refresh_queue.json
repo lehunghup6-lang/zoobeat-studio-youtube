@@ -4,10 +4,10 @@
     "title": "99% Fail Act 3! 10 Real Animal Sounds",
     "thumb_path": "assets/pending_thumbs/rxdeLphkOVw.jpg",
     "status": "pending",
-    "attempts": 0,
+    "attempts": 1,
     "queued_at": "2026-12-06T12:20:00Z",
     "uploaded_at": "",
-    "last_error": ""
+    "last_error": "2026-12-06T12:22:31Z HTTP 429 uploadRateLimitExceeded"
   },
   {
     "video_id": "NHiCU3LmzbA",
