@@ -320,7 +320,7 @@ def generate_vertical_cover(
     return out_path
 
 
-# ==================== EDITORIAL THUMBNAIL ENGINE v7.1 (1280x720 LONG-FORM) ====================
+# ==================== EDITORIAL THUMBNAIL ENGINE v7.2 (1280x720 3-LAYER DOCUMENTARY) ====================
 
 EDITORIAL_STYLES: tuple[str, ...] = (
     "cinema_gradient",
@@ -378,7 +378,7 @@ def _select_editorial_palette(pillar: str, subformat: str) -> dict[str, Any]:
 
 
 def _pick_best_hero_photo(photo_paths: list[Path]) -> Path | None:
-    """Pick the strongest 16:9 landscape hero wildlife photo (sharpness, color, healthy exposure)."""
+    """Pick the strongest 16:9 landscape hero wildlife photo (AR + bokeh subject separation + sharpness)."""
     best_path: Path | None = None
     best_score = -1e9
     for idx, p in enumerate(photo_paths):
@@ -400,16 +400,26 @@ def _pick_best_hero_photo(photo_paths: list[Path]) -> Path | None:
         cmin = np.minimum(np.minimum(r, g), b)
         sat = float(np.where(cmax > 0.05, (cmax - cmin) / np.maximum(cmax, 1e-4), 0.0).mean())
 
-        roi = lum[12:76, 20:140]
-        dx = float(np.abs(np.diff(roi, axis=1)).mean())
-        dy = float(np.abs(np.diff(roi, axis=0)).mean())
-        sharp = dx + dy
+        roi = lum[14:74, 24:136]
+        roi_sharp = float(np.abs(np.diff(roi, axis=1)).mean() + np.abs(np.diff(roi, axis=0)).mean())
 
-        ar_score = 3.0 if ar >= 1.20 else (1.0 if ar >= 0.95 else -3.5)
+        top_band = lum[:12, :]
+        edge_sharp = float(np.abs(np.diff(top_band, axis=1)).mean() + np.abs(np.diff(top_band, axis=0)).mean())
+        bokeh_sep = max(0.0, roi_sharp - edge_sharp)
+
+        if ar >= 1.40:
+            ar_score = 3.5
+        elif ar >= 1.20:
+            ar_score = 2.2
+        elif ar >= 0.95:
+            ar_score = 0.5
+        else:
+            ar_score = -3.5
+
         res_score = min(1.5, (w * h) / (1280.0 * 720.0))
         exp_penalty = 0.0 if (0.14 <= mean_lum <= 0.86) else -2.2
         exp_score = max(-1.5, 1.2 - abs(mean_lum - 0.45) * 2.0) + exp_penalty
-        score = ar_score + res_score + sharp * 18.0 + sat * 2.0 + exp_score - idx * 0.05
+        score = ar_score + res_score + roi_sharp * 18.0 + bokeh_sep * 14.0 + sat * 2.0 + exp_score - idx * 0.05
         if score > best_score:
             best_score = score
             best_path = p
@@ -478,8 +488,8 @@ def _compose_editorial_copy(
     headline: str,
     badge_text: str,
     scale_values: list[str] | None,
-) -> tuple[str, str]:
-    """Compose clean (hook_text, eyebrow) tailored to Long-form subformat."""
+) -> tuple[str, str, str]:
+    """Compose rich 3-layer (hook_text, eyebrow, sub_hook) tailored to Long-form subformat."""
     sub = (subformat or "").strip().lower()
     pil = (pillar or "").strip().lower()
     hl_clean = " ".join((headline or "").upper().split())
@@ -487,13 +497,15 @@ def _compose_editorial_copy(
     vals = [str(v).upper().strip() for v in (scale_values or []) if str(v).strip()]
 
     if sub == "tier_list":
-        eyebrow = "POWER TIER LIST"
+        eyebrow = "ANIMAL POWER TIER LIST"
         words = hl_clean.split()
         hook = hl_clean if (len(words) >= 2 and hl_clean not in ("WHO WINS?", "TEST YOUR EARS")) else "WHO MAKES S-TIER?!"
-        return hook, eyebrow
+        sub_hook = "D-TIER TO S-TIER RANKED"
+        return hook, eyebrow, sub_hook
 
     if sub == "scale_compare":
-        eyebrow = "EXTREME SCALE"
+        is_lb = any("LB" in txt for txt in (hl_clean, bg_clean, *vals))
+        eyebrow = "HEAVIEST ANIMALS SCALE" if is_lb else "EXTREME ANIMAL SCALE"
         if vals:
             top_v = vals[-1]
             if len(hl_clean.split()) >= 3 and any(tok in hl_clean for tok in ("TO", "VS", "BEAST", "APEX", "HUMAN")):
@@ -504,10 +516,11 @@ def _compose_editorial_copy(
                 hook = f"HUMAN TO {top_v}" if len(f"HUMAN TO {top_v}") <= 24 else f"{top_v} APEX BEAST"
         else:
             hook = hl_clean or "EXTREME ANIMAL SCALE"
-        return hook, eyebrow
+        sub_hook = f"FROM {vals[0]} TO APEX GIANT" if len(vals) >= 2 else "HUMAN VS APEX GIANTS"
+        return hook, eyebrow, sub_hook
 
     if sub == "sound_quiz" or pil in ("sound_quiz", "mega_mix"):
-        eyebrow = bg_clean if (bg_clean and len(bg_clean) <= 22) else "3-ACT SOUND QUIZ"
+        eyebrow = bg_clean if (bg_clean and len(bg_clean) >= 6 and len(bg_clean) <= 28) else "10 REAL ANIMAL SOUNDS"
         words = hl_clean.split()
         if not words:
             hook = "99% FAIL ACT 3!"
@@ -515,11 +528,13 @@ def _compose_editorial_copy(
             hook = "99% FAIL ACT 3!"
         else:
             hook = hl_clean
-        return hook, eyebrow
+        sub_hook = "EASY • TRICKY • IMPOSSIBLE"
+        return hook, eyebrow, sub_hook
 
-    eyebrow = bg_clean if (bg_clean and len(bg_clean) <= 22) else "WILDLIFE SECRETS"
+    eyebrow = bg_clean if (bg_clean and len(bg_clean) >= 6 and len(bg_clean) <= 28) else "WILDLIFE SOUND TEST"
     hook = hl_clean or "ONLY 1% HEAR THIS"
-    return hook, eyebrow
+    sub_hook = "CAN YOU GUESS ALL 10?"
+    return hook, eyebrow, sub_hook
 
 
 def _split_balanced_lines(text: str, max_line_chars: int = 14, max_lines: int = 3) -> list[str]:
@@ -707,10 +722,63 @@ def _draw_curved_editorial_arrow(
     return Image.alpha_composite(out, layer)
 
 
+def _render_sub_hook_card(
+    text: str,
+    accent: tuple[int, int, int],
+    max_w: int = 500,
+) -> Image.Image | None:
+    """Render sleek dark frosted glass curiosity kicker card with 7px solid left accent stripe."""
+    clean = " ".join((text or "").upper().split())
+    if not clean:
+        return None
+    dummy = ImageDraw.Draw(Image.new("RGBA", (8, 8), (0, 0, 0, 0)))
+    font = _font("ui", 26)
+    for sz in range(26, 15, -1):
+        cand = _font("ui", sz)
+        bb = dummy.textbbox((0, 0), clean, font=cand)
+        if (bb[2] - bb[0]) <= max_w - 42:
+            font = cand
+            break
+    bb = dummy.textbbox((0, 0), clean, font=font)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    pad_l, pad_r, pad_y = 22, 20, 12
+    cw = min(max_w, tw + pad_l + pad_r)
+    ch = th + pad_y * 2
+    rad = 10
+
+    # Rounded mask so 7px left stripe hugs the exact glass corner radius cleanly
+    mask = Image.new("L", (cw, ch), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, cw - 1, ch - 1], radius=rad, fill=255)
+
+    card = Image.new("RGBA", (cw, ch), (10, 14, 24, 198))
+    cd = ImageDraw.Draw(card)
+    cd.rectangle([0, 0, 7, ch], fill=(*accent, 255))
+    card.putalpha(Image.fromarray(np.minimum(np.asarray(card)[:, :, 3], np.asarray(mask))))
+
+    cd = ImageDraw.Draw(card)
+    cd.rounded_rectangle([0, 0, cw - 1, ch - 1], radius=rad, outline=(*accent, 225), width=2)
+    tx = pad_l - bb[0]
+    ty = (ch - th) // 2 - bb[1]
+    cd.text((tx + 1, ty + 2), clean, font=font, fill=(4, 6, 12, 210))
+    cd.text((tx, ty), clean, font=font, fill=(255, 255, 255, 252))
+
+    sh_pad = 16
+    out = Image.new("RGBA", (cw + sh_pad * 2, ch + sh_pad * 2), (0, 0, 0, 0))
+    sh = Image.new("RGBA", out.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle(
+        [sh_pad, sh_pad + 6, sh_pad + cw, sh_pad + ch + 6], radius=rad, fill=(2, 4, 10, 185)
+    )
+    sh = sh.filter(ImageFilter.GaussianBlur(radius=10))
+    out = Image.alpha_composite(out, sh)
+    out.alpha_composite(card, (sh_pad, sh_pad))
+    return out
+
+
 def _render_editorial_thumbnail_single(
     hero_path: Path | None,
     hook_text: str,
     eyebrow: str,
+    sub_hook: str,
     palette: dict[str, Any],
     style_name: str,
     out_path: Path,
@@ -725,27 +793,27 @@ def _render_editorial_thumbnail_single(
     canvas = _prepare_editorial_hero_bg(hero_path, tint, W, H)
 
     style_specs = {
-        "cinema_gradient": ("anton", 118, 134, 14),
-        "vox_highlight": ("barlow", 104, 116, 14),
-        "magazine_left": ("ui", 90, 102, 13),
-        "clean_duo": ("bebas", 124, 140, 14),
+        "cinema_gradient": ("anton", 112, 128, 14),
+        "vox_highlight": ("barlow", 100, 112, 14),
+        "magazine_left": ("ui", 86, 98, 13),
+        "clean_duo": ("bebas", 118, 134, 14),
     }
     font_role, lead_max, climax_max, max_ch = style_specs.get(style_name, style_specs["cinema_gradient"])
 
     lines = _split_balanced_lines(hook_text, max_line_chars=max_ch, max_lines=3)
     left_x = 64
-    max_col_w = 480  # Hard clamp X in [64..544] -> 0% overlap with right-side focal animal!
+    max_col_w = 490  # Strict clamp inside X in [64..575] -> clean framing away from right focal animal!
 
     fitted = []
     for li, ln in enumerate(lines):
         is_punch = (li == len(lines) - 1)
         avail = int(max_col_w * 0.84) if (style_name == "vox_highlight" and is_punch) else max_col_w
         cap = climax_max if is_punch else lead_max
-        f, bb, sz = _fit_line_font(font_role, ln, avail, cap, min_font=48, stroke_w=2)
+        f, bb, sz = _fit_line_font(font_role, ln, avail, cap, min_font=44, stroke_w=2)
         fitted.append((ln, f, bb, sz, is_punch))
 
     min_sz = min(x[3] for x in fitted)
-    max_allowed = max(50, int(min_sz * 1.48))
+    max_allowed = max(46, int(min_sz * 1.48))
     blocks: list[tuple[Image.Image, bool]] = []
     for ln, f, _bb, sz, is_punch in fitted:
         if sz > max_allowed:
@@ -765,18 +833,43 @@ def _render_editorial_thumbnail_single(
             )
         blocks.append((blk, is_punch))
 
+    sub_card = _render_sub_hook_card(sub_hook, tape_bg, max_w=500)
+    sh_pad = 16
+    has_arrow = style_name in ("cinema_gradient", "clean_duo")
+    arrow_alloc = 54 if has_arrow else 0
+
     gap = -28
-    total_h = sum(b.height for b, _ in blocks) + gap * max(0, len(blocks) - 1)
-    y_cursor = max(125, (H - total_h) // 2 + (8 if style_name in ("cinema_gradient", "clean_duo") else 18))
+    blocks_h = sum(b.height for b, _ in blocks) + gap * max(0, len(blocks) - 1)
+    eye_alloc = 42
+    last_is_tape = bool(blocks and blocks[-1][1] and style_name == "vox_highlight")
+    sub_offset = 14 if last_is_tape else 8
+    sub_h = (sub_card.height - sh_pad * 2) if sub_card else 0
+    total_stack_h = eye_alloc + blocks_h + (sub_offset + sub_h if sub_card else 0) + arrow_alloc
 
+    eye_y = max(62, (H - total_stack_h) // 2)
+    # Keep bottom safely above frame floor
+    if eye_y + total_stack_h > H - 34:
+        eye_y = max(46, H - 34 - total_stack_h)
+    y_cursor = eye_y + eye_alloc
+
+    # Layer 1 — Top Eyebrow (ALL 4 styles!)
     dr = ImageDraw.Draw(canvas)
-    if style_name == "magazine_left":
-        dr.rounded_rectangle([left_x, y_cursor - 54, left_x + 9, y_cursor - 20], radius=3, fill=(*tape_bg, 255))
-        f_eye = _font("mono", 23)
-        dr.text((left_x + 22, y_cursor - 50), eyebrow[:24], font=f_eye, fill=(*accent_grad[0], 245))
-    else:
-        dr.rounded_rectangle([left_x, y_cursor - 26, left_x + 88, y_cursor - 19], radius=3, fill=(*tape_bg, 255))
+    dr.rounded_rectangle([left_x, eye_y, left_x + 8, eye_y + 30], radius=3, fill=(*tape_bg, 255))
+    eye_clean = " ".join((eyebrow or "WILDLIFE QUIZ").upper().split())[:30]
+    f_eye = _font("mono", 24)
+    for esz in range(24, 16, -1):
+        cand_f = _font("mono", esz)
+        ebb = dr.textbbox((0, 0), eye_clean, font=cand_f)
+        if (ebb[2] - ebb[0]) <= 490:
+            f_eye = cand_f
+            break
+    ebb = dr.textbbox((0, 0), eye_clean, font=f_eye)
+    ey_tx = left_x + 20 - ebb[0]
+    ey_ty = eye_y + (30 - (ebb[3] - ebb[1])) // 2 - ebb[1]
+    dr.text((ey_tx + 2, ey_ty + 3), eye_clean, font=f_eye, fill=(4, 6, 12, 220))
+    dr.text((ey_tx, ey_ty), eye_clean, font=f_eye, fill=(*accent_grad[0], 250))
 
+    # Layer 2 — GIANT 2-to-3 Line Hero Punchline
     last_bottom_y = y_cursor
     for blk, is_punch in blocks:
         offset_x = 22 if (is_punch and style_name == "vox_highlight") else 28
@@ -785,14 +878,22 @@ def _render_editorial_thumbnail_single(
         y_cursor += blk.height + gap
         last_bottom_y = int(y_cursor)
 
-    if style_name in ("cinema_gradient", "clean_duo"):
-        arr_y = min(615, max(445, last_bottom_y + 26))
+    # Layer 3 — Frosted Dark Glass Sub-Hook Kicker
+    sub_bottom_y = last_bottom_y
+    if sub_card:
+        sub_y = last_bottom_y + sub_offset
+        canvas.alpha_composite(sub_card, (left_x - sh_pad, sub_y - sh_pad))
+        sub_bottom_y = sub_y + sub_h
+
+    # Curved Bezier Arrow cleanly below Layer 3
+    if has_arrow:
+        arr_y = min(642, sub_bottom_y + 22)
         arr_col = tape_bg if style_name == "cinema_gradient" else (248, 250, 252)
         canvas = _draw_curved_editorial_arrow(
             canvas,
-            p0=(left_x + 48, arr_y + 22),
-            p1=(left_x + 265, arr_y + 52),
-            p2=(568, arr_y - 38),
+            p0=(left_x + 48, arr_y + 18),
+            p1=(left_x + 265, arr_y + 44),
+            p2=(568, arr_y - 34),
             color=arr_col,
             width=8,
         )
@@ -814,22 +915,28 @@ def generate_landscape_thumbnail(
     seed: int = 0,
     style_override: str = "",
     generate_ab_variants: bool = False,
+    eyebrow_override: str = "",
+    sub_hook_override: str = "",
 ) -> Path:
-    """1280x720 Editorial Thumbnail Engine v7.1 (Full-Bleed Hero + 4 Prestige Styles + A/B/C Test Variants)."""
+    """1280x720 Editorial Thumbnail Engine v7.2 (3-Layer Documentary Copy + Full-Bleed Hero + A/B/C Variants)."""
     valid_photos = [p for p in (photo_paths or []) if p and Path(p).exists()]
     hero_path = _pick_best_hero_photo(valid_photos)
     palette = _select_editorial_palette(pillar, subformat)
-    hook_text, eyebrow = _compose_editorial_copy(pillar, subformat, headline, badge_text, scale_values)
+    hook_text, eyebrow, sub_hook = _compose_editorial_copy(pillar, subformat, headline, badge_text, scale_values)
+    if eyebrow_override.strip():
+        eyebrow = eyebrow_override.strip().upper()
+    if sub_hook_override.strip():
+        sub_hook = sub_hook_override.strip().upper()
 
     forced = (style_override or "").strip().lower()
     style_name = forced if forced in EDITORIAL_STYLES else EDITORIAL_STYLES[seed % len(EDITORIAL_STYLES)]
 
-    _render_editorial_thumbnail_single(hero_path, hook_text, eyebrow, palette, style_name, out_path)
+    _render_editorial_thumbnail_single(hero_path, hook_text, eyebrow, sub_hook, palette, style_name, out_path)
 
     if generate_ab_variants:
         other_styles = [s for s in EDITORIAL_STYLES if s != style_name][:2]
         for tag, alt_st in zip(("B", "C"), other_styles):
             alt_out = out_path.parent / f"thumbnail_{tag}_{alt_st}.jpg"
-            _render_editorial_thumbnail_single(hero_path, hook_text, eyebrow, palette, alt_st, alt_out)
+            _render_editorial_thumbnail_single(hero_path, hook_text, eyebrow, sub_hook, palette, alt_st, alt_out)
 
     return out_path
