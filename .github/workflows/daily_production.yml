@@ -168,7 +168,7 @@ jobs:
           path: |
             jobs/*/final_video.mp4
             jobs/*/cover_1080x1920.png
-            jobs/*/thumbnail_1280x720.jpg
+            jobs/*/thumbnail_*.jpg
             jobs/*/qc_sheet_3x3.png
             jobs/*/qc_report.json
             jobs/*/caption.txt

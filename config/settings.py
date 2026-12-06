@@ -307,6 +307,9 @@ def resolve_font(role: str = "display") -> str:
         "caption": FONTS_DIR / "Fredoka-Bold.ttf",
         "ui": FONTS_DIR / "BeVietnamPro-ExtraBold.ttf",
         "mono": FONTS_DIR / "JetBrainsMono-Bold.ttf",
+        "anton": FONTS_DIR / "Anton-Regular.ttf",
+        "barlow": FONTS_DIR / "BarlowCondensed-ExtraBold.ttf",
+        "bebas": FONTS_DIR / "BebasNeue-Regular.ttf",
     }
     p = bundled.get(role, bundled["display"])
     if p.exists() and p.stat().st_size > 10_000:

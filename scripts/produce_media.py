@@ -462,6 +462,7 @@ def produce_job(job_dir: Path) -> Path:
         animal_names=all_thumb_names,
         scale_values=scale_vals,
         seed=seed_int,
+        generate_ab_variants=(fmt == "long"),
     )
 
     # 6. Render 30fps Broadcast MP4

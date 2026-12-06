@@ -13,8 +13,10 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
+from typing import Any
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+import numpy as np
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 from config.settings import ASSETS_DIR, VISUAL_THEMES, resolve_font
 
@@ -318,379 +320,486 @@ def generate_vertical_cover(
     return out_path
 
 
-def _draw_top_yellow_banner(canvas: Image.Image, text: str, h_bar: int = 96) -> Image.Image:
-    """Draw a clean YouTube high-CTR yellow top banner with bold jet-black typography."""
-    w, _ = canvas.size
-    d = ImageDraw.Draw(canvas)
-    d.rectangle([0, 0, w, h_bar], fill=(255, 224, 27, 255))
-    d.rectangle([0, h_bar, w, h_bar + 6], fill=(10, 12, 22, 255))
+# ==================== EDITORIAL THUMBNAIL ENGINE v7.1 (1280x720 LONG-FORM) ====================
 
-    clean = " ".join((text or "ZOO BEAT STUDIO").upper().split())
-    fs = 66
-    while fs > 28:
-        f = _font("display", fs)
-        bb = d.textbbox((0, 0), clean, font=f)
-        if (bb[2] - bb[0]) <= (w - 64):
-            break
-        fs -= 3
-    f = _font("display", fs)
-    bb = d.textbbox((0, 0), clean, font=f)
-    tx = (w - (bb[2] - bb[0])) // 2 - bb[0]
-    ty = (h_bar - (bb[3] - bb[1])) // 2 - bb[1]
-    d.text((tx, ty), clean, font=f, fill=(10, 12, 22, 255))
-    return canvas
+EDITORIAL_STYLES: tuple[str, ...] = (
+    "cinema_gradient",
+    "vox_highlight",
+    "magazine_left",
+    "clean_duo",
+)
 
-
-def _draw_pill_label(
-    draw: ImageDraw.ImageDraw,
-    cx: int,
-    cy: int,
-    text: str,
-    fill_col: tuple[int, int, int],
-    text_col: tuple[int, int, int] = (10, 12, 22),
-    outline_col: tuple[int, int, int] = (255, 255, 255),
-    font_size: int = 34,
-    max_w: int = 340,
-    radius: int = 16,
-) -> tuple[int, int]:
-    """Draw a high-contrast rounded pill centered at (cx, cy) and return (pw, ph)."""
-    clean = " ".join((text or "").upper().split())
-    fs = font_size
-    while fs > 20:
-        f = _font("display", fs)
-        bb = draw.textbbox((0, 0), clean, font=f)
-        if (bb[2] - bb[0]) + 34 <= max_w:
-            break
-        fs -= 2
-    f = _font("display", fs)
-    bb = draw.textbbox((0, 0), clean, font=f)
-    tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    pw, ph = tw + 34, th + 20
-    x0, y0 = cx - pw // 2, cy - ph // 2
-    draw.rounded_rectangle(
-        [x0, y0, x0 + pw, y0 + ph],
-        radius=radius,
-        fill=(*fill_col, 248),
-        outline=(*outline_col, 255),
-        width=3,
-    )
-    draw.text((cx - tw // 2 - bb[0], cy - th // 2 - bb[1]), clean, font=f, fill=(*text_col, 255))
-    return pw, ph
+EDITORIAL_PALETTES: dict[str, dict[str, Any]] = {
+    # Aerospace Cyan (Sound Quiz / Mega Mix)
+    "sound_quiz": {
+        "lead_grad": ((255, 255, 255), (204, 222, 238)),
+        "accent_grad": ((186, 230, 253), (14, 165, 233)),
+        "tape_bg": (56, 189, 248),
+        "tape_fg": (7, 14, 26),
+        "tint": (5, 12, 22),
+    },
+    # Burnished Gold (Tier List)
+    "tier_list": {
+        "lead_grad": ((255, 251, 235), (226, 214, 192)),
+        "accent_grad": ((254, 243, 180), (245, 158, 11)),
+        "tape_bg": (250, 204, 21),
+        "tape_fg": (10, 14, 24),
+        "tint": (10, 10, 18),
+    },
+    # Documentary Crimson (Scale Compare / Showdown)
+    "scale_compare": {
+        "lead_grad": ((255, 255, 255), (218, 218, 228)),
+        "accent_grad": ((255, 122, 145), (225, 29, 72)),
+        "tape_bg": (225, 29, 72),
+        "tape_fg": (255, 255, 255),
+        "tint": (12, 8, 15),
+    },
+    # Luminous Forest Emerald (Wild Lineup / Hidden Spot / Animal Beats)
+    "wild_lineup": {
+        "lead_grad": ((255, 255, 255), (212, 228, 220)),
+        "accent_grad": ((167, 243, 208), (16, 185, 129)),
+        "tape_bg": (52, 211, 153),
+        "tape_fg": (6, 18, 14),
+        "tint": (5, 14, 12),
+    },
+}
 
 
-def _short_name(name: str, max_len: int = 13) -> str:
-    clean = " ".join((name or "").upper().split())
-    aliases = {
-        "HIPPOPOTAMUS": "HIPPO",
-        "BOTTLENOSE DOLPHIN": "DOLPHIN",
-        "AMERICAN FLAMINGO": "FLAMINGO",
-        "AFRICAN ELEPHANT": "ELEPHANT",
-        "GREEN SEA TURTLE": "SEA TURTLE",
-        "HUMPBACK WHALE": "WHALE",
-        "AFRICAN GREY PARROT": "GREY PARROT",
-        "POISON DART FROG": "DART FROG",
-        "GREAT HORNED OWL": "HORNED OWL",
-    }
-    if clean in aliases and len(aliases[clean]) <= max_len:
-        return aliases[clean]
-    if len(clean) <= max_len:
-        return clean
-    parts = clean.split()
-    if len(parts) >= 2 and len(parts[-1]) <= max_len:
-        return parts[-1]
-    return clean[: max_len - 1].rstrip() + "."
+def _select_editorial_palette(pillar: str, subformat: str) -> dict[str, Any]:
+    sub = (subformat or "").strip().lower()
+    pil = (pillar or "").strip().lower()
+    if sub == "tier_list":
+        return EDITORIAL_PALETTES["tier_list"]
+    if sub == "scale_compare" or pil == "showdown":
+        return EDITORIAL_PALETTES["scale_compare"]
+    if sub in ("wild_lineup", "wild_secret") or pil in ("hidden_spot", "animal_beats"):
+        return EDITORIAL_PALETTES["wild_lineup"]
+    return EDITORIAL_PALETTES["sound_quiz"]
 
 
-def _render_thumb_tier_list(
-    photo_paths: list[Path],
-    headline: str,
-    badge_text: str,
+def _pick_best_hero_photo(photo_paths: list[Path]) -> Path | None:
+    """Pick the strongest 16:9 landscape hero wildlife photo (sharpness, color, healthy exposure)."""
+    best_path: Path | None = None
+    best_score = -1e9
+    for idx, p in enumerate(photo_paths):
+        try:
+            with Image.open(p) as im_raw:
+                w, h = im_raw.size
+                if w < 480 or h < 320:
+                    continue
+                ar = w / max(1, h)
+                rgb = im_raw.convert("RGB")
+                probe = np.asarray(rgb.resize((160, 90), Image.Resampling.BILINEAR), dtype=np.float32) / 255.0
+        except Exception:
+            continue
+
+        r, g, b = probe[:, :, 0], probe[:, :, 1], probe[:, :, 2]
+        lum = 0.299 * r + 0.587 * g + 0.114 * b
+        mean_lum = float(lum.mean())
+        cmax = np.maximum(np.maximum(r, g), b)
+        cmin = np.minimum(np.minimum(r, g), b)
+        sat = float(np.where(cmax > 0.05, (cmax - cmin) / np.maximum(cmax, 1e-4), 0.0).mean())
+
+        roi = lum[12:76, 20:140]
+        dx = float(np.abs(np.diff(roi, axis=1)).mean())
+        dy = float(np.abs(np.diff(roi, axis=0)).mean())
+        sharp = dx + dy
+
+        ar_score = 3.0 if ar >= 1.20 else (1.0 if ar >= 0.95 else -3.5)
+        res_score = min(1.5, (w * h) / (1280.0 * 720.0))
+        exp_penalty = 0.0 if (0.14 <= mean_lum <= 0.86) else -2.2
+        exp_score = max(-1.5, 1.2 - abs(mean_lum - 0.45) * 2.0) + exp_penalty
+        score = ar_score + res_score + sharp * 18.0 + sat * 2.0 + exp_score - idx * 0.05
+        if score > best_score:
+            best_score = score
+            best_path = p
+    return best_path or (photo_paths[0] if photo_paths else None)
+
+
+def _prepare_editorial_hero_bg(
+    hero_path: Path | None,
+    tint: tuple[int, int, int],
+    w: int = 1280,
+    h: int = 720,
 ) -> Image.Image:
-    """Layout 1: Crisp S/A/B/C/D Animal Tier List + Right-Side Hero Animal + Mystery '?' Slot."""
-    W, H = 1280, 720
-    canvas = Image.new("RGBA", (W, H), (16, 20, 34, 255))
+    """Build full-bleed dramatic wildlife hero canvas with smart saliency mirroring + head-safe vertical crop."""
+    if not hero_path or not Path(hero_path).exists():
+        yy = np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None]
+        xx = np.linspace(0.0, 1.0, w, dtype=np.float32)[None, :]
+        dx = (xx - 0.72) * 1.25
+        dy = (yy - 0.48) * 1.05
+        spot = np.exp(-(dx * dx + dy * dy) * 4.5)[:, :, None]
+        base = np.array(tint, dtype=np.float32)[None, None, :]
+        glow = np.clip(base + np.array([28.0, 52.0, 74.0], dtype=np.float32)[None, None, :], 0, 255)
+        comp = base + (glow - base) * (spot * 0.85)
+        return Image.fromarray(np.clip(comp, 0, 255).astype(np.uint8)).convert("RGBA")
 
-    # Right-side 42% full-bleed hero beast
-    hero_src = photo_paths[-1] if photo_paths else None
-    if hero_src:
-        hero = _apply_cinematic_pop(_cover_fit(Image.open(hero_src).convert("RGB"), 530, H))
-        canvas.paste(hero.convert("RGBA"), (750, 0))
-    d = ImageDraw.Draw(canvas)
-    d.line([(750, 0), (750, H)], fill=(255, 224, 27, 255), width=8)
+    raw = Image.open(hero_path).convert("RGB")
+    mx, my = max(4, int(raw.width * 0.02)), max(4, int(raw.height * 0.02))
+    if raw.width > 400 and raw.height > 240:
+        raw = raw.crop((mx, my, raw.width - mx, raw.height - my))
 
-    # Subtle dark top vignette on right hero for crisp badge readability
-    vig = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    vd = ImageDraw.Draw(vig)
-    for y in range(150):
-        a = int(175 * (1.0 - y / 150.0))
-        vd.line([(754, y), (W, y)], fill=(8, 10, 20, a))
-    canvas = Image.alpha_composite(canvas, vig)
-    d = ImageDraw.Draw(canvas)
+    # Smart Left-vs-Right Saliency Check: mirror so hero animal sits cleanly on Right half behind 0 text!
+    probe = np.asarray(raw.resize((160, 90), Image.Resampling.BILINEAR), dtype=np.float32) / 255.0
+    lum = 0.299 * probe[:, :, 0] + 0.587 * probe[:, :, 1] + 0.114 * probe[:, :, 2]
+    grad = np.abs(np.diff(lum, axis=1, prepend=lum[:, :1])) + np.abs(np.diff(lum, axis=0, prepend=lum[:1, :]))
+    saliency = lum * 0.35 + grad * 2.4
+    left_energy = float(saliency[10:80, 12:68].mean())
+    right_energy = float(saliency[10:80, 92:148].mean())
+    if left_energy > right_energy * 1.05:
+        raw = ImageOps.mirror(raw)
+        saliency = np.fliplr(saliency)
 
-    tiers = [
-        ("S", (255, 84, 84)),
-        ("A", (255, 162, 56)),
-        ("B", (255, 220, 58)),
-        ("C", (134, 232, 82)),
-        ("D", (72, 204, 255)),
-    ]
-    row_h, gap, x_start, y_start, tray_w = 124, 12, 20, 22, 712
-    pool = photo_paths[:-1] if len(photo_paths) > 1 else photo_paths
-    idx_p = 0
-    for r_idx, (ltr, col) in enumerate(tiers):
-        ry = y_start + r_idx * (row_h + gap)
-        # Tier letter box
-        d.rounded_rectangle([x_start, ry, x_start + 108, ry + row_h], radius=12, fill=(*col, 255))
-        f_ltr = _font("display", 66)
-        lbb = d.textbbox((0, 0), ltr, font=f_ltr)
-        d.text(
-            (x_start + 54 - (lbb[2] - lbb[0]) // 2 - lbb[0], ry + row_h // 2 - (lbb[3] - lbb[1]) // 2 - lbb[1]),
-            ltr,
-            font=f_ltr,
-            fill=(14, 16, 26, 255),
-        )
-        # Tier animal tray
-        tx0 = x_start + 116
-        d.rounded_rectangle([tx0, ry, x_start + tray_w, ry + row_h], radius=12, fill=(28, 34, 54, 255), outline=(52, 62, 92, 255), width=2)
+    # Compute saliency-weighted vertical center on subject half, clamped to [0.24, 0.48] so heads/eyes never clip
+    sub_sal = saliency[8:82, 76:152]
+    row_weights = (sub_sal.mean(axis=1) ** 2) + 1e-6
+    row_coords = np.linspace(8.0 / 90.0, 82.0 / 90.0, sub_sal.shape[0], dtype=np.float32)
+    sal_cy = float(np.sum(row_weights * row_coords) / np.sum(row_weights))
+    best_cy = max(0.24, min(0.48, sal_cy))
 
-        slot_sz = 108
-        sy = ry + (row_h - slot_sz) // 2
-        if r_idx == 0:
-            # S-Tier: Mystery '?' card + 1 star portrait!
-            qx0 = tx0 + 14
-            d.rounded_rectangle([qx0, sy, qx0 + slot_sz, sy + slot_sz], radius=14, fill=(24, 42, 110, 255), outline=(255, 224, 42, 255), width=5)
-            fq = _font("display", 78)
-            qbb = d.textbbox((0, 0), "?", font=fq)
-            d.text((qx0 + slot_sz // 2 - (qbb[2] - qbb[0]) // 2 - qbb[0], sy + slot_sz // 2 - (qbb[3] - qbb[1]) // 2 - qbb[1]), "?", font=fq, fill=(255, 228, 52, 255))
-            if pool:
-                thumb = _apply_cinematic_pop(_cover_fit(Image.open(pool[-1]).convert("RGB"), slot_sz, slot_sz))
-                canvas.paste(thumb.convert("RGBA"), (qx0 + slot_sz + 14, sy))
-                d = ImageDraw.Draw(canvas)
-        else:
-            max_slots = 3 if len(pool) >= 4 else 2
-            for s_i in range(max_slots):
-                if not pool:
-                    break
-                p_cur = pool[idx_p % len(pool)]
-                idx_p += 1
-                px = tx0 + 14 + s_i * (slot_sz + 12)
-                if px + slot_sz > x_start + tray_w - 10:
-                    break
-                thumb = _apply_cinematic_pop(_cover_fit(Image.open(p_cur).convert("RGB"), slot_sz, slot_sz))
-                canvas.paste(thumb.convert("RGBA"), (px, sy))
-                d = ImageDraw.Draw(canvas)
+    raw = ImageEnhance.Contrast(raw).enhance(1.13)
+    raw = ImageEnhance.Color(raw).enhance(1.12)
+    raw = ImageEnhance.Sharpness(raw).enhance(1.15)
+    bg = ImageOps.fit(raw, (w, h), method=Image.Resampling.LANCZOS, centering=(0.54, best_cy))
 
-    # Top-right punchy yellow hook box + pointing arrow into S-Tier '?' slot
-    tag_txt = " ".join((headline or "WHO IS S-TIER?!").upper().split())
-    if len(tag_txt) > 18:
-        tag_txt = "WHO MAKES S-TIER?!"
-    _draw_pill_label(d, 1020, 62, tag_txt, fill_col=(255, 224, 27), text_col=(10, 12, 22), outline_col=(10, 12, 22), font_size=44, max_w=460, radius=14)
-    canvas = _draw_glow_arrow(canvas, (830, 185), (275, 86), color=(255, 54, 78), width=18, head_len=52)
-    return canvas
+    # Silky exponential left-column scrim (preserves right 55% crisp & bright)
+    xx = np.linspace(0.0, 1.0, w, dtype=np.float32)[None, :]
+    scrim_mask = np.clip((0.64 - xx) / 0.64, 0.0, 1.0) ** 1.48
+    bg_arr = np.asarray(bg, dtype=np.float32)
+    tint_arr = np.array(tint, dtype=np.float32)[None, None, :]
+    alpha = scrim_mask[:, :, None] * 0.90
+    comp = bg_arr * (1.0 - alpha) + tint_arr * alpha
+    return Image.fromarray(np.clip(comp, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-def _render_thumb_scale_compare(
-    photo_paths: list[Path],
+def _compose_editorial_copy(
+    pillar: str,
+    subformat: str,
     headline: str,
     badge_text: str,
-    animal_names: list[str] | None,
     scale_values: list[str] | None,
-) -> Image.Image:
-    """Layout 2: 3-Panel Bright Progression Scale (Starter -> Mid -> #1 Apex) with yellow banner."""
-    W, H = 1280, 720
-    canvas = Image.new("RGBA", (W, H), (14, 18, 32, 255))
-    top_h = 98
-    panel_h = H - top_h
-
-    n = len(photo_paths)
-    idxs = [0, n // 2, n - 1] if n >= 3 else ([0, n - 1, n - 1] if n == 2 else [0, 0, 0])
-    col_w, div_w = 421, 8
-    xs = [0, col_w + div_w, (col_w + div_w) * 2]
-
-    for k, pi in enumerate(idxs):
-        p_im = _apply_cinematic_pop(_cover_fit(Image.open(photo_paths[pi]).convert("RGB"), col_w, panel_h))
-        canvas.paste(p_im.convert("RGBA"), (xs[k], top_h))
-
-    # Subtle bottom gradient (last 240px only — keeps upper 70% bright and vivid!)
-    vig = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    vd = ImageDraw.Draw(vig)
-    for y in range(H - 250, H):
-        a = int(215 * (((y - (H - 250)) / 250.0) ** 1.35))
-        vd.line([(0, y), (W, y)], fill=(8, 10, 22, a))
-    canvas = Image.alpha_composite(canvas, vig)
-    d = ImageDraw.Draw(canvas)
-
-    # Crisp 8px white dividers
-    d.rectangle([col_w, top_h, col_w + div_w, H], fill=(255, 255, 255, 255))
-    d.rectangle([xs[2] - div_w, top_h, xs[2], H], fill=(255, 255, 255, 255))
-
-    # Top yellow headline
+) -> tuple[str, str]:
+    """Compose clean (hook_text, eyebrow) tailored to Long-form subformat."""
+    sub = (subformat or "").strip().lower()
+    pil = (pillar or "").strip().lower()
+    hl_clean = " ".join((headline or "").upper().split())
+    bg_clean = " ".join((badge_text or "").upper().split())
     vals = [str(v).upper().strip() for v in (scale_values or []) if str(v).strip()]
-    if len(vals) >= 2:
-        banner_txt = f"{vals[0]}   TO   {vals[-1]}"
-    else:
-        banner_txt = " ".join((badge_text or headline or "EXTREME ANIMAL SCALE").upper().split())
-    canvas = _draw_top_yellow_banner(canvas, banner_txt, h_bar=94)
-    d = ImageDraw.Draw(canvas)
 
-    # Stepped progression pills & bars (Panel 3 sits comfortably at y=430..535 — bottom-right timestamp untouched!)
-    bar_colors = [(52, 232, 224), (255, 166, 46), (255, 58, 92)]
-    pill_ys = [552, 504, 444]
-    bar_hs = [38, 86, 146]
-    names = animal_names or []
+    if sub == "tier_list":
+        eyebrow = "POWER TIER LIST"
+        words = hl_clean.split()
+        hook = hl_clean if (len(words) >= 2 and hl_clean not in ("WHO WINS?", "TEST YOUR EARS")) else "WHO MAKES S-TIER?!"
+        return hook, eyebrow
 
-    for k, pi in enumerate(idxs):
-        cx = xs[k] + col_w // 2
-        val_lbl = vals[pi] if pi < len(vals) else (vals[-1] if k == 2 and vals else ("#1" if k == 2 else f"#{k + 1}"))
-        nm_lbl = _short_name(names[pi], 11) if pi < len(names) else ""
-        stat_txt = f"{nm_lbl}: {val_lbl}" if nm_lbl else val_lbl
-        _draw_pill_label(
-            d,
-            cx,
-            pill_ys[k],
-            stat_txt,
-            fill_col=bar_colors[k] if k != 1 else (255, 224, 38),
-            text_col=(10, 12, 22),
-            outline_col=(255, 255, 255),
-            font_size=34,
-            max_w=col_w - 28,
-            radius=14,
-        )
-        bx0, bx1 = xs[k] + 54, xs[k] + col_w - 54
-        by_top = pill_ys[k] + 34
-        by_bot = min(618, by_top + bar_hs[k])
-        d.rounded_rectangle([bx0, by_top, bx1, by_bot], radius=12, fill=(*bar_colors[k], 242), outline=(255, 255, 255, 240), width=3)
-
-    canvas = _draw_glow_arrow(canvas, (300, 495), (920, 385), color=(255, 224, 38), width=14, head_len=44)
-    return canvas
-
-
-def _render_thumb_sound_quiz_abc(
-    photo_paths: list[Path],
-    headline: str,
-    badge_text: str,
-    animal_names: list[str] | None,
-) -> Image.Image:
-    """Layout 3: Bright 3-Panel A | B | C Wildlife Sound Quiz (zero dark half-screen blur!)."""
-    W, H = 1280, 720
-    canvas = Image.new("RGBA", (W, H), (14, 18, 34, 255))
-    top_h = 98
-    panel_h = H - top_h
-    col_w, div_w = 421, 8
-    xs = [0, col_w + div_w, (col_w + div_w) * 2]
-
-    for k in range(3):
-        p_src = photo_paths[k % len(photo_paths)]
-        p_im = _apply_cinematic_pop(_cover_fit(Image.open(p_src).convert("RGB"), col_w, panel_h))
-        canvas.paste(p_im.convert("RGBA"), (xs[k], top_h))
-
-    vig = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    vd = ImageDraw.Draw(vig)
-    for y in range(H - 220, H):
-        a = int(205 * (((y - (H - 220)) / 220.0) ** 1.35))
-        vd.line([(0, y), (W, y)], fill=(8, 10, 22, a))
-    canvas = Image.alpha_composite(canvas, vig)
-    d = ImageDraw.Draw(canvas)
-
-    d.rectangle([col_w, top_h, col_w + div_w, H], fill=(255, 255, 255, 255))
-    d.rectangle([xs[2] - div_w, top_h, xs[2], H], fill=(255, 255, 255, 255))
-
-    banner_txt = " ".join((badge_text or headline or "GUESS ALL 10 REAL SOUNDS!").upper().split())
-    canvas = _draw_top_yellow_banner(canvas, banner_txt, h_bar=94)
-
-    # Compact glowing soundwave '?' medallion high in center (keeps animal faces unobstructed)
-    qx, qy = W // 2, 194
-    canvas = _draw_soundwave_arcs(canvas, qx, qy, radii=(58, 86), color=(56, 242, 224))
-    d = ImageDraw.Draw(canvas)
-    d.ellipse([qx - 48, qy - 48, qx + 48, qy + 48], fill=(16, 22, 54, 245), outline=(255, 224, 38, 255), width=5)
-    fq = _font("display", 70)
-    qbb = d.textbbox((0, 0), "?", font=fq)
-    d.text((qx - (qbb[2] - qbb[0]) // 2 - qbb[0], qy - (qbb[3] - qbb[1]) // 2 - qbb[1]), "?", font=fq, fill=(255, 228, 52, 255))
-
-    ltr_cols = [(255, 224, 38), (56, 242, 224), (255, 92, 132)]
-    letters = ("A", "B", "C")
-    names = animal_names or []
-    for k in range(3):
-        nm = _short_name(names[k], 11) if k < len(names) else f"ANIMAL {k + 1}"
-        # Keep C panel badge left-shifted (y=572) so bottom-right duration pill is untouched
-        _draw_pill_label(
-            d,
-            xs[k] + (col_w // 2 - 22 if k == 2 else col_w // 2),
-            572,
-            f"{letters[k]}: {nm}",
-            fill_col=ltr_cols[k],
-            text_col=(10, 12, 22),
-            outline_col=(255, 255, 255),
-            font_size=34,
-            max_w=col_w - 52,
-            radius=22,
-        )
-    return canvas
-
-
-def _render_thumb_wild_lineup(
-    photo_paths: list[Path],
-    headline: str,
-    badge_text: str,
-) -> Image.Image:
-    """Layout 4: WildCiencias-style 5-Strip Bright Wildlife Lineup + Split Black/Yellow Header."""
-    W, H = 1280, 720
-    canvas = Image.new("RGBA", (W, H), (14, 18, 30, 255))
-    top_h = 104
-    panel_h = H - top_h
-    n_cols = 5 if len(photo_paths) >= 5 else max(3, min(4, len(photo_paths)))
-    div_w = 6
-    col_w = (W - div_w * (n_cols - 1)) // n_cols
-
-    for k in range(n_cols):
-        px = k * (col_w + div_w)
-        pw = (W - px) if k == n_cols - 1 else col_w
-        p_src = photo_paths[k % len(photo_paths)]
-        p_im = _apply_cinematic_pop(_cover_fit(Image.open(p_src).convert("RGB"), pw, panel_h))
-        canvas.paste(p_im.convert("RGBA"), (px, top_h))
-
-    vig = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    vd = ImageDraw.Draw(vig)
-    for y in range(H - 190, H):
-        a = int(195 * (((y - (H - 190)) / 190.0) ** 1.35))
-        vd.line([(0, y), (W, y)], fill=(8, 10, 22, a))
-    canvas = Image.alpha_composite(canvas, vig)
-    d = ImageDraw.Draw(canvas)
-
-    for k in range(1, n_cols):
-        dx = k * (col_w + div_w) - div_w
-        d.rectangle([dx, top_h, dx + div_w, H], fill=(255, 255, 255, 255))
-
-    # Split Black + Yellow prestige header banner
-    d.rectangle([0, 0, W, top_h], fill=(12, 15, 28, 255))
-    d.rectangle([0, top_h - 5, W, top_h], fill=(255, 224, 27, 255))
-    left_txt = " ".join((badge_text or "REAL ANIMAL CHALLENGE").upper().split())
-    right_txt = " ".join((headline or "99% FAIL!").upper().split())
-    r_w, _ = _draw_pill_label(d, W - 210, top_h // 2 - 2, right_txt, fill_col=(255, 224, 27), text_col=(10, 12, 22), outline_col=(255, 224, 27), font_size=40, max_w=390, radius=12)
-
-    avail_left_w = W - r_w - 72
-    fs_l = 52
-    while fs_l > 24:
-        fl = _font("display", fs_l)
-        lbb = d.textbbox((0, 0), left_txt, font=fl)
-        if (lbb[2] - lbb[0]) <= avail_left_w:
-            break
-        fs_l -= 3
-    fl = _font("display", fs_l)
-    lbb = d.textbbox((0, 0), left_txt, font=fl)
-    d.text((28 - lbb[0], (top_h - 4) // 2 - (lbb[3] - lbb[1]) // 2 - lbb[1]), left_txt, font=fl, fill=(255, 255, 255, 255))
-
-    # Numbered markers (#1..#4) + Mystery '?' on final strip (positioned at y=555, clear of timestamp!)
-    for k in range(n_cols):
-        px = k * (col_w + div_w)
-        pw = (W - px) if k == n_cols - 1 else col_w
-        cx = px + pw // 2
-        if k == n_cols - 1:
-            _draw_pill_label(d, cx, 556, "#1 ?", fill_col=(255, 224, 27), text_col=(10, 12, 22), outline_col=(255, 58, 92), font_size=40, max_w=pw - 24, radius=18)
+    if sub == "scale_compare":
+        eyebrow = "EXTREME SCALE"
+        if vals:
+            top_v = vals[-1]
+            if len(hl_clean.split()) >= 3 and any(tok in hl_clean for tok in ("TO", "VS", "BEAST", "APEX", "HUMAN")):
+                hook = hl_clean
+            elif len(vals) >= 2 and len(f"{vals[0]} TO {top_v}") <= 24:
+                hook = f"{vals[0]} TO {top_v}"
+            else:
+                hook = f"HUMAN TO {top_v}" if len(f"HUMAN TO {top_v}") <= 24 else f"{top_v} APEX BEAST"
         else:
-            _draw_pill_label(d, cx, 580, f"#{n_cols - k}", fill_col=(18, 24, 52), text_col=(255, 255, 255), outline_col=(56, 242, 224), font_size=34, max_w=pw - 24, radius=16)
+            hook = hl_clean or "EXTREME ANIMAL SCALE"
+        return hook, eyebrow
 
-    return canvas
+    if sub == "sound_quiz" or pil in ("sound_quiz", "mega_mix"):
+        eyebrow = bg_clean if (bg_clean and len(bg_clean) <= 22) else "3-ACT SOUND QUIZ"
+        words = hl_clean.split()
+        if not words:
+            hook = "99% FAIL ACT 3!"
+        elif len(words) <= 2 and "99%" in hl_clean and "FAIL" in hl_clean:
+            hook = "99% FAIL ACT 3!"
+        else:
+            hook = hl_clean
+        return hook, eyebrow
+
+    eyebrow = bg_clean if (bg_clean and len(bg_clean) <= 22) else "WILDLIFE SECRETS"
+    hook = hl_clean or "ONLY 1% HEAR THIS"
+    return hook, eyebrow
+
+
+def _split_balanced_lines(text: str, max_line_chars: int = 14, max_lines: int = 3) -> list[str]:
+    """Split headline into balanced visual lines (avoiding tiny 2-char orphan endings like '3!')."""
+    words = [w for w in (text or "").strip().upper().split() if w]
+    if not words:
+        return ["99% FAIL", "ACT 3!"]
+    if len(words) == 1:
+        return [words[0]]
+    if len(words) == 2:
+        joined = " ".join(words)
+        return [joined] if len(joined) <= max_line_chars and len(words[0]) <= 4 else words
+
+    def _score_parts(parts: list[str]) -> float:
+        lens = [len(p) for p in parts]
+        mx, mn = max(lens), min(lens)
+        overflow = sum(max(0, l - max_line_chars) * 6.0 for l in lens)
+        orphan = sum(8.0 for l in lens if l <= 3) + (4.5 if len(parts[-1]) <= 4 else 0.0)
+        return mx * 1.4 + (mx - mn) * 1.1 + overflow + orphan
+
+    best_2: list[str] | None = None
+    best_2_score = 1e9
+    for i in range(1, len(words)):
+        cand = [" ".join(words[:i]), " ".join(words[i:])]
+        sc = _score_parts(cand)
+        if sc < best_2_score:
+            best_2_score = sc
+            best_2 = cand
+
+    if best_2 and max(len(x) for x in best_2) <= max_line_chars:
+        return best_2
+
+    if max_lines >= 3 and len(words) >= 3:
+        best_3: list[str] | None = None
+        best_3_score = 1e9
+        for i in range(1, len(words) - 1):
+            for j in range(i + 1, len(words)):
+                cand = [" ".join(words[:i]), " ".join(words[i:j]), " ".join(words[j:])]
+                sc = _score_parts(cand)
+                if sc < best_3_score:
+                    best_3_score = sc
+                    best_3 = cand
+        if best_3:
+            return best_3
+
+    return best_2 or [" ".join(words)]
+
+
+def _fit_line_font(
+    font_role: str,
+    text: str,
+    max_width: int,
+    max_font: int,
+    min_font: int = 44,
+    stroke_w: int = 2,
+) -> tuple[ImageFont.FreeTypeFont, tuple[int, int, int, int], int]:
+    dummy = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    for sz in range(max_font, min_font - 1, -2):
+        f = _font(font_role, sz)
+        bb = dummy.textbbox((0, 0), text, font=f, stroke_width=stroke_w)
+        if (bb[2] - bb[0]) <= max_width:
+            return f, bb, sz
+    f = _font(font_role, min_font)
+    return f, dummy.textbbox((0, 0), text, font=f, stroke_width=stroke_w), min_font
+
+
+def _render_gradient_text(
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    grad_top: tuple[int, int, int],
+    grad_bot: tuple[int, int, int],
+    stroke_w: int = 2,
+    bloom_alpha: int = 0,
+) -> Image.Image:
+    pad = 28
+    td = ImageDraw.Draw(Image.new("RGBA", (8, 8), (0, 0, 0, 0)))
+    bb = td.textbbox((0, 0), text, font=font, stroke_width=stroke_w)
+    tw, th = max(4, bb[2] - bb[0]), max(4, bb[3] - bb[1])
+    w, h = tw + pad * 2, th + pad * 2
+
+    mask = Image.new("L", (w, h), 0)
+    ox, oy = pad - bb[0], pad - bb[1]
+    ImageDraw.Draw(mask).text((ox, oy), text, font=font, fill=255)
+
+    y_grad = np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None]
+    grad_rgb = np.zeros((h, w, 3), dtype=np.uint8)
+    for c in range(3):
+        grad_rgb[:, :, c] = np.clip(grad_top[c] * (1.0 - y_grad) + grad_bot[c] * y_grad, 0, 255).astype(np.uint8)
+    fill_im = Image.fromarray(grad_rgb).convert("RGBA")
+    fill_im.putalpha(mask)
+
+    canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+
+    shad_mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(shad_mask).text((ox + 4, oy + 9), text, font=font, fill=225)
+    shad_mask = shad_mask.filter(ImageFilter.GaussianBlur(radius=16))
+    shad = Image.new("RGBA", (w, h), (4, 6, 12, 0))
+    shad.putalpha(shad_mask)
+    canvas = Image.alpha_composite(canvas, shad)
+
+    if bloom_alpha > 0:
+        bm = mask.filter(ImageFilter.GaussianBlur(radius=18))
+        bm_arr = (np.asarray(bm, dtype=np.float32) * (bloom_alpha / 255.0)).astype(np.uint8)
+        bloom_im = Image.new("RGBA", (w, h), (grad_bot[0], grad_bot[1], grad_bot[2], 0))
+        bloom_im.putalpha(Image.fromarray(bm_arr))
+        canvas = Image.alpha_composite(canvas, bloom_im)
+
+    if stroke_w > 0:
+        st_im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(st_im).text(
+            (ox, oy), text, font=font, fill=(0, 0, 0, 0), stroke_width=stroke_w, stroke_fill=(6, 8, 14, 210)
+        )
+        canvas = Image.alpha_composite(canvas, st_im)
+
+    return Image.alpha_composite(canvas, fill_im)
+
+
+def _render_vox_tape_line(
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    tape_bg: tuple[int, int, int],
+    tape_fg: tuple[int, int, int],
+    angle_deg: float = -1.8,
+) -> Image.Image:
+    td = ImageDraw.Draw(Image.new("RGBA", (8, 8), (0, 0, 0, 0)))
+    bb = td.textbbox((0, 0), text, font=font)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    px, py = max(24, int(th * 0.28)), max(14, int(th * 0.16))
+    bw, bh = tw + px * 2, th + py * 2
+    margin = 24
+    tape = Image.new("RGBA", (bw + margin * 2, bh + margin * 2), (0, 0, 0, 0))
+    rad = max(10, min(16, int(bh * 0.14)))
+    ImageDraw.Draw(tape).rounded_rectangle([margin, margin, margin + bw, margin + bh], radius=rad, fill=(*tape_bg, 255))
+    ImageDraw.Draw(tape).text((margin + px - bb[0], margin + py - bb[1]), text, font=font, fill=(*tape_fg, 255))
+    tape = tape.rotate(angle_deg, resample=Image.Resampling.BICUBIC, expand=True)
+    bbox = tape.getbbox()
+    if bbox:
+        tape = tape.crop(bbox)
+
+    sh_pad = 22
+    out = Image.new("RGBA", (tape.width + sh_pad * 2, tape.height + sh_pad * 2), (0, 0, 0, 0))
+    tsh = Image.new("RGBA", out.size, (0, 0, 0, 0))
+    tsh.paste((0, 0, 0, 185), (sh_pad, sh_pad + 10), tape.split()[3])
+    tsh = tsh.filter(ImageFilter.GaussianBlur(radius=14))
+    out = Image.alpha_composite(out, tsh)
+    out.alpha_composite(tape, (sh_pad, sh_pad))
+    return out
+
+
+def _draw_curved_editorial_arrow(
+    canvas: Image.Image,
+    p0: tuple[float, float],
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+    color: tuple[int, int, int],
+    width: int = 8,
+) -> Image.Image:
+    """Sleek thin curved quadratic Bezier editorial arrow guiding gaze toward focal animal."""
+    pts = []
+    for i in range(25):
+        s = i / 24.0
+        inv = 1.0 - s
+        pts.append(
+            (
+                inv * inv * p0[0] + 2.0 * inv * s * p1[0] + s * s * p2[0],
+                inv * inv * p0[1] + 2.0 * inv * s * p1[1] + s * s * p2[1],
+            )
+        )
+
+    sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).line([(x + 4, y + 6) for x, y in pts], fill=(0, 0, 0, 185), width=width + 5, joint="curve")
+    sh = sh.filter(ImageFilter.GaussianBlur(radius=6))
+
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    ld.line(pts, fill=(*color, 240), width=width, joint="curve")
+    tip, prev = pts[-1], pts[-3]
+    ang = math.atan2(tip[1] - prev[1], tip[0] - prev[0])
+    hl = max(24, width * 3.4)
+    a1 = (tip[0] - hl * math.cos(ang - 0.52), tip[1] - hl * math.sin(ang - 0.52))
+    a2 = (tip[0] - hl * math.cos(ang + 0.52), tip[1] - hl * math.sin(ang + 0.52))
+    ld.line([a1, tip, a2], fill=(*color, 248), width=width, joint="curve")
+
+    out = Image.alpha_composite(canvas, sh)
+    return Image.alpha_composite(out, layer)
+
+
+def _render_editorial_thumbnail_single(
+    hero_path: Path | None,
+    hook_text: str,
+    eyebrow: str,
+    palette: dict[str, Any],
+    style_name: str,
+    out_path: Path,
+) -> Path:
+    W, H = 1280, 720
+    lead_grad = palette["lead_grad"]
+    accent_grad = palette["accent_grad"]
+    tape_bg = palette["tape_bg"]
+    tape_fg = palette["tape_fg"]
+    tint = palette["tint"]
+
+    canvas = _prepare_editorial_hero_bg(hero_path, tint, W, H)
+
+    style_specs = {
+        "cinema_gradient": ("anton", 118, 134, 14),
+        "vox_highlight": ("barlow", 104, 116, 14),
+        "magazine_left": ("ui", 90, 102, 13),
+        "clean_duo": ("bebas", 124, 140, 14),
+    }
+    font_role, lead_max, climax_max, max_ch = style_specs.get(style_name, style_specs["cinema_gradient"])
+
+    lines = _split_balanced_lines(hook_text, max_line_chars=max_ch, max_lines=3)
+    left_x = 64
+    max_col_w = 480  # Hard clamp X in [64..544] -> 0% overlap with right-side focal animal!
+
+    fitted = []
+    for li, ln in enumerate(lines):
+        is_punch = (li == len(lines) - 1)
+        avail = int(max_col_w * 0.84) if (style_name == "vox_highlight" and is_punch) else max_col_w
+        cap = climax_max if is_punch else lead_max
+        f, bb, sz = _fit_line_font(font_role, ln, avail, cap, min_font=48, stroke_w=2)
+        fitted.append((ln, f, bb, sz, is_punch))
+
+    min_sz = min(x[3] for x in fitted)
+    max_allowed = max(50, int(min_sz * 1.48))
+    blocks: list[tuple[Image.Image, bool]] = []
+    for ln, f, _bb, sz, is_punch in fitted:
+        if sz > max_allowed:
+            f = _font(font_role, max_allowed)
+        if is_punch and style_name == "vox_highlight":
+            blk = _render_vox_tape_line(ln, f, tape_bg, tape_fg, angle_deg=-1.8)
+        elif is_punch:
+            blk = _render_gradient_text(ln, f, accent_grad[0], accent_grad[1], stroke_w=2, bloom_alpha=72)
+        else:
+            blk = _render_gradient_text(
+                ln,
+                f,
+                lead_grad[0],
+                lead_grad[1],
+                stroke_w=2 if style_name != "vox_highlight" else 1,
+                bloom_alpha=0,
+            )
+        blocks.append((blk, is_punch))
+
+    gap = -28
+    total_h = sum(b.height for b, _ in blocks) + gap * max(0, len(blocks) - 1)
+    y_cursor = max(125, (H - total_h) // 2 + (8 if style_name in ("cinema_gradient", "clean_duo") else 18))
+
+    dr = ImageDraw.Draw(canvas)
+    if style_name == "magazine_left":
+        dr.rounded_rectangle([left_x, y_cursor - 54, left_x + 9, y_cursor - 20], radius=3, fill=(*tape_bg, 255))
+        f_eye = _font("mono", 23)
+        dr.text((left_x + 22, y_cursor - 50), eyebrow[:24], font=f_eye, fill=(*accent_grad[0], 245))
+    else:
+        dr.rounded_rectangle([left_x, y_cursor - 26, left_x + 88, y_cursor - 19], radius=3, fill=(*tape_bg, 255))
+
+    last_bottom_y = y_cursor
+    for blk, is_punch in blocks:
+        offset_x = 22 if (is_punch and style_name == "vox_highlight") else 28
+        px = max(32, left_x - offset_x)
+        canvas.alpha_composite(blk, (px, int(y_cursor)))
+        y_cursor += blk.height + gap
+        last_bottom_y = int(y_cursor)
+
+    if style_name in ("cinema_gradient", "clean_duo"):
+        arr_y = min(615, max(445, last_bottom_y + 26))
+        arr_col = tape_bg if style_name == "cinema_gradient" else (248, 250, 252)
+        canvas = _draw_curved_editorial_arrow(
+            canvas,
+            p0=(left_x + 48, arr_y + 22),
+            p1=(left_x + 265, arr_y + 52),
+            p2=(568, arr_y - 38),
+            color=arr_col,
+            width=8,
+        )
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.convert("RGB").save(str(out_path), format="JPEG", quality=93, optimize=True)
+    return out_path
 
 
 def generate_landscape_thumbnail(
@@ -703,30 +812,24 @@ def generate_landscape_thumbnail(
     animal_names: list[str] | None = None,
     scale_values: list[str] | None = None,
     seed: int = 0,
+    style_override: str = "",
+    generate_ab_variants: bool = False,
 ) -> Path:
-    """1280x720 Bright High-CTR Long Thumbnail Engine (4 distinct layouts + clean <2MB JPEG)."""
-    W, H = 1280, 720
+    """1280x720 Editorial Thumbnail Engine v7.1 (Full-Bleed Hero + 4 Prestige Styles + A/B/C Test Variants)."""
     valid_photos = [p for p in (photo_paths or []) if p and Path(p).exists()]
-    sub = (subformat or "").strip().lower()
+    hero_path = _pick_best_hero_photo(valid_photos)
+    palette = _select_editorial_palette(pillar, subformat)
+    hook_text, eyebrow = _compose_editorial_copy(pillar, subformat, headline, badge_text, scale_values)
 
-    if len(valid_photos) >= 2:
-        if sub == "tier_list":
-            canvas = _render_thumb_tier_list(valid_photos, headline, badge_text)
-        elif sub == "scale_compare":
-            canvas = _render_thumb_scale_compare(valid_photos, headline, badge_text, animal_names, scale_values)
-        elif len(valid_photos) >= 4 and (seed % 2 == 1 or pillar == "showdown"):
-            canvas = _render_thumb_wild_lineup(valid_photos, headline, badge_text)
-        else:
-            canvas = _render_thumb_sound_quiz_abc(valid_photos, headline, badge_text, animal_names)
-    elif valid_photos:
-        canvas = Image.new("RGBA", (W, H), (14, 18, 32, 255))
-        p0 = _apply_cinematic_pop(_cover_fit(Image.open(valid_photos[0]).convert("RGB"), W, H - 96))
-        canvas.paste(p0.convert("RGBA"), (0, 96))
-        canvas = _draw_top_yellow_banner(canvas, badge_text or headline, h_bar=94)
-        d = ImageDraw.Draw(canvas)
-        _draw_pill_label(d, W // 2, 575, headline or "WATCH TO THE END!", fill_col=(255, 58, 92), text_col=(255, 255, 255), outline_col=(255, 224, 27), font_size=44, max_w=W - 140)
-    else:
-        canvas = _draw_top_yellow_banner(Image.new("RGBA", (W, H), (18, 26, 58, 255)), headline or "ZOOBEAT STUDIO", h_bar=120)
+    forced = (style_override or "").strip().lower()
+    style_name = forced if forced in EDITORIAL_STYLES else EDITORIAL_STYLES[seed % len(EDITORIAL_STYLES)]
 
-    canvas.convert("RGB").save(out_path, format="JPEG", quality=92, optimize=True)
+    _render_editorial_thumbnail_single(hero_path, hook_text, eyebrow, palette, style_name, out_path)
+
+    if generate_ab_variants:
+        other_styles = [s for s in EDITORIAL_STYLES if s != style_name][:2]
+        for tag, alt_st in zip(("B", "C"), other_styles):
+            alt_out = out_path.parent / f"thumbnail_{tag}_{alt_st}.jpg"
+            _render_editorial_thumbnail_single(hero_path, hook_text, eyebrow, palette, alt_st, alt_out)
+
     return out_path
