@@ -199,7 +199,9 @@
   ],
   "scarlet_macaw": [
     "pexels:12715038",
-    "pexels:12715010"
+    "pexels:12715010",
+    "pexels:11300225",
+    "pexels:32198221"
   ],
   "fennec_fox": [
     "pexels:3012470",
@@ -244,13 +246,17 @@
     "pexels:12715039"
   ],
   "african_grey_parrot": [
-    "pexels:35023120"
+    "pexels:35023120",
+    "pexels:34410232",
+    "pexels:7722587"
   ],
   "pallas_s_cat": [
     "pexels:37209183"
   ],
   "emperor_penguin": [
-    "pexels:14996969"
+    "pexels:14996969",
+    "pexels:30868940",
+    "pexels:31750548"
   ],
   "manta_ray": [
     "pexels:18932660",
@@ -304,5 +310,13 @@
   "giraffe": [
     "pexels:34428368",
     "pexels:34253852"
+  ],
+  "american_robin": [
+    "pexels:32179726",
+    "pexels:37308923"
+  ],
+  "common_wall_lizard": [
+    "pexels:32191396",
+    "pexels:38817100"
   ]
 }
