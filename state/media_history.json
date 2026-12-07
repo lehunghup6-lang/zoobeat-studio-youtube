@@ -199,13 +199,15 @@
     "pexels:19088260",
     "pexels:7768640",
     "pexels:35022821",
-    "pexels:10071904"
+    "pexels:10071904",
+    "pexels:40418064"
   ],
   "scarlet_macaw": [
     "pexels:12715038",
     "pexels:12715010",
     "pexels:11300225",
-    "pexels:32198221"
+    "pexels:32198221",
+    "wm:57e2390a0e"
   ],
   "fennec_fox": [
     "pexels:3012470",
@@ -284,7 +286,8 @@
   ],
   "canada_goose": [
     "pexels:20486099",
-    "pexels:20477867"
+    "pexels:20477867",
+    "pexels:8108935"
   ],
   "kookaburra": [
     "pexels:33191829",
@@ -309,7 +312,8 @@
   ],
   "poison_dart_frog": [
     "pexels:36426152",
-    "pexels:34818389"
+    "pexels:34818389",
+    "pexels:32880082"
   ],
   "giraffe": [
     "pexels:34428368",
@@ -322,5 +326,23 @@
   "common_wall_lizard": [
     "pexels:32191396",
     "pexels:38817100"
+  ],
+  "western_fence_lizard": [
+    "pexels:18175695"
+  ],
+  "lynx": [
+    "pexels:28167773"
+  ],
+  "american_alligator": [
+    "pexels:11841042"
+  ],
+  "american_flamingo": [
+    "pexels:9106723"
+  ],
+  "painted_turtle": [
+    "pexels:8838091"
+  ],
+  "narwhal": [
+    "wm:9c331718f6"
   ]
 }

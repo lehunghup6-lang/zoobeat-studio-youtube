@@ -1,5 +1,15 @@
 [
   {
+    "episode_key": "a3d81b45b5951580",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "Animal Power & Sound Tier List: D-Tier to S-Tier!",
+    "animals_json": "[\"poison_dart_frog\", \"western_fence_lizard\", \"lynx\", \"scarlet_macaw\", \"american_alligator\", \"american_flamingo\", \"canada_goose\", \"painted_turtle\", \"narwhal\", \"great_egret\"]",
+    "status": "planned",
+    "created_at": "2026-12-07 18:01:45",
+    "updated_at": "2026-12-07 18:01:45"
+  },
+  {
     "episode_key": "f21a489a96d02c2f",
     "format": "short",
     "pillar": "animal_beats",
