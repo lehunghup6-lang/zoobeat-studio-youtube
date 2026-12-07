@@ -3,20 +3,20 @@
     "video_id": "rxdeLphkOVw",
     "title": "99% Fail Act 3! 10 Real Animal Sounds",
     "thumb_path": "assets/pending_thumbs/rxdeLphkOVw.jpg",
-    "status": "pending",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "queued_at": "2026-12-06T12:20:00Z",
-    "uploaded_at": "",
-    "last_error": "2026-12-06T12:22:31Z HTTP 429 uploadRateLimitExceeded"
+    "uploaded_at": "2026-12-07T00:13:13Z",
+    "last_error": ""
   },
   {
     "video_id": "NHiCU3LmzbA",
     "title": "Desert Daredevils: 12 Real Animal Sounds Mega Mix Quiz",
     "thumb_path": "assets/pending_thumbs/NHiCU3LmzbA.jpg",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 1,
     "queued_at": "2026-12-06T12:20:00Z",
-    "uploaded_at": "",
+    "uploaded_at": "2026-12-07T00:13:21Z",
     "last_error": ""
   }
 ]
