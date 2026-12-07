@@ -306,6 +306,7 @@ def resolve_font(role: str = "display") -> str:
         "semi": FONTS_DIR / "Fredoka-SemiBold.ttf",
         "caption": FONTS_DIR / "Fredoka-Bold.ttf",
         "ui": FONTS_DIR / "BeVietnamPro-ExtraBold.ttf",
+        "ui_bold": FONTS_DIR / "BeVietnamPro-Bold.ttf",
         "mono": FONTS_DIR / "JetBrainsMono-Bold.ttf",
         "anton": FONTS_DIR / "Anton-Regular.ttf",
         "barlow": FONTS_DIR / "BarlowCondensed-ExtraBold.ttf",

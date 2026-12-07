@@ -21,6 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 from config.settings import ASSETS_DIR, PILLAR_BADGES, VISUAL_THEMES, resolve_font
+from engine.long_broadcast_ui import LongBroadcastRenderer
 
 FPS = 30
 
@@ -486,9 +487,16 @@ def render_episode_video(
     W, H = (1080, 1920) if is_short else (1920, 1080)
     theme = VISUAL_THEMES.get(pillar, VISUAL_THEMES["sound_quiz"])
 
-    scale_256, tint_u16 = _build_vignette_u16_lut(H, top_h=440 if is_short else 210, bot_h=720 if is_short else 340)
-    ray_masks = _build_ray_masks(W, H, cy=int(H * 0.44), n_angles=24)
-    mascot_frames = _load_mascot_frames(76 if is_short else 72)
+    scale_256, tint_u16 = _build_vignette_u16_lut(
+        H,
+        top_h=440 if is_short else 150,
+        bot_h=720 if is_short else 260,
+        top_a=0.76 if is_short else 0.56,
+        bot_a=0.92 if is_short else 0.84,
+    )
+    ray_masks = _build_ray_masks(W, H, cy=int(H * 0.44), n_angles=24) if is_short else []
+    mascot_frames = _load_mascot_frames(76) if is_short else []
+    long_ui = LongBroadcastRenderer(W, H) if not is_short else None
 
     f_tag = _font("display", 32 if is_short else 30)
     f_prompt = _font("display", 66 if is_short else 52)
@@ -519,11 +527,12 @@ def render_episode_video(
             mystery_cache[key] = _apply_vignette_and_fx_rgb(_make_mystery_fullbleed(get_prepped(p_str, bw, bh), bw, bh), scale_256, tint_u16)
         return mystery_cache[key]
 
-    for sc in scenes:
-        for ch in sc.get("choices", []) or []:
-            cp = ch.get("photo_path", "")
-            if cp and cp not in choice_thumb_cache and Path(cp).exists():
-                choice_thumb_cache[cp] = _make_circular_choice_thumb(Path(cp), choice_sz)
+    if is_short:
+        for sc in scenes:
+            for ch in sc.get("choices", []) or []:
+                cp = ch.get("photo_path", "")
+                if cp and cp not in choice_thumb_cache and Path(cp).exists():
+                    choice_thumb_cache[cp] = _make_circular_choice_thumb(Path(cp), choice_sz)
 
     cover_bytes: bytes | None = None
     cover_frames = 0
@@ -641,9 +650,9 @@ def render_episode_video(
             beat = float(energies[min(f_idx, len(energies) - 1)])
             bars = bands_24[min(f_idx, len(bands_24) - 1)]
             mode = sc.get("visual_mode", "animal_beats")
-            use_rays = mode in ("quiz_guess", "quiz_reveal", "spot_reveal", "showdown")
+            use_rays = is_short and mode in ("quiz_guess", "quiz_reveal", "spot_reveal", "showdown")
             ray_m = ray_masks[f_idx % len(ray_masks)] if use_rays else None
-            flash_b = int(75 * (1.0 - local_f / 4.0)) if (mode in ("quiz_reveal", "spot_reveal", "showdown") and local_f < 4) else 0
+            flash_b = int(75 * (1.0 - local_f / 4.0)) if (is_short and mode in ("quiz_reveal", "spot_reveal", "showdown") and local_f < 4) else 0
 
             # --- 1. FULL-BLEED REAL-MOTION WILDLIFE CANVAS ---
             if mode == "showdown" and sc.get("photo_a") and sc.get("photo_b"):
@@ -667,54 +676,47 @@ def render_episode_video(
                     frame.paste(pa, (0, 0))
                     frame.paste(pb, (W // 2, 0))
                 frame = _apply_vignette_and_fx_rgb(frame, scale_256, tint_u16, ray_mask=ray_m, flash_boost=flash_b)
-                draw = ImageDraw.Draw(frame)
-
                 if is_short:
+                    draw = ImageDraw.Draw(frame)
+
                     draw.line([(0, H // 2), (W, H // 2)], fill=(255, 222, 42), width=8)
-                else:
-                    draw.line([(W // 2, 0), (W // 2, H)], fill=(255, 222, 42), width=8)
 
-                na = str(sc.get("name_a", "A")).upper()
-                nb = str(sc.get("name_b", "B")).upper()
-                if is_short:
+                    na = str(sc.get("name_a", "A")).upper()
+                    nb = str(sc.get("name_b", "B")).upper()
                     _draw_floating_text(draw, na, 58, 305, f_prompt, theme["accent2"], stroke=7)
                     _draw_floating_text(draw, nb, 58, H // 2 + 42, f_prompt, theme["pop"], stroke=7)
-                else:
-                    _draw_floating_text(draw, na, 68, 128, f_prompt, theme["accent2"], stroke=7)
-                    nbb = draw.textbbox((0, 0), nb, font=f_prompt)
-                    _draw_floating_text(draw, nb, W - 68 - (nbb[2] - nbb[0]), 128, f_prompt, theme["pop"], stroke=7)
 
-                vcx, vcy = W // 2, H // 2
-                vr = int(74 + beat * 14)
-                draw.ellipse([vcx - vr, vcy - vr, vcx + vr, vcy + vr], fill=(255, 42, 82))
-                vbb = draw.textbbox((0, 0), "VS", font=f_prompt)
-                _draw_floating_text(draw, "VS", vcx - (vbb[2] + vbb[0]) // 2, vcy - (vbb[3] + vbb[1]) // 2, f_prompt, (255, 255, 255), stroke=5)
+                    vcx, vcy = W // 2, H // 2
+                    vr = int(74 + beat * 14)
+                    draw.ellipse([vcx - vr, vcy - vr, vcx + vr, vcy + vr], fill=(255, 42, 82))
+                    vbb = draw.textbbox((0, 0), "VS", font=f_prompt)
+                    _draw_floating_text(draw, "VS", vcx - (vbb[2] + vbb[0]) // 2, vcy - (vbb[3] + vbb[1]) // 2, f_prompt, (255, 255, 255), stroke=5)
 
-                stats_rows = sc.get("stats_compare", [])
-                if stats_rows:
-                    bar_y = 1105 if is_short else 705
-                    bar_scale = _ease_out_cubic(min(1.0, prog * 1.8))
-                    for row in stats_rows[:3]:
-                        s_lbl = str(row[0])
-                        va, vb = int(row[1]), int(row[2])
-                        ta = str(row[3]) if len(row) >= 5 else f"{va}"
-                        tb = str(row[4]) if len(row) >= 5 else f"{vb}"
-                        mid = W // 2
-                        half = 200 if is_short else 380
-                        gap_mid = 105 if is_short else 130
-                        wa = max(14, int(half * (va / 100.0) * bar_scale))
-                        wb = max(14, int(half * (vb / 100.0) * bar_scale))
-                        draw.rounded_rectangle([mid - gap_mid - wa, bar_y + 4, mid - gap_mid, bar_y + 26], radius=11, fill=theme["accent2"])
-                        draw.rounded_rectangle([mid + gap_mid, bar_y + 4, mid + gap_mid + wb, bar_y + 26], radius=11, fill=theme["pop"])
-                        lbb = draw.textbbox((0, 0), s_lbl.upper(), font=f_stat)
-                        _draw_floating_text(draw, s_lbl.upper(), mid - (lbb[2] - lbb[0]) // 2, bar_y - 4, f_stat, (255, 255, 255), stroke=5)
-                        _draw_floating_text(draw, ta.upper(), 56 if is_short else 110, bar_y - 4, f_stat, theme["accent2"], stroke=5)
-                        tbb = draw.textbbox((0, 0), tb.upper(), font=f_stat)
-                        _draw_floating_text(draw, tb.upper(), (W - (56 if is_short else 110)) - (tbb[2] - tbb[0]), bar_y - 4, f_stat, theme["accent"], stroke=5)
-                        bar_y += 52
+                    stats_rows = sc.get("stats_compare", [])
+                    if stats_rows:
+                        bar_y = 1105
+                        bar_scale = _ease_out_cubic(min(1.0, prog * 1.8))
+                        for row in stats_rows[:3]:
+                            s_lbl = str(row[0])
+                            va, vb = int(row[1]), int(row[2])
+                            ta = str(row[3]) if len(row) >= 5 else f"{va}"
+                            tb = str(row[4]) if len(row) >= 5 else f"{vb}"
+                            mid = W // 2
+                            half = 200
+                            gap_mid = 105
+                            wa = max(14, int(half * (va / 100.0) * bar_scale))
+                            wb = max(14, int(half * (vb / 100.0) * bar_scale))
+                            draw.rounded_rectangle([mid - gap_mid - wa, bar_y + 4, mid - gap_mid, bar_y + 26], radius=11, fill=theme["accent2"])
+                            draw.rounded_rectangle([mid + gap_mid, bar_y + 4, mid + gap_mid + wb, bar_y + 26], radius=11, fill=theme["pop"])
+                            lbb = draw.textbbox((0, 0), s_lbl.upper(), font=f_stat)
+                            _draw_floating_text(draw, s_lbl.upper(), mid - (lbb[2] - lbb[0]) // 2, bar_y - 4, f_stat, (255, 255, 255), stroke=5)
+                            _draw_floating_text(draw, ta.upper(), 56, bar_y - 4, f_stat, theme["accent2"], stroke=5)
+                            tbb = draw.textbbox((0, 0), tb.upper(), font=f_stat)
+                            _draw_floating_text(draw, tb.upper(), (W - 56) - (tbb[2] - tbb[0]), bar_y - 4, f_stat, theme["accent"], stroke=5)
+                            bar_y += 52
 
-                if sc.get("winner_name") and prog > 0.55:
-                    _draw_confetti(draw, W // 2, H // 2 - 80, (prog - 0.55) * float(sc["duration_sec"]), seed=f_idx // 30 + 99)
+                    if sc.get("winner_name") and prog > 0.55:
+                        _draw_confetti(draw, W // 2, H // 2 - 80, (prog - 0.55) * float(sc["duration_sec"]), seed=f_idx // 30 + 99)
 
             else:
                 photo_p = sc.get("photo_path", "")
@@ -744,10 +746,13 @@ def render_episode_video(
                 else:
                     frame = Image.new("RGB", (W, H), theme["bg_bot"])
 
-                draw = ImageDraw.Draw(frame)
+                if is_short:
+                    draw = ImageDraw.Draw(frame)
+                else:
+                    draw = None
 
                 # --- MODE-SPECIFIC INTERACTIVE GAME SHOW OVERLAYS ---
-                if mode == "quiz_guess":
+                if is_short and mode == "quiz_guess":
                     rem = max(0.0, float(sc["duration_sec"]) - t_in_sc)
                     choices = sc.get("choices") or []
                     if choices:
@@ -806,7 +811,7 @@ def render_episode_video(
                                 W - 140 if is_short else W - 360, f_sub, theme["accent"], stroke=5, max_lines=2
                             )
 
-                elif mode == "spot_guess":
+                elif is_short and mode == "spot_guess":
                     rem = max(0.0, float(sc["duration_sec"]) - t_in_sc)
                     scan_x = int(W * (0.26 + 0.48 * (0.5 + 0.5 * math.sin(prog * math.pi * 2.5))))
                     scan_y = int(H * (0.34 + 0.24 * math.cos(prog * math.pi * 2.0)))
@@ -815,7 +820,7 @@ def render_episode_video(
                     draw.line([(scan_x, scan_y - 28), (scan_x, scan_y + 28)], fill=theme["accent"], width=5)
                     _draw_minimal_countdown(draw, W - 155, 250 if is_short else 175, 86, rem, float(sc["duration_sec"]), theme, 70)
 
-                elif mode == "ranking_top5":
+                elif is_short and mode == "ranking_top5":
                     # Pinned #1-#5 Ranking Ladder top-left + clean full-bleed animal action!
                     rlist = sc.get("rank_list") or []
                     lx0 = 52 if is_short else 72
@@ -858,7 +863,7 @@ def render_episode_video(
                     if sc.get("rank_pos") == 1 and t_in_sc < 1.45:
                         _draw_confetti(draw, W // 2, int(H * 0.45), t_in_sc, seed=sc_start + 11)
 
-                elif mode == "scale_compare":
+                elif is_short and mode == "scale_compare":
                     # Top-center stat pop + multiplier badge + bottom Human-vs-Wild animated scale bar!
                     val_txt = str(sc.get("scale_value_label", "")).strip().upper()
                     an_txt = str(sc.get("animal_name", "")).strip().upper()
@@ -895,7 +900,7 @@ def render_episode_video(
                     bar_lbl = f"{an_txt}: {val_txt}"
                     _draw_floating_text(draw, bar_lbl, bx + 18, by_a + 5, f_stat, (255, 255, 255), stroke=4)
 
-                elif mode == "story_beat":
+                elif is_short and mode == "story_beat":
                     imp_txt = str(sc.get("impact_text", "")).strip().upper()
                     if imp_txt:
                         pop_sc = _ease_out_back(min(1.0, t_in_sc * 4.5))
@@ -904,7 +909,7 @@ def render_episode_video(
                             draw, imp_txt, W // 2, iy, W - 120, f_impact, theme["accent"], stroke=9, max_lines=2, line_gap=4
                         )
 
-                elif mode in ("quiz_reveal", "spot_reveal", "animal_beats"):
+                elif is_short and mode in ("quiz_reveal", "spot_reveal", "animal_beats"):
                     an_name = str(sc.get("animal_name", "")).upper()
                     c_ltr = str(sc.get("correct_letter", "")).strip().upper()
                     if mode == "quiz_reveal" and c_ltr and an_name:
@@ -939,63 +944,67 @@ def render_episode_video(
                         _draw_floating_text(draw, txt_s, W - 76 - (sbb[2] - sbb[0]), cy_st, f_stat, (255, 255, 255), stroke=5)
                         cy_st += 46
 
-            # --- 2. TOP RAINBOW PROGRESS BAR & CLEAN FLOATING HEADER ---
-            _draw_top_rainbow_progress(draw, W, f_idx / max(1, total_frames - 1), theme)
+            if long_ui is not None:
+                frame = long_ui.render_overlay(
+                    frame,
+                    sc_idx,
+                    sc,
+                    pillar,
+                    theme,
+                    prog=prog,
+                    t_in_sc=t_in_sc,
+                    global_prog=f_idx / max(1, total_frames - 1),
+                    beat=beat,
+                    bars_24=bars,
+                )
+            else:
+                # --- 2. TOP RAINBOW PROGRESS BAR & CLEAN FLOATING HEADER (SHORTS) ---
+                _draw_top_rainbow_progress(draw, W, f_idx / max(1, total_frames - 1), theme)
 
-            top_y = 92 if is_short else 40
-            badge_txt = str(sc.get("badge", PILLAR_BADGES.get(pillar, "ZOOBEAT"))).upper()
-            _draw_floating_text(draw, badge_txt, 64 if is_short else 72, top_y, f_tag, theme["accent"], stroke=5)
+                top_y = 92
+                badge_txt = str(sc.get("badge", PILLAR_BADGES.get(pillar, "ZOOBEAT"))).upper()
+                _draw_floating_text(draw, badge_txt, 64, top_y, f_tag, theme["accent"], stroke=5)
 
-            round_txt = str(sc.get("round_label", "")).strip().upper()
-            if round_txt:
-                rbb = draw.textbbox((0, 0), round_txt, font=f_tag)
-                _draw_floating_text(draw, round_txt, W - (64 if is_short else 72) - (rbb[2] - rbb[0]), top_y, f_tag, theme["accent2"], stroke=5)
+                round_txt = str(sc.get("round_label", "")).strip().upper()
+                if round_txt:
+                    rbb = draw.textbbox((0, 0), round_txt, font=f_tag)
+                    _draw_floating_text(draw, round_txt, W - 64 - (rbb[2] - rbb[0]), top_y, f_tag, theme["accent2"], stroke=5)
 
-            if is_short and sc.get("top_prompt"):
-                _draw_centered_floating_wrapped(draw, str(sc["top_prompt"]).upper(), W // 2, 166, W - 110, f_prompt, (255, 255, 255), stroke=8, max_lines=2, line_gap=4)
+                if sc.get("top_prompt"):
+                    _draw_centered_floating_wrapped(draw, str(sc["top_prompt"]).upper(), W // 2, 166, W - 110, f_prompt, (255, 255, 255), stroke=8, max_lines=2, line_gap=4)
 
-            # --- 3. JOYFUL SPARKLES & SLEEK AUDIO EQUALIZER (Quiz/Beat modes only — decluttered cinema!) ---
-            if mode in ("quiz_guess", "quiz_reveal", "animal_beats"):
-                _draw_sparkle_vfx(draw, W, H, f_idx, beat, theme)
-                if is_short:
+                # --- 3. JOYFUL SPARKLES & SLEEK AUDIO EQUALIZER ---
+                if mode in ("quiz_guess", "quiz_reveal", "animal_beats"):
+                    _draw_sparkle_vfx(draw, W, H, f_idx, beat, theme)
                     _draw_sleek_equalizer(draw, bars, 84, 1300, 860, 96, theme)
-                else:
-                    _draw_sleek_equalizer(draw, bars, W // 2 - 310, 882, 620, 72, theme)
 
-            # --- 4. HEAD-BOBBING DJ RED PANDA MASCOT (Clean watermark) ---
-            if mascot_frames:
-                bob = int(-beat * 14)
-                ang_idx = int(round((math.sin(f_idx * 0.24) * 0.5 + 0.5) * (len(mascot_frames) - 1)))
-                m_im = mascot_frames[max(0, min(len(mascot_frames) - 1, ang_idx))]
-                mx = 64
-                my = (1570 if is_short else H - 134) + bob
-                mcx, mcy = mx + m_im.width // 2, my + m_im.height // 2
-                if beat > 0.54:
-                    rr = int(m_im.width // 2 + 6 + beat * 16)
-                    draw.ellipse([mcx - rr, mcy - rr, mcx + rr, mcy + rr], outline=theme["accent2"], width=3)
-                frame.paste(m_im, (mx, my), m_im)
-                if pillar in ("sound_quiz", "mega_mix") and mode in ("quiz_guess", "quiz_reveal", "animal_beats"):
-                    for ni in range(2):
-                        np_ph = (f_idx * 0.032 + ni * 0.5) % 1.0
-                        nx = mx + 72 + int(18 * math.sin(f_idx * 0.14 + ni * 2.1))
-                        ny_p = my - int(14 + np_ph * 46)
-                        _draw_vector_music_note(draw, nx, ny_p, theme["accent"] if ni == 0 else theme["accent2"])
-                if is_short:
+                # --- 4. HEAD-BOBBING DJ RED PANDA MASCOT (SHORTS WATERMARK) ---
+                if mascot_frames:
+                    bob = int(-beat * 14)
+                    ang_idx = int(round((math.sin(f_idx * 0.24) * 0.5 + 0.5) * (len(mascot_frames) - 1)))
+                    m_im = mascot_frames[max(0, min(len(mascot_frames) - 1, ang_idx))]
+                    mx = 64
+                    my = 1570 + bob
+                    mcx, mcy = mx + m_im.width // 2, my + m_im.height // 2
+                    if beat > 0.54:
+                        rr = int(m_im.width // 2 + 6 + beat * 16)
+                        draw.ellipse([mcx - rr, mcy - rr, mcx + rr, mcy + rr], outline=theme["accent2"], width=3)
+                    frame.paste(m_im, (mx, my), m_im)
+                    if pillar in ("sound_quiz", "mega_mix") and mode in ("quiz_guess", "quiz_reveal", "animal_beats"):
+                        for ni in range(2):
+                            np_ph = (f_idx * 0.032 + ni * 0.5) % 1.0
+                            nx = mx + 72 + int(18 * math.sin(f_idx * 0.14 + ni * 2.1))
+                            ny_p = my - int(14 + np_ph * 46)
+                            _draw_vector_music_note(draw, nx, ny_p, theme["accent"] if ni == 0 else theme["accent2"])
                     _draw_floating_text(draw, "@ZooBeatStudio", 158, 1594, f_stat, (255, 255, 255), stroke=4)
 
-            if sc.get("bait_banner"):
-                b_txt = str(sc["bait_banner"]).upper()
-                by_b = (1285 if mode == "showdown" else 1152) if is_short else 792
-                _draw_centered_floating_wrapped(draw, b_txt, W // 2, by_b, W - 120, f_stat, theme["pop"], stroke=6, max_lines=1)
+                if sc.get("bait_banner"):
+                    b_txt = str(sc["bait_banner"]).upper()
+                    by_b = 1285 if mode == "showdown" else 1152
+                    _draw_centered_floating_wrapped(draw, b_txt, W // 2, by_b, W - 120, f_stat, theme["pop"], stroke=6, max_lines=1)
 
-            # --- 5. TOPMOST BOX-FREE GIANT CAPTIONS (Strictly in YouTube Safe Zones!) ---
-            if is_short:
+                # --- 5. TOPMOST BOX-FREE GIANT CAPTIONS (SHORTS) ---
                 _draw_floating_karaoke(draw, sc.get("words", []), str(sc.get("caption_text", "")), t_in_sc, 1365, theme, f_cap)
-            else:
-                _draw_centered_floating_wrapped(
-                    draw, str(sc.get("caption_text", "")).strip(), W // 2 + 24, H - 144,
-                    W - 360, f_cap, (255, 255, 255), stroke=6, max_lines=2, line_gap=6
-                )
 
             proc.stdin.write(frame.tobytes())
     finally:

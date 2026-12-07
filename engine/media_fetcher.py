@@ -555,11 +555,43 @@ def _trim_remote_video_to_clip(url: str, out_mp4: Path, clip_sec: float = 8.0, s
         return False
 
 
-def _query_pexels_videos(query: str, limit: int = 10, page: int = 1) -> list[tuple[str, float, str]]:
+BAD_SCENERY_TOKENS = (
+    "island", "bay", "coast", "harbor", "harbour", "road", "highway", "city", "street", "beach", "map",
+)
+SCENERY_ANIMAL_EXCEPTIONS = ("wildlife", "animal", "feeding", "swimming", "hunting", "walking", "herd", "pack", "flock")
+
+
+def _core_animal_terms(animal: dict[str, Any]) -> list[str]:
+    terms: list[str] = []
+    name_l = str(animal.get("name") or "").strip().lower()
+    sci_l = str(animal.get("scientific_name") or "").strip().lower()
+    if name_l:
+        terms.append(name_l)
+        parts = [p for p in name_l.split() if len(p) >= 3]
+        if parts:
+            terms.append(parts[-1])
+            terms.extend(parts)
+    for sp in sci_l.split():
+        if len(sp) >= 4:
+            terms.append(sp)
+    dedup: list[str] = []
+    for t in terms:
+        if t and t not in dedup:
+            dedup.append(t)
+    return dedup
+
+
+def _query_pexels_videos(
+    query: str,
+    limit: int = 10,
+    page: int = 1,
+    required_terms: list[str] | None = None,
+) -> list[tuple[str, float, str]]:
     api_key = _get_pexels_key()
     if not api_key:
         return []
     out: list[tuple[str, float, str]] = []
+    req_low = [t.lower() for t in (required_terms or []) if t]
     try:
         r = requests.get(
             "https://api.pexels.com/videos/search",
@@ -570,13 +602,20 @@ def _query_pexels_videos(query: str, limit: int = 10, page: int = 1) -> list[tup
         if r.status_code == 200:
             for v in r.json().get("videos", []):
                 vid_id = v.get("id") or ""
+                slug = (v.get("url") or "").lower()
+                if any(bad in slug for bad in BAD_VIDEO_TOKENS):
+                    continue
+                if req_low and slug and not any(tok in slug for tok in req_low):
+                    continue
                 dur = float(v.get("duration") or 8.0)
                 vfiles = [f for f in v.get("video_files", []) if min(f.get("width") or 0, f.get("height") or 0) >= 640]
                 if not vfiles:
                     continue
-                # Prefer crisp HD <= 1920px for fast <3s download; fallback to smallest file if only 4K exists
-                hd = sorted([f for f in vfiles if max(f.get("width") or 0, f.get("height") or 0) <= 1920], key=lambda x: x.get("width", 0), reverse=True)
-                chosen = hd[0] if hd else sorted(vfiles, key=lambda x: x.get("width", 0))[0]
+                # Prefer landscape clips (>= width x height) and crisp HD <= 1920px
+                land_files = [f for f in vfiles if (f.get("width") or 0) >= (f.get("height") or 0)]
+                pool = land_files or vfiles
+                hd = sorted([f for f in pool if max(f.get("width") or 0, f.get("height") or 0) <= 1920], key=lambda x: x.get("width", 0), reverse=True)
+                chosen = hd[0] if hd else sorted(pool, key=lambda x: x.get("width", 0))[0]
                 link = chosen.get("link") or ""
                 if link:
                     vkey = f"pexels:{vid_id}" if vid_id else f"pexels:{hashlib.md5(link.encode()).hexdigest()[:10]}"
@@ -618,6 +657,7 @@ def _query_wikimedia_videos(animal: dict[str, Any], limit: int = 10) -> list[tup
     """Fetch 100% FREE CC0/CC-BY real 720p/1080p/4K wildlife videos from Wikimedia Commons (no API key needed!)."""
     out: list[tuple[str, float, str]] = []
     aid = animal["id"]
+    core_terms = _core_animal_terms(animal)
     queries = [animal["name"]] if aid in BREED_SPECIFIC_IDS else [animal["scientific_name"], f"{animal['name']} animal"]
     for q in queries:
         if len(out) >= 6:
@@ -646,6 +686,10 @@ def _query_wikimedia_videos(animal: dict[str, Any], limit: int = 10) -> list[tup
                 title_l = (p.get("title") or "").lower()
                 if any(bad in title_l for bad in BAD_VIDEO_TOKENS):
                     continue
+                if core_terms and not any(tok in title_l for tok in core_terms):
+                    continue
+                if any(sc in title_l for sc in BAD_SCENERY_TOKENS) and not any(exc in title_l for exc in SCENERY_ANIMAL_EXCEPTIONS):
+                    continue
                 inf = (p.get("imageinfo") or [{}])[0]
                 w = int(inf.get("width") or 0)
                 dur = float(inf.get("duration") or 0.0)
@@ -671,16 +715,17 @@ def fetch_animal_video(animal: dict[str, Any], clip_sec: float = 8.0, variant_se
     used_keys = history.get(aid, [])
     used_set = set(used_keys)
 
+    req_terms = _core_animal_terms(animal)
     pexels_page = 1 + (len(used_keys) // 8) % 6
     candidates: list[tuple[str, float, str]] = []
-    candidates.extend(_query_pexels_videos(f"{animal['name']} animal", limit=10, page=pexels_page))
+    candidates.extend(_query_pexels_videos(f"{animal['name']} animal", limit=10, page=pexels_page, required_terms=req_terms))
     candidates.extend(_query_pixabay_videos(animal["name"], limit=6))
     candidates.extend(_query_wikimedia_videos(animal, limit=10))
 
     fresh = [c for c in candidates if c[2] not in used_set]
     if not fresh and _get_pexels_key():
         next_page = (pexels_page % 6) + 1
-        more_pexels = _query_pexels_videos(f"{animal['name']} animal", limit=10, page=next_page)
+        more_pexels = _query_pexels_videos(f"{animal['name']} animal", limit=10, page=next_page, required_terms=req_terms)
         for c in more_pexels:
             if all(c[2] != x[2] for x in candidates):
                 candidates.append(c)
@@ -732,11 +777,12 @@ def fetch_animal_videos(
     used_keys = history.get(aid, [])
     used_set = set(used_keys)
 
+    req_terms = _core_animal_terms(animal)
     pexels_page = 1 + (len(used_keys) // 8) % 6
     candidates: list[tuple[str, float, str]] = []
-    candidates.extend(_query_pexels_videos(f"{animal['name']} animal", limit=12, page=pexels_page))
+    candidates.extend(_query_pexels_videos(f"{animal['name']} animal", limit=12, page=pexels_page, required_terms=req_terms))
     if len(candidates) < count + 2:
-        candidates.extend(_query_pexels_videos(animal["name"], limit=8, page=((pexels_page + 1) % 6) + 1))
+        candidates.extend(_query_pexels_videos(animal["name"], limit=8, page=((pexels_page + 1) % 6) + 1, required_terms=req_terms))
     candidates.extend(_query_pixabay_videos(animal["name"], limit=6))
     candidates.extend(_query_wikimedia_videos(animal, limit=10))
 
