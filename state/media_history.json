@@ -10,13 +10,15 @@
   "humpback_whale": [
     "pexels:11279748",
     "pexels:10377082",
-    "pexels:7102652"
+    "pexels:7102652",
+    "pexels:13568071"
   ],
   "great_horned_owl": [
     "pexels:10906676",
     "pexels:30221480",
     "pexels:34450875",
-    "pexels:34450881"
+    "pexels:34450881",
+    "pexels:34457348"
   ],
   "domestic_cat": [
     "pexels:14458880",
@@ -55,7 +57,8 @@
     "pexels:29781563",
     "pexels:15954020",
     "pexels:13672301",
-    "wm:4769a5354c"
+    "wm:4769a5354c",
+    "pexels:29211443"
   ],
   "beluga_whale": [
     "pexels:38649838",
@@ -94,7 +97,8 @@
     "pexels:31246143",
     "pexels:31385059",
     "pexels:37729148",
-    "pexels:32183927"
+    "pexels:32183927",
+    "pexels:37284407"
   ],
   "grizzly_bear": [
     "pexels:18148735",
@@ -105,12 +109,14 @@
     "pexels:33597038",
     "pexels:12121942",
     "pexels:7505572",
-    "pexels:12110249"
+    "pexels:12110249",
+    "pexels:7257789"
   ],
   "peacock": [
     "pexels:12260935",
     "pexels:32138868",
-    "pexels:28041563"
+    "pexels:28041563",
+    "pexels:20412252"
   ],
   "orca": [
     "pexels:17036401",
@@ -119,10 +125,12 @@
     "pexels:29054057",
     "pexels:13841191",
     "pexels:6959432",
-    "pexels:4520422"
+    "pexels:4520422",
+    "wm:5fb20388b6"
   ],
   "siberian_husky": [
-    "pexels:27927333"
+    "pexels:27927333",
+    "pexels:27915994"
   ],
   "tree_frog": [
     "pexels:34818389"
@@ -161,12 +169,14 @@
     "pexels:4684283"
   ],
   "cheetah": [
-    "pexels:30661292"
+    "pexels:30661292",
+    "pexels:34752100"
   ],
   "bottlenose_dolphin": [
     "pexels:10136766",
     "pexels:33940110",
-    "pexels:7762641"
+    "pexels:7762641",
+    "pexels:11042818"
   ],
   "meerkat": [
     "pexels:32027757",
@@ -180,7 +190,8 @@
     "pexels:36503072",
     "pexels:15791278",
     "pexels:16902422",
-    "wm:9a2ca80e72"
+    "wm:9a2ca80e72",
+    "wm:feaf7978fe"
   ],
   "platypus": [
     "pexels:7008043"
@@ -188,7 +199,8 @@
   "honey_badger": [
     "pexels:10041503",
     "pexels:10041504",
-    "pexels:20493624"
+    "pexels:20493624",
+    "pexels:10041505"
   ],
   "snow_leopard": [
     "pexels:35922368",
@@ -255,7 +267,8 @@
     "pexels:2895786",
     "pexels:30333087",
     "pexels:39005138",
-    "pexels:34636527"
+    "pexels:34636527",
+    "wm:c9d2f06d8b"
   ],
   "jaguar": [
     "pexels:19210129",
@@ -275,7 +288,8 @@
   "komodo_dragon": [
     "pexels:12715039",
     "pexels:12715035",
-    "pexels:7723881"
+    "pexels:7723881",
+    "pexels:37685038"
   ],
   "african_grey_parrot": [
     "pexels:35023120",
@@ -347,7 +361,8 @@
   ],
   "american_robin": [
     "pexels:32179726",
-    "pexels:37308923"
+    "pexels:37308923",
+    "pexels:29704818"
   ],
   "common_wall_lizard": [
     "pexels:32191396",
@@ -370,5 +385,17 @@
   ],
   "narwhal": [
     "wm:9c331718f6"
+  ],
+  "ring_tailed_lemur": [
+    "pexels:13517661"
+  ],
+  "house_sparrow": [
+    "pexels:37329299"
+  ],
+  "gopher_snake": [
+    "pexels:7036653"
+  ],
+  "rock_pigeon": [
+    "pexels:34530627"
   ]
 }

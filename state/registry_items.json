@@ -1,5 +1,25 @@
 [
   {
+    "episode_key": "2c603bf134d86c50",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "Animal Power Tier List: Who Reaches God Tier? (Humpback Whale)",
+    "animals_json": "[\"american_robin\", \"ring_tailed_lemur\", \"house_sparrow\", \"bottlenose_dolphin\", \"siberian_husky\", \"gopher_snake\", \"great_horned_owl\", \"peacock\", \"rock_pigeon\", \"humpback_whale\"]",
+    "status": "planned",
+    "created_at": "2026-12-08 18:06:09",
+    "updated_at": "2026-12-08 18:06:09"
+  },
+  {
+    "episode_key": "f0d5efdf91f4ea73",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "The 10 Hardest Animal Sound Challenge",
+    "animals_json": "[\"african_lion\", \"gray_wolf\", \"orca\", \"spotted_hyena\", \"cheetah\", \"grizzly_bear\", \"bald_eagle\", \"komodo_dragon\", \"honey_badger\", \"platypus\"]",
+    "status": "planned",
+    "created_at": "2026-12-08 18:01:07",
+    "updated_at": "2026-12-08 18:01:07"
+  },
+  {
     "episode_key": "6b624006daf9d3c8",
     "format": "short",
     "pillar": "animal_beats",
