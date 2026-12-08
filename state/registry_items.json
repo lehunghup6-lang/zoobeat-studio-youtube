@@ -1,5 +1,15 @@
 [
   {
+    "episode_key": "773722b8dd7dee4f",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "title": "Guess The Animal Sound: Impossible Edition #Shorts",
+    "animals_json": "[\"peacock\", \"african_lion\", \"komodo_dragon\"]",
+    "status": "planned",
+    "created_at": "2026-12-08 13:01:15",
+    "updated_at": "2026-12-08 13:01:15"
+  },
+  {
     "episode_key": "b3460b49827ede78",
     "format": "short",
     "pillar": "hidden_spot",
