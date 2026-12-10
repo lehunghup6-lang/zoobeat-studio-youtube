@@ -1,5 +1,25 @@
 [
   {
+    "episode_key": "506ba260d44549cf",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "Animal Power Tier List: Who Hits S-Tier?",
+    "animals_json": "[\"domestic_cat\", \"american_robin\", \"shoebill\", \"bengal_tiger\", \"peacock\", \"bottlenose_dolphin\", \"rock_pigeon\", \"golden_retriever\", \"emperor_penguin\", \"tree_frog\"]",
+    "status": "planned",
+    "created_at": "2026-12-10 18:24:09",
+    "updated_at": "2026-12-10 18:24:09"
+  },
+  {
+    "episode_key": "0c0b4d076866837b",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "99% Fail Act 3! 10 Real Animal Sounds (Easy to Impossible)",
+    "animals_json": "[\"pallas_s_cat\", \"manatee\", \"harbor_seal\", \"brown_anole\", \"manta_ray\", \"secretarybird\", \"moose\", \"walrus\", \"golden_retriever\", \"toucan\"]",
+    "status": "planned",
+    "created_at": "2026-12-10 18:17:23",
+    "updated_at": "2026-12-10 18:17:23"
+  },
+  {
     "episode_key": "492292074a9f1465",
     "format": "short",
     "pillar": "animal_beats",
