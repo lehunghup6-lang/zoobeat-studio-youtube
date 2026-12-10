@@ -1,5 +1,15 @@
 [
   {
+    "episode_key": "7c83f58e4d866a11",
+    "format": "short",
+    "pillar": "showdown",
+    "title": "Loudest Animal Voices: Human to Orca Whale! #Shorts",
+    "animals_json": "[\"gray_wolf\", \"hippopotamus\", \"african_elephant\", \"bottlenose_dolphin\", \"orca\"]",
+    "status": "planned",
+    "created_at": "2026-12-07 20:01:12",
+    "updated_at": "2026-12-10 20:01:49"
+  },
+  {
     "episode_key": "506ba260d44549cf",
     "format": "long",
     "pillar": "mega_mix",
@@ -168,16 +178,6 @@
     "status": "planned",
     "created_at": "2026-12-08 00:01:00",
     "updated_at": "2026-12-08 00:01:00"
-  },
-  {
-    "episode_key": "7c83f58e4d866a11",
-    "format": "short",
-    "pillar": "showdown",
-    "title": "Loudest Animal Voices: Human to Orca Whale! #Shorts",
-    "animals_json": "[\"gray_wolf\", \"hippopotamus\", \"african_elephant\", \"bottlenose_dolphin\", \"orca\"]",
-    "status": "planned",
-    "created_at": "2026-12-07 20:01:12",
-    "updated_at": "2026-12-07 20:01:12"
   },
   {
     "episode_key": "a3d81b45b5951580",
