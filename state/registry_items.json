@@ -1,5 +1,15 @@
 [
   {
+    "episode_key": "e8e3328b283ae719",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "Fastest Animals on Earth: Human to Bald Eagle (75 MPH)",
+    "animals_json": "[\"grizzly_bear\", \"gray_wolf\", \"red_kangaroo\", \"african_lion\", \"hummingbird\", \"cheetah\", \"bald_eagle\"]",
+    "status": "planned",
+    "created_at": "2026-12-11 18:01:07",
+    "updated_at": "2026-12-11 18:01:07"
+  },
+  {
     "episode_key": "b7d9c0eda0c1797c",
     "format": "short",
     "pillar": "animal_beats",
