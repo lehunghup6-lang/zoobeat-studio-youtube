@@ -1,5 +1,25 @@
 [
   {
+    "episode_key": "1ac66cbea4c56526",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "Secret Animal Powers Ranked: D-Tier to S-Tier!",
+    "animals_json": "[\"orca\", \"house_sparrow\", \"great_egret\", \"gopher_snake\", \"painted_turtle\", \"ring_tailed_lemur\", \"northern_cardinal\", \"great_horned_owl\", \"great_blue_heron\", \"poison_dart_frog\"]",
+    "status": "planned",
+    "created_at": "2026-12-12 18:03:38",
+    "updated_at": "2026-12-12 18:03:38"
+  },
+  {
+    "episode_key": "4e8c7ac2694217fc",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "99% Fail Act 3! 10 Real Animal Sounds",
+    "animals_json": "[\"narwhal\", \"koala\", \"american_alligator\", \"hippopotamus\", \"komodo_dragon\", \"lynx\", \"arctic_fox\", \"jaguar\", \"honey_badger\", \"canada_goose\"]",
+    "status": "planned",
+    "created_at": "2026-12-12 18:00:54",
+    "updated_at": "2026-12-12 18:00:54"
+  },
+  {
     "episode_key": "39874318c578c191",
     "format": "short",
     "pillar": "animal_beats",
