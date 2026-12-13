@@ -29,7 +29,9 @@
     "pexels:34450875",
     "pexels:34450881",
     "pexels:34457348",
-    "pexels:6025517"
+    "pexels:6025517",
+    "pexels:34450880",
+    "pexels:17488533"
   ],
   "domestic_cat": [
     "pexels:14458880",
@@ -446,10 +448,13 @@
   "kookaburra": [
     "pexels:33191829",
     "pexels:40581227",
-    "pexels:2461326"
+    "pexels:2461326",
+    "pexels:32518643",
+    "pexels:40581232"
   ],
   "secretarybird": [
     "pexels:20607698",
+    "wm:09976ca88c",
     "wm:c5376f0798"
   ],
   "harbor_seal": [
@@ -570,7 +575,9 @@
   "green_iguana": [
     "pexels:36543012",
     "pexels:36543010",
-    "pexels:27588723"
+    "pexels:27588723",
+    "pexels:33876012",
+    "pexels:36543009"
   ],
   "caracal": [
     "pexels:35114937",
@@ -579,5 +586,8 @@
   "green_anole": [
     "pexels:34918005",
     "pexels:34649798"
+  ],
+  "american_bullfrog": [
+    "wm:56941b6798"
   ]
 }
