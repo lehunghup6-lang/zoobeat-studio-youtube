@@ -342,8 +342,8 @@
   ],
   "walrus": [
     "pexels:18764418",
-    "wm:9007019522",
-    "wm:182e33c6e2"
+    "wm:182e33c6e2",
+    "wm:9007019522"
   ],
   "spotted_hyena": [
     "pexels:36514473",
@@ -559,7 +559,9 @@
   "mallard": [
     "pexels:14339783",
     "wm:3c7fa6cfdc",
-    "wm:5ca1ef44b5"
+    "wm:5ca1ef44b5",
+    "wm:d4abd6f4b4",
+    "wm:c85f7641ee"
   ],
   "pond_slider": [
     "pexels:31636507",
@@ -573,5 +575,9 @@
   "caracal": [
     "pexels:35114937",
     "wm:c02a996b4b"
+  ],
+  "green_anole": [
+    "pexels:34918005",
+    "pexels:34649798"
   ]
 }
