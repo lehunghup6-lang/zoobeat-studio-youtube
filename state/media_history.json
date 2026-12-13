@@ -25,7 +25,8 @@
     "pexels:4332086",
     "pexels:4332085",
     "pexels:6959432",
-    "pexels:8906187"
+    "pexels:8906187",
+    "pexels:4520422"
   ],
   "great_horned_owl": [
     "pexels:10906676",
@@ -95,7 +96,8 @@
     "pexels:17051906",
     "pexels:14146693",
     "pexels:29054057",
-    "pexels:6959432"
+    "pexels:6959432",
+    "pexels:13841191"
   ],
   "red_panda": [
     "pexels:19477927",
@@ -186,7 +188,8 @@
   ],
   "siberian_husky": [
     "pexels:27927333",
-    "pexels:27915994"
+    "pexels:27915994",
+    "pexels:39086744"
   ],
   "tree_frog": [
     "pexels:34818389",
@@ -247,7 +250,8 @@
     "pexels:32027757",
     "pexels:26631712",
     "pexels:17480134",
-    "pexels:37775856"
+    "pexels:37775856",
+    "pexels:26631711"
   ],
   "bald_eagle": [
     "pexels:15548687",
@@ -324,9 +328,9 @@
   "scarlet_macaw": [
     "pexels:12715038",
     "pexels:12715010",
-    "pexels:11300225",
     "pexels:32198221",
-    "wm:57e2390a0e"
+    "wm:57e2390a0e",
+    "pexels:11300225"
   ],
   "fennec_fox": [
     "pexels:3012470",
@@ -344,7 +348,8 @@
     "pexels:15948518",
     "pexels:34680307",
     "pexels:16549228",
-    "pexels:38455043"
+    "pexels:38455043",
+    "pexels:38989363"
   ],
   "walrus": [
     "pexels:18764418",
@@ -454,7 +459,8 @@
     "pexels:40581227",
     "pexels:2461326",
     "pexels:32518643",
-    "pexels:40581232"
+    "pexels:40581232",
+    "pexels:37400797"
   ],
   "secretarybird": [
     "pexels:20607698",
@@ -581,7 +587,8 @@
     "pexels:36543010",
     "pexels:27588723",
     "pexels:33876012",
-    "pexels:36543009"
+    "pexels:36543009",
+    "pexels:36016852"
   ],
   "caracal": [
     "pexels:35114937",
@@ -593,5 +600,32 @@
   ],
   "american_bullfrog": [
     "wm:56941b6798"
+  ],
+  "american_green_tree_frog": [
+    "pexels:30038996"
+  ],
+  "spring_peeper": [
+    "wm:8e0faa2c6e"
+  ],
+  "gray_treefrog": [
+    "pexels:38453751"
+  ],
+  "fire_salamander": [
+    "pexels:34784580"
+  ],
+  "eastern_newt": [
+    "pexels:34122262"
+  ],
+  "pacific_chorus_frog": [
+    "pexels:30038996"
+  ],
+  "northern_leopard_frog": [
+    "pexels:32880082"
+  ],
+  "wood_frog": [
+    "pexels:854974"
+  ],
+  "european_toad": [
+    "wm:97643d94c2"
   ]
 }
