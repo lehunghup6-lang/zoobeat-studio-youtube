@@ -1,440 +1,558 @@
 {
-  "updated_at": "2026-12-06T04:02:25Z",
-  "watchlist_size": 36,
-  "watchlist_outliers_detected": 109,
-  "global_unknown_breakouts": 10,
+  "updated_at": "2026-12-13T04:01:03Z",
+  "watchlist_size": 41,
+  "watchlist_outliers_detected": 110,
+  "global_unknown_breakouts": 7,
   "newly_promoted_channels": [
     {
-      "channel_id": "UC1NFsEXn4RrupAUH1h-m_vg",
-      "name": "LivingZoo",
+      "channel_id": "UCTE2JbMf1oXrokaxe861UTg",
+      "name": "WildWhy",
       "pillar_hint": "animal_beats",
       "format_focus": "long",
-      "seed_outlier_title": "The Only Maggot That Feasts On The Living Has Arrived",
+      "seed_outlier_title": "7 Animals That Adopt Babies That Aren't Their Own",
       "discovered_via": "global_search",
-      "discovered_at": "2026-12-06",
-      "last_breakout_at": "2026-12-06"
+      "discovered_at": "2026-12-13",
+      "last_breakout_at": "2026-12-13"
     },
     {
-      "channel_id": "UCKZX25a5OB4w7K4PEFOI3fA",
-      "name": "Fauna Sticks",
+      "channel_id": "UCf-ZwXBdd1oSFWe6oRjLNhg",
+      "name": "DEEPZO",
       "pillar_hint": "animal_beats",
       "format_focus": "long",
-      "seed_outlier_title": "Why Do Some Animals Look Calm While Being Eaten Alive?",
+      "seed_outlier_title": "Why Sperm Whales Become Monsters the Deeper They Dive",
       "discovered_via": "global_search",
-      "discovered_at": "2026-12-06",
-      "last_breakout_at": "2026-12-06"
+      "discovered_at": "2026-12-13",
+      "last_breakout_at": "2026-12-13"
     },
     {
-      "channel_id": "UCVeWpxlBzfasIIH9OfjAIeg",
-      "name": "PlanetMystify",
+      "channel_id": "UC8-dchrUcRJmngdiFFRakdA",
+      "name": "Leo Finds Out",
       "pillar_hint": "animal_beats",
       "format_focus": "long",
-      "seed_outlier_title": "20 Smartest Animal in the World",
+      "seed_outlier_title": "What If You Were Raised by Sharks?",
       "discovered_via": "global_search",
-      "discovered_at": "2026-12-06",
-      "last_breakout_at": "2026-12-06"
+      "discovered_at": "2026-12-13",
+      "last_breakout_at": "2026-12-13"
     },
     {
-      "channel_id": "UCuGF6yBQ0m9htIx6fWm0t0Q",
-      "name": "UntamedFacts",
-      "pillar_hint": "animal_beats",
-      "format_focus": "shorts",
-      "seed_outlier_title": "Skinwalkers Disguised As Animals Part 8 #shorts #skinwalker",
-      "discovered_via": "global_search",
-      "discovered_at": "2026-12-06",
-      "last_breakout_at": "2026-12-06"
-    },
-    {
-      "channel_id": "UC6Rv21-QX2vfSFXSVeOhPEA",
-      "name": "Apefully",
+      "channel_id": "UCn-zfg7zWB0_3x8vPPooZXw",
+      "name": "What IF Lab",
       "pillar_hint": "animal_beats",
       "format_focus": "long",
-      "seed_outlier_title": "Why Evolution Changed Human Hair From Curly To Straight (It Was Never About The Cold).",
+      "seed_outlier_title": "What IF We Were All Born With a Pet Dragon? (Part 2)",
       "discovered_via": "global_search",
-      "discovered_at": "2026-12-06",
-      "last_breakout_at": "2026-12-06"
+      "discovered_at": "2026-12-13",
+      "last_breakout_at": "2026-12-13"
+    },
+    {
+      "channel_id": "UCAx7yvxYSzklMFbzAeriHaQ",
+      "name": "LetsGoSwimmin'",
+      "pillar_hint": "animal_beats",
+      "format_focus": "long",
+      "seed_outlier_title": "False Killer Whales are Terrifying... Here's Why",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-13",
+      "last_breakout_at": "2026-12-13"
     }
   ],
-  "pre_youtube_leads_harvested": 43,
+  "pre_youtube_leads_harvested": 42,
   "top_live_outliers": [
     {
-      "video_id": "O_QGRVLdwuY",
-      "title": "10 Animals With the WORST Parents (#1 Is the Cutest Animal Alive)",
-      "views": 1698276,
-      "published": "2026-11-23T08:34:12+00:00",
-      "age_days": 12.8,
-      "channel_id": "UCVlzKii77y9Annt_j7wRn6A",
-      "channel_name": "TommyFacts",
+      "video_id": "9LvYpaHF9U4",
+      "title": "What If You Had Every Animal's Best Superpower?",
+      "views": 998560,
+      "published": "2026-11-24T20:30:02+00:00",
+      "age_days": 18.3,
+      "channel_id": "UC_vHyFfTGr0PRDz8o76rTCA",
+      "channel_name": "IF Animations",
       "pillar_hint": "animal_beats",
       "format_focus": "long",
-      "channel_median_views": 8934,
-      "outlier_ratio": 190.09,
-      "breakout_score": 498.4,
+      "channel_median_views": 7137,
+      "outlier_ratio": 139.91,
+      "breakout_score": 479.95,
       "newly_discovered_channel": true
     },
     {
-      "video_id": "CaB1wY8wXj0",
-      "title": "Why Do Some Animals Look Calm While Being Eaten Alive?",
-      "views": 406977,
-      "published": "2026-12-01T00:00:20+00:00",
-      "age_days": 5.2,
-      "channel_id": "UCKZX25a5OB4w7K4PEFOI3fA",
-      "channel_name": "Fauna Sticks",
+      "video_id": "LWzz87r-vUo",
+      "title": "Why Sperm Whales Become Monsters the Deeper They Dive",
+      "views": 442555,
+      "published": "2026-11-29T13:17:11+00:00",
+      "age_days": 13.6,
+      "channel_id": "UCf-ZwXBdd1oSFWe6oRjLNhg",
+      "channel_name": "DEEPZO",
       "pillar_hint": "animal_beats",
       "format_focus": "long",
-      "channel_median_views": 4290,
-      "outlier_ratio": 94.87,
-      "breakout_score": 448.77,
+      "channel_median_views": 2458,
+      "outlier_ratio": 180.05,
+      "breakout_score": 451.68,
       "newly_discovered_channel": true
     },
     {
-      "video_id": "0PXjMlB94ek",
-      "title": "20 Smartest Animal in the World",
-      "views": 153772,
-      "published": "2026-11-15T00:03:48+00:00",
-      "age_days": 21.2,
-      "channel_id": "UCVeWpxlBzfasIIH9OfjAIeg",
-      "channel_name": "PlanetMystify",
+      "video_id": "KzE7LZ0qEio",
+      "title": "False Killer Whales are Terrifying... Here's Why",
+      "views": 1554060,
+      "published": "2026-11-09T20:09:52+00:00",
+      "age_days": 33.3,
+      "channel_id": "UCAx7yvxYSzklMFbzAeriHaQ",
+      "channel_name": "LetsGoSwimmin'",
       "pillar_hint": "animal_beats",
       "format_focus": "long",
-      "channel_median_views": 1500,
-      "outlier_ratio": 102.51,
-      "breakout_score": 414.95,
+      "channel_median_views": 55906,
+      "outlier_ratio": 27.8,
+      "breakout_score": 172.12,
       "newly_discovered_channel": true
     },
     {
-      "video_id": "vrTpPwN-1jY",
-      "title": "10 Animals That Destroy Themselves to Survive 😳",
-      "views": 223998,
-      "published": "2026-11-23T21:30:18+00:00",
-      "age_days": 12.3,
+      "video_id": "zY7-SIFkJE4",
+      "title": "7 Animals That Adopt Babies That Aren't Their Own",
+      "views": 277532,
+      "published": "2026-12-05T21:30:38+00:00",
+      "age_days": 7.3,
       "channel_id": "UCTE2JbMf1oXrokaxe861UTg",
       "channel_name": "WildWhy",
       "pillar_hint": "animal_beats",
       "format_focus": "long",
-      "channel_median_views": 7735,
-      "outlier_ratio": 28.96,
-      "breakout_score": 154.94,
+      "channel_median_views": 9345,
+      "outlier_ratio": 29.7,
+      "breakout_score": 161.67,
       "newly_discovered_channel": true
     },
     {
-      "video_id": "-WcUUBZBWoc",
-      "title": "10 Prehistoric Animals That Looked CUTE but Could Kill You (#1 Was Smaller Than a Cat)",
-      "views": 48208,
-      "published": "2026-11-30T00:51:15+00:00",
-      "age_days": 6.1,
-      "channel_id": "UC--LHNLPLFWyjETVapmHmoQ",
-      "channel_name": "Unreal Beasts",
+      "video_id": "uykMlZqIRBA",
+      "title": "What IF We Were All Born With a Pet Dragon? (Part 2)",
+      "views": 147426,
+      "published": "2026-11-22T23:55:17+00:00",
+      "age_days": 20.2,
+      "channel_id": "UCn-zfg7zWB0_3x8vPPooZXw",
+      "channel_name": "What IF Lab",
       "pillar_hint": "animal_beats",
       "format_focus": "long",
-      "channel_median_views": 1681,
-      "outlier_ratio": 28.67,
-      "breakout_score": 134.27,
+      "channel_median_views": 14802,
+      "outlier_ratio": 9.96,
+      "breakout_score": 51.48,
       "newly_discovered_channel": true
     },
     {
-      "video_id": "zIxUchLsqK8",
-      "title": "How Babies Cry In Movies",
-      "views": 1317346,
-      "published": "2026-12-01T20:13:25+00:00",
-      "age_days": 4.3,
-      "channel_id": "UCyn9toO7-FVLVLCj7ZramLQ",
-      "channel_name": "",
+      "video_id": "pctkrnxlO78",
+      "title": "What If You Were Raised by Sharks?",
+      "views": 429684,
+      "published": "2026-12-06T18:49:15+00:00",
+      "age_days": 6.4,
+      "channel_id": "UC8-dchrUcRJmngdiFFRakdA",
+      "channel_name": "Leo Finds Out",
       "pillar_hint": "animal_beats",
-      "format_focus": "shorts",
-      "channel_median_views": 145031,
-      "outlier_ratio": 9.08,
-      "breakout_score": 55.57,
+      "format_focus": "long",
+      "channel_median_views": 74753,
+      "outlier_ratio": 5.75,
+      "breakout_score": 32.39,
       "newly_discovered_channel": true
     },
     {
       "video_id": "26WCfEM1FnU",
       "title": "Scary Prehistoric Animal Sounds Tier List",
-      "views": 1249429,
+      "views": 1353723,
       "published": "2026-10-31T17:16:46+00:00",
-      "age_days": 35.4,
+      "age_days": 42.4,
       "channel_id": "UCc9YtMO8jgHWqa2fnFYUw7Q",
       "channel_name": "Simply Curious",
       "pillar_hint": "mega_mix",
       "format_focus": "long",
-      "channel_median_views": 13936,
-      "outlier_ratio": 89.65,
-      "breakout_score": 487.74
+      "channel_median_views": 15560,
+      "outlier_ratio": 87.0,
+      "breakout_score": 490.52
     },
     {
       "video_id": "xkW3lhCWOPE",
       "title": "Why Do Some Animals Look Calm While Being Eaten Alive?",
-      "views": 945909,
+      "views": 955930,
       "published": "2026-11-26T19:08:42+00:00",
-      "age_days": 9.4,
+      "age_days": 16.4,
       "channel_id": "UCw50uhS7NdIrTz4Ob70M-vQ",
       "channel_name": "Wildvious",
       "pillar_hint": "animal_beats",
       "format_focus": "long",
       "channel_median_views": 1500,
-      "outlier_ratio": 630.61,
-      "breakout_score": 478.07
+      "outlier_ratio": 637.29,
+      "breakout_score": 478.43
     },
     {
-      "video_id": "Mj4zxwZSPJA",
-      "title": "Why Hyenas Back Away From an Oryx Standing Its Ground #wildlifeshorts",
-      "views": 387417,
-      "published": "2026-11-28T14:00:38+00:00",
-      "age_days": 7.6,
-      "channel_id": "UCtMoAuLDWFP5a7P4HEENzjw",
-      "channel_name": "PreyClash",
-      "pillar_hint": "showdown",
-      "format_focus": "shorts",
-      "channel_median_views": 2898,
-      "outlier_ratio": 133.68,
-      "breakout_score": 447.05
-    },
-    {
-      "video_id": "RyQwgNuXwQk",
-      "title": "A Lioness Pulls Alongside an Impala at Full Speed #lioness #wildlife",
-      "views": 356441,
-      "published": "2026-12-02T02:00:12+00:00",
-      "age_days": 4.1,
-      "channel_id": "UCtMoAuLDWFP5a7P4HEENzjw",
-      "channel_name": "PreyClash",
-      "pillar_hint": "showdown",
-      "format_focus": "shorts",
-      "channel_median_views": 2898,
-      "outlier_ratio": 123.0,
-      "breakout_score": 444.16
-    },
-    {
-      "video_id": "GHeN75omIGg",
-      "title": "Animal Speed Comparison 🐆 | Fastest Animals in the World",
-      "views": 304198,
-      "published": "2026-10-27T13:30:19+00:00",
-      "age_days": 39.6,
-      "channel_id": "UCVFeSZvalASZIwErDbBsYpg",
-      "channel_name": "True Data Sphere",
-      "pillar_hint": "mega_mix",
+      "video_id": "0PXjMlB94ek",
+      "title": "20 Smartest Animal in the World",
+      "views": 162063,
+      "published": "2026-11-15T00:03:48+00:00",
+      "age_days": 28.2,
+      "channel_id": "UCVeWpxlBzfasIIH9OfjAIeg",
+      "channel_name": "PlanetMystify",
+      "pillar_hint": "animal_beats",
       "format_focus": "long",
-      "channel_median_views": 2558,
-      "outlier_ratio": 118.92,
-      "breakout_score": 438.65
+      "channel_median_views": 1622,
+      "outlier_ratio": 99.92,
+      "breakout_score": 416.77
     },
     {
       "video_id": "wfGo-1kM9OQ",
       "title": "Why Do We Have 3 Or 4 Holes?",
-      "views": 2375450,
+      "views": 2525530,
       "published": "2026-11-13T18:32:06+00:00",
-      "age_days": 22.4,
+      "age_days": 29.4,
       "channel_id": "UCeiYXex_fwgYDonaTcSIk6w",
       "channel_name": "MinuteEarth",
       "pillar_hint": "animal_beats",
       "format_focus": "long",
-      "channel_median_views": 42800,
-      "outlier_ratio": 55.5,
-      "breakout_score": 353.85
+      "channel_median_views": 44705,
+      "outlier_ratio": 56.49,
+      "breakout_score": 361.67
     },
     {
-      "video_id": "aBZBi6a_1nI",
-      "title": "Ranking What Sound Does A Dinosaur Make 🦖 (Part 2)",
-      "views": 1138519,
-      "published": "2026-11-19T10:30:35+00:00",
-      "age_days": 16.7,
+      "video_id": "cs9SmVP6_yA",
+      "title": "20 Largest Animals in the World",
+      "views": 111846,
+      "published": "2026-11-12T14:05:35+00:00",
+      "age_days": 30.6,
+      "channel_id": "UCVeWpxlBzfasIIH9OfjAIeg",
+      "channel_name": "PlanetMystify",
+      "pillar_hint": "animal_beats",
+      "format_focus": "long",
+      "channel_median_views": 1622,
+      "outlier_ratio": 68.96,
+      "breakout_score": 348.15
+    },
+    {
+      "video_id": "Ubvv36tryQI",
+      "title": "Ranking The Most Insane Animal Voices 😭",
+      "views": 12909841,
+      "published": "2026-11-15T22:58:56+00:00",
+      "age_days": 27.2,
+      "channel_id": "UCKUuRVDIuTE6t043yGOYqWg",
+      "channel_name": "Rank Eagle",
+      "pillar_hint": "sound_quiz",
+      "format_focus": "shorts",
+      "channel_median_views": 294671,
+      "outlier_ratio": 43.81,
+      "breakout_score": 311.53
+    },
+    {
+      "video_id": "rXba_rlNCjo",
+      "title": "Why Green Mammals Don’t Exist",
+      "views": 1647187,
+      "published": "2026-11-30T19:14:05+00:00",
+      "age_days": 12.4,
+      "channel_id": "UCeiYXex_fwgYDonaTcSIk6w",
+      "channel_name": "MinuteEarth",
+      "pillar_hint": "animal_beats",
+      "format_focus": "long",
+      "channel_median_views": 44705,
+      "outlier_ratio": 36.85,
+      "breakout_score": 229.09
+    },
+    {
+      "video_id": "6ZegB9An3mY",
+      "title": "Hollywood’s Real Giants – How Tall Are They Really?",
+      "views": 1213458,
+      "published": "2026-11-14T16:30:09+00:00",
+      "age_days": 28.5,
+      "channel_id": "UC6x7Z0GtWqvSs7k-ItP1ZJQ",
+      "channel_name": "Pure Data Comparison",
+      "pillar_hint": "mega_mix",
+      "format_focus": "long",
+      "channel_median_views": 33800,
+      "outlier_ratio": 35.9,
+      "breakout_score": 218.42
+    },
+    {
+      "video_id": "6ayH5PdUdu0",
+      "title": "Ranking The Funniest Animal Voiceovers 🐾 (Part 1)",
+      "views": 1050937,
+      "published": "2026-11-28T08:30:17+00:00",
+      "age_days": 14.8,
       "channel_id": "UCkLPlj3YDH-Dsd7I7_xyIeQ",
       "channel_name": "The Prince Ranks",
       "pillar_hint": "sound_quiz",
       "format_focus": "shorts",
-      "channel_median_views": 35473,
-      "outlier_ratio": 32.1,
-      "breakout_score": 194.41
-    },
-    {
-      "video_id": "-xg4ZQHDZ6w",
-      "title": "Animals That Became Best Friends With Their Predator",
-      "views": 805625,
-      "published": "2026-11-30T22:10:21+00:00",
-      "age_days": 5.2,
-      "channel_id": "UCZDaYGD_N2fXt5mmkIvbPYA",
-      "channel_name": "TheRandomKnowledge",
-      "pillar_hint": "animal_beats",
-      "format_focus": "shorts",
-      "channel_median_views": 25230,
-      "outlier_ratio": 31.93,
-      "breakout_score": 188.58
-    },
-    {
-      "video_id": "tlSQ8_cv424",
-      "title": "This Eagle Tried to Hatch a Rock #animals #animalintelligence",
-      "views": 802113,
-      "published": "2026-11-29T22:10:00+00:00",
-      "age_days": 6.2,
-      "channel_id": "UCZDaYGD_N2fXt5mmkIvbPYA",
-      "channel_name": "TheRandomKnowledge",
-      "pillar_hint": "animal_beats",
-      "format_focus": "shorts",
-      "channel_median_views": 25230,
-      "outlier_ratio": 31.79,
-      "breakout_score": 187.7
+      "channel_median_views": 30444,
+      "outlier_ratio": 34.52,
+      "breakout_score": 207.86
     },
     {
       "video_id": "iEm-VpCAufI",
       "title": "400 Hours Inside a Trash Can: Where Do Gnats Actually Come From?",
-      "views": 1516278,
+      "views": 1684410,
       "published": "2026-11-14T09:00:00+00:00",
-      "age_days": 21.8,
+      "age_days": 28.8,
       "channel_id": "UC41l_Utsx2TEx3LbWFhtO0w",
       "channel_name": "Fishy Science",
       "pillar_hint": "animal_beats",
       "format_focus": "long",
-      "channel_median_views": 54221,
-      "outlier_ratio": 27.96,
-      "breakout_score": 172.81
+      "channel_median_views": 57949,
+      "outlier_ratio": 29.07,
+      "breakout_score": 181.0
     }
   ],
   "sample_pre_youtube_leads": [
     {
-      "source": "Wikipedia_DYK",
+      "source": "LiveScience",
       "pillar_hint": "animal_beats",
-      "title": "That AKB48 member Momoka Itō (pictured) is also a Japanese traditional storytelling apprentice under the stage name Kokoko Harukaze II?",
-      "summary": "AKB48 member Momoka Itō (pictured) is also a Japanese traditional storytelling apprentice under the stage name Kokoko Harukaze II?"
+      "title": "Physicists just sent a message through a brick wall using only gravity and a 1950s elevator",
+      "summary": "Gravity can't be blocked by walls, metal or anything else. Physicists in Australia used that fact, an elevator counterweight and a decades-old gravity sensor to send the word \"gravity\" through a wall."
     },
     {
-      "source": "Wikipedia_DYK",
+      "source": "LiveScience",
       "pillar_hint": "animal_beats",
-      "title": "That The Warrior premiered at the Metropolitan Opera after being rejected by CBS Radio because their conductor disliked the music during rehearsals?",
-      "summary": "The Warrior premiered at the Metropolitan Opera after being rejected by CBS Radio because their conductor disliked the music during rehearsals?"
+      "title": "Bionic eyes inspired by carp could help robots see with 4 times the pixel density of an iPhone 18 Pro",
+      "summary": "The robotic peepers inspired by carp eyes boast a 160-degree field of view and can \"see\" some wavelengths of UV and infrared light."
     },
     {
-      "source": "Wikipedia_DYK",
+      "source": "LiveScience",
       "pillar_hint": "animal_beats",
-      "title": "That Hilda Hellaby calmed down communist-inspired rioters in the soup kitchen that she ran for Chinese immigrants to Canada?",
-      "summary": "Hilda Hellaby calmed down communist-inspired rioters in the soup kitchen that she ran for Chinese immigrants to Canada?"
+      "title": "Winter solstice 2026: When does winter begin in the Northern Hemisphere?",
+      "summary": "The winter solstice on Dec. 21 brings the shortest day of 2026, and the southernmost sunrise and sunset of the year."
     },
     {
-      "source": "Wikipedia_DYK",
+      "source": "LiveScience",
       "pillar_hint": "animal_beats",
-      "title": "That Kiza Deen played a mother, sister, father and brother in the same play?",
-      "summary": "Kiza Deen played a mother, sister, father and brother in the same play?"
+      "title": "What happened to Nefertiti?",
+      "summary": "The famous ancient Egyptian queen's life after her husband’s death is largely unknown"
     },
     {
-      "source": "Wikipedia_DYK",
+      "source": "LiveScience",
       "pillar_hint": "animal_beats",
-      "title": "That a newly discovered Scottish film by Graham Moffat might be the first feature-length film with sound?",
-      "summary": "a newly discovered Scottish film by Graham Moffat might be the first feature-length film with sound?"
+      "title": "Largest-ever search for alien life ends on hopeful note: 'There's no reason to stop.'",
+      "summary": "Astronomers searched 2 trillion stars in thousands of galaxies for signs of alien intelligence in the largest-ever SETI survey of its kind. Despite a null result, the survey left researchers hopeful."
     },
     {
-      "source": "Wikipedia_DYK",
+      "source": "LiveScience",
       "pillar_hint": "animal_beats",
-      "title": "That Shishiro Botan set a Guinness World Record with 33,138 Cup Noodles spelling out her name?",
-      "summary": "Shishiro Botan set a Guinness World Record with 33,138 Cup Noodles spelling out her name?"
-    },
-    {
-      "source": "Wikipedia_DYK",
-      "pillar_hint": "animal_beats",
-      "title": "That Phoebe Bridgers wore skeleton \"pajamas\" for months during her tour for her album Punisher ?",
-      "summary": "Phoebe Bridgers wore skeleton \"pajamas\" for months during her tour for her album Punisher ?"
+      "title": "China's oldest complete iron armor discovered near Terracotta Army — and it was in a lavish burial near the emperor's tomb",
+      "summary": "Archaeologists have uncovered what is likely China's oldest complete suit of iron armor, raising questions about how the first emperor's real soldiers were equipped for battle."
     },
     {
       "source": "Smithsonian_SmartNews",
       "pillar_hint": "sound_quiz",
-      "title": "While Excavating the Site of a Future Wind Farm, Archaeologists in Germany Unearthed a Bronze Age Skeleton With an Arrowhead Embedded in His Ribs",
-      "summary": "The remains of a possible murder mystery were among several unusual discoveries at the excavation site in central Germany, including a rare \"antenna sword\" that may have belonged to a warrior and elaborate jewelry"
+      "title": "Neil the Seal Has Caused So Much Chaos in Tasmania That the Australian State Just Released a 27-Page Management Plan",
+      "summary": "The government put the system in place to protect both the pinniped and the public"
     },
     {
       "source": "Smithsonian_SmartNews",
       "pillar_hint": "sound_quiz",
-      "title": "A Nine-Word Telegram Reporting the Pearl Harbor Attack Has Been Discovered, 85 Years After the 'Date Which Will Live in Infamy'",
-      "summary": "Ahead of the attack's 85th anniversary, the National Archives has recovered the historic message, which arrived in Washington, D.C. on the afternoon of December 7, 1941"
+      "title": "Punch, the Lonely Monkey Who Clung to His Stuffed Animal Toy After Being Abandoned by His Mother, Has Died in Japan",
+      "summary": "Veterinarians are still determining the cause of death. But an examination of the 16-month-old Japanese macaque's feces earlier this week revealed he was suffering from balantidiasis, an intestinal parasitic infection"
     },
     {
       "source": "Smithsonian_SmartNews",
       "pillar_hint": "sound_quiz",
-      "title": "This Ancient City Was Once the Sculpture Capital of the Roman Empire. Archaeologists Excavating Its Ruins Just Discovered a Life-Size Statue of a Mysterious Woman",
-      "summary": "A dig in southwestern Turkey unearthed a marble sculpture that may depict a prominent aristocrat who lived in Perge during the second century C.E."
+      "title": "The Records of the World Went Digital. But in the Age of Cyberattacks and Deepfakes, One Camera Company Is Manifesting a Microfilm Revival",
+      "summary": "Kodak announced the relaunch of its microfilm line, which it discontinued just three years ago. It boasts a 500-year lifespan at a time when digital records appear increasingly vulnerable"
     },
     {
       "source": "Smithsonian_SmartNews",
       "pillar_hint": "sound_quiz",
-      "title": "The World's Largest Wildlife Bridge Opens Near Los Angeles. It Should Help Pumas Bounce Back From the Brink of Local Extinction",
-      "summary": "The Wallis Annenberg Wildlife Crossing is a nearly 13-acre bridge that will help animals travel across a deadly eight-lane stretch of Highway 101 around 33 miles from downtown L.A."
+      "title": "These Strange Twin Cyclones Were Spinning in Opposite Directions Next to Each Other on Either Side of the Equator",
+      "summary": "Scientists have never seen a cyclone—also called a hurricane or typhoon, depending on location—cross the Equator. But two of these swirling tropical storms, named Bertrand and Kaani, got awfully close to Earth's midline in the Indian Ocean"
     },
     {
       "source": "Smithsonian_SmartNews",
       "pillar_hint": "sound_quiz",
-      "title": "Forget Snowmen and Reindeer. These Surreal Victorian Christmas Cards Featured Killer Frogs, Dead Robins and Roasted Rats",
-      "summary": "A set of reprinted 19th-century card designs shows that in Victorian England, seasons greetings could be gruesome, macabre and violent, a far cry from the festive warmth associated with the holidays today"
+      "title": "Rumors of Tunnels Under Hagia Sophia Circulated for Centuries. Archaeologists Are Uncovering a Sprawling Subterranean Network",
+      "summary": "The Byzantine landmark in Turkey dates back 1,500 years, but some of the newly excavated passages may be older. Workers have so far removed debris from six chambers and nine tunnels"
+    },
+    {
+      "source": "Smithsonian_SmartNews",
+      "pillar_hint": "sound_quiz",
+      "title": "This Squid's Brain Goes Through an Explosive Growth Spurt After Hatching. How? Most New Nerve Cells Come From a Different Organ",
+      "summary": "Scientists have long wondered how baby cephalopods' brains balloon so much so quickly. Now, a team has found that in at least one squid species, new neurons form in an organ tucked behind the creatures' eyes, then travel to the brain"
     }
   ],
-  "v4_ideas_inserted": 19,
-  "skipped_duplicates": 1,
+  "v4_ideas_inserted": 16,
+  "skipped_duplicates": 4,
   "new_v4_ideas": [
     {
       "version": 4,
       "source": "weekly_outlier_radar_v2",
-      "episode_key": "acba5ef62e0c1f75",
+      "episode_key": "8be270593f5fe19d",
       "format": "short",
       "pillar": "animal_beats",
       "animal_ids": [
+        "harbor_seal"
+      ],
+      "animal_names": [
+        "Harbor Seal"
+      ],
+      "draft_title": "Why You Should Never Mess With This Smiling Seal #Shorts",
+      "polished_title": "Why You Should Never Mess With This Smiling Seal #Shorts",
+      "shock_hook": "PURE CHAOS!",
+      "cover_sub_bait": "THE BEACH BULLY!",
+      "story_premise": "Famous wild seals cause so much city traffic and street chaos that governments had to print massive rulebooks just to keep humans safe from them. Their cute whiskers hide an absolute beach menace that loves crashing human property.",
+      "inspired_by": "Smithsonian_SmartNews: Neil the Seal Has Caused So Much Chaos in Tasmania That t",
+      "remix_axis": "you_what_if",
+      "filter_score": 5,
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
+    },
+    {
+      "version": 4,
+      "source": "weekly_outlier_radar_v2",
+      "episode_key": "af6b8ff4b70ee374",
+      "format": "short",
+      "pillar": "animal_beats",
+      "animal_ids": [
+        "green_sea_turtle"
+      ],
+      "animal_names": [
+        "Green Sea Turtle"
+      ],
+      "draft_title": "Why Green Sea Turtles Can See Stuff You Absolutely Cannot #Shorts",
+      "polished_title": "Why Green Sea Turtles Can See Stuff You Absolutely Cannot #Shorts",
+      "shock_hook": "99% MISS THIS!",
+      "cover_sub_bait": "SECRET X-RAY VISION!",
+      "story_premise": "Nature's toughest swimmers possess incredible bionic-style vision that lets them spot invisible ultraviolet light wavelengths deep underwater. Their eyes operate with crystal-clear precision far beyond what standard human eyes can ever achieve.",
+      "inspired_by": "LiveScience: Bionic eyes inspired by carp could help robots see with 4 times the",
+      "remix_axis": "adjacent_animal",
+      "filter_score": 5,
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
+    },
+    {
+      "version": 4,
+      "source": "weekly_outlier_radar_v2",
+      "episode_key": "78c5ba508d916b96",
+      "format": "short",
+      "pillar": "animal_beats",
+      "animal_ids": [
+        "harbor_seal"
+      ],
+      "animal_names": [
+        "Harbor Seal"
+      ],
+      "draft_title": "Why This Giant Seal Lives Longer Than Most Humans #Shorts",
+      "polished_title": "Why This Giant Seal Lives Longer Than Most Humans #Shorts",
+      "shock_hook": "130 YEARS OLD!",
+      "cover_sub_bait": "RIVER TIME MACHINE!",
+      "story_premise": "Scientists tracking ancient river giants discovered that certain rugged aquatic survivors can live for well over a century in the wild. Their incredible longevity lets them swim through history untouched by modern changes.",
+      "inspired_by": "ScienceDaily_Animals: Scientists discover fish from the 1800s still swimming in ",
+      "remix_axis": "adjacent_animal",
+      "filter_score": 5,
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
+    },
+    {
+      "version": 4,
+      "source": "weekly_outlier_radar_v2",
+      "episode_key": "2ab81a54837526e7",
+      "format": "short",
+      "pillar": "sound_quiz",
+      "animal_ids": [
+        "koala",
+        "red_panda",
         "shoebill"
       ],
       "animal_names": [
+        "Koala",
+        "Red Panda",
         "Shoebill"
       ],
-      "draft_title": "Why The Shoebill Stares At You For Hours #Shorts",
-      "polished_title": "Why The Shoebill Stares At You For Hours #Shorts",
-      "shock_hook": "DON'T BLINK!",
-      "cover_sub_bait": "THE BIRD THAT NEVER MOVES",
-      "story_premise": "The shoebill uses a statue-like hunting strategy to conserve energy while tracking prey in murky water. Its unblinking stare isn't aggression, but a calculated waiting game that makes it the world's most patient hunter.",
-      "inspired_by": "Stream1: Why Do Some Animals Look Calm",
+      "draft_title": "99% Fail Act 3! 3 Insane Animal Voices (Easy to Impossible) #Shorts",
+      "polished_title": "99% Fail Act 3! 3 Insane Animal Voices (Easy to Impossible) #Shorts",
+      "shock_hook": "UNREAL NOISES!",
+      "cover_sub_bait": "WHAT IS THAT SOUND?",
+      "story_premise": "Test your ear against three of the weirdest vocalizing animals on Earth, starting with a deceptively cute mammal and ending with a terrifying prehistoric screech. Most viewers fail the final round instantly because the sound defies all logic.",
+      "inspired_by": "Rank Eagle: Ranking The Most Insane Animal Voices 😭",
+      "remix_axis": "three_act_long",
+      "filter_score": 5,
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
+    },
+    {
+      "version": 4,
+      "source": "weekly_outlier_radar_v2",
+      "episode_key": "bf8200a3a26051c5",
+      "format": "short",
+      "pillar": "hidden_spot",
+      "animal_ids": [
+        "snow_leopard",
+        "chameleon",
+        "arctic_fox"
+      ],
+      "animal_names": [
+        "Snow Leopard",
+        "Veiled Chameleon",
+        "Arctic Fox"
+      ],
+      "draft_title": "Can You Spot These 3 Master Illusionists Before Time Runs Out? #Shorts",
+      "polished_title": "Can You Spot These 3 Master Illusionists Before Time Runs Out? #Shorts",
+      "shock_hook": "WHERE ARE THEY?!",
+      "cover_sub_bait": "INVISIBLE PREDATOR!",
+      "story_premise": "Three elite camouflage experts hide in plain sight across brutal snowy and rocky landscapes where human eyes fail completely. Find all three elusive masters before the final timer hits zero.",
+      "inspired_by": "Animals So Rare / Camouflaged / Clever Almost Nobody Spots Them",
+      "remix_axis": "adjacent_animal",
+      "filter_score": 5,
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
+    },
+    {
+      "version": 4,
+      "source": "weekly_outlier_radar_v2",
+      "episode_key": "8a51bc5a92ea2015",
+      "format": "short",
+      "pillar": "animal_beats",
+      "animal_ids": [
+        "humpback_whale"
+      ],
+      "animal_names": [
+        "Humpback Whale"
+      ],
+      "draft_title": "Why You Should Never Swim Too Close to a Humpback Whale #Shorts",
+      "polished_title": "Why You Should Never Swim Too Close to a Humpback Whale #Shorts",
+      "shock_hook": "99% MISS THIS!",
+      "cover_sub_bait": "OCEAN VACUUM!",
+      "story_premise": "Advanced camera rigs mounted directly onto giant marine leviathans reveal they casually snack at extreme deep-sea depths never before witnessed by science. Their surprisingly versatile hunting style turns the pitch-black ocean into an endless buffet.",
+      "inspired_by": "ScienceDaily_Animals: Shark-mounted cameras reveal the secret lives of the world",
       "remix_axis": "you_what_if",
       "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
     },
     {
       "version": 4,
       "source": "weekly_outlier_radar_v2",
-      "episode_key": "0ba59bc7f010f773",
+      "episode_key": "392867be8e0c9427",
       "format": "short",
       "pillar": "animal_beats",
       "animal_ids": [
-        "honey_badger"
+        "bengal_tiger"
       ],
       "animal_names": [
-        "Honey Badger"
+        "Bengal Tiger"
       ],
-      "draft_title": "The Honey Badger Skin Secret #Shorts",
-      "polished_title": "The Honey Badger Skin Secret #Shorts",
-      "shock_hook": "IMPOSSIBLE SKIN!",
-      "cover_sub_bait": "WHY IT CAN'T BE CAUGHT",
-      "story_premise": "Honey badgers possess loose, thick skin that allows them to turn around inside their own hide to bite attackers. This biological armor makes them nearly impossible to pin down during a fight.",
-      "inspired_by": "Stream2: 10 Animals That Destroy Themselves to Survive",
+      "draft_title": "Hollywood Lied About How Saber-Toothed Predators Actually Ate #Shorts",
+      "polished_title": "Hollywood Lied About How Saber-Toothed Predators Actually Ate #Shorts",
+      "shock_hook": "STEAK KNIFE TEETH!",
+      "cover_sub_bait": "THE REAL BITE!",
+      "story_premise": "New biomechanical experiments reveal that ferocious ancient carnivores used their curved, serrated teeth completely differently than standard daggers. They sliced through tough bone and muscle with the precision of a professional kitchen steak knife.",
+      "inspired_by": "ScienceDaily_Animals: Meat-eating dinosaurs may have eaten very differently than",
       "remix_axis": "myth_contradiction",
       "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
     },
     {
       "version": 4,
       "source": "weekly_outlier_radar_v2",
-      "episode_key": "6d93155286f21fd4",
+      "episode_key": "604413a7284650ce",
       "format": "short",
       "pillar": "animal_beats",
       "animal_ids": [
-        "platypus"
+        "common_garter_snake"
       ],
       "animal_names": [
-        "Platypus"
+        "Common Garter Snake"
       ],
-      "draft_title": "The Platypus Is A Living Glitch #Shorts",
-      "polished_title": "The Platypus Is A Living Glitch #Shorts",
-      "shock_hook": "99% MISS THIS!",
-      "cover_sub_bait": "IT HAS 10 SEX CHROMOSOMES",
-      "story_premise": "The platypus produces venom, lays eggs, and detects electric fields with its bill. It is the only mammal that defies standard evolutionary logic by combining parts from birds, reptiles, and mammals.",
-      "inspired_by": "Stream2: 20 Smartest Animal in the World",
+      "draft_title": "This Mysterious Lost Snake Sat in a Museum for 60 Years #Shorts",
+      "polished_title": "This Mysterious Lost Snake Sat in a Museum for 60 Years #Shorts",
+      "shock_hook": "LOST IN TIME!",
+      "cover_sub_bait": "NEW SPECIES FOUND!",
+      "story_premise": "A dusty museum specimen collected back in 1965 sat completely unnoticed until a sharp-eyed student realized it belonged to an entirely unknown species. This accidental discovery launched a massive modern search through wild habitats.",
+      "inspired_by": "ScienceDaily_Animals: Mysterious snake collected in 1965 turns out to be an enti",
       "remix_axis": "myth_contradiction",
       "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
     },
     {
       "version": 4,
       "source": "weekly_outlier_radar_v2",
-      "episode_key": "1056fca3a6c4cc0e",
+      "episode_key": "3fe827b3fc7be519",
       "format": "short",
       "pillar": "animal_beats",
       "animal_ids": [
@@ -443,212 +561,46 @@
       "animal_names": [
         "Wombat"
       ],
-      "draft_title": "Why Wombat Poop Is A Perfect Cube #Shorts",
-      "polished_title": "Why Wombat Poop Is A Perfect Cube #Shorts",
-      "shock_hook": "WHY THE SQUARE?",
-      "cover_sub_bait": "IT STAYS PUT ON ROCKS",
-      "story_premise": "Wombats use their cube-shaped waste to mark territory on rocks without it rolling away. Their unique intestinal shape creates this geometry, a feat no other animal can replicate.",
-      "inspired_by": "Stream1: Why Do We Have 3 Or 4 Holes?",
-      "remix_axis": "adjacent_animal",
-      "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
-    },
-    {
-      "version": 4,
-      "source": "weekly_outlier_radar_v2",
-      "episode_key": "39874318c578c191",
-      "format": "short",
-      "pillar": "animal_beats",
-      "animal_ids": [
-        "pangolin"
-      ],
-      "animal_names": [
-        "Pangolin"
-      ],
-      "draft_title": "The Pangolin Is Not A Pinecone #Shorts",
-      "polished_title": "The Pangolin Is Not A Pinecone #Shorts",
-      "shock_hook": "IT'S NOT A PLANT!",
-      "cover_sub_bait": "PANGOLIN'S SECRET!",
-      "story_premise": "Pangolins are mammals covered in hard keratin scales that act like a suit of armor against lions. When threatened, they roll into an impenetrable ball that keeps them safe from any predator.",
-      "inspired_by": "Stream2: 10 Animals That Looked CUTE but Could Kill You",
+      "draft_title": "Why Wombats Make Perfect Cube-Shaped Poop #Shorts",
+      "polished_title": "Why Wombats Make Perfect Cube-Shaped Poop #Shorts",
+      "shock_hook": "MATH IN NATURE!",
+      "cover_sub_bait": "SQUARE POOP MYSTERY!",
+      "story_premise": "Unlike every other mammal on planet Earth, wild wombats naturally produce neatly stacked geometric cubes instead of round droppings. Their unique intestinal elasticity acts like a specialized manufacturing mold to stop the poop from rolling away.",
+      "inspired_by": "Why Wombats Make Cube-Shaped Poop",
       "remix_axis": "myth_contradiction",
       "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
     },
     {
       "version": 4,
       "source": "weekly_outlier_radar_v2",
-      "episode_key": "4ce6a52a2861a46c",
-      "format": "short",
-      "pillar": "animal_beats",
-      "animal_ids": [
-        "fennec_fox"
-      ],
-      "animal_names": [
-        "Fennec Fox"
-      ],
-      "draft_title": "Why Fennec Foxes Have Oversized Ears #Shorts",
-      "polished_title": "Why Fennec Foxes Have Oversized Ears #Shorts",
-      "shock_hook": "99% MISS THIS!",
-      "cover_sub_bait": "THE DESERT RADAR",
-      "story_premise": "Fennec fox ears aren't just for cooling; they are sensitive enough to hear insects burrowing deep beneath the desert sand. They use this sonar-like ability to locate a meal without ever seeing it.",
-      "inspired_by": "Stream1: Animal Speed Comparison",
-      "remix_axis": "you_what_if",
-      "filter_score": 4,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
-    },
-    {
-      "version": 4,
-      "source": "weekly_outlier_radar_v2",
-      "episode_key": "f21a489a96d02c2f",
-      "format": "short",
-      "pillar": "animal_beats",
-      "animal_ids": [
-        "koala"
-      ],
-      "animal_names": [
-        "Koala"
-      ],
-      "draft_title": "Hollywood Lied About Koala Sounds #Shorts",
-      "polished_title": "Hollywood Lied About Koala Sounds #Shorts",
-      "shock_hook": "NOT A CUTE SQUEAK!",
-      "cover_sub_bait": "THE SOUND OF A BEAST",
-      "story_premise": "Hollywood uses cute chirps for koalas, but in the wild, they produce a deep, guttural roar. This low-frequency sound is used to dominate territory and sounds more like a lion than a teddy bear.",
-      "inspired_by": "Stream1: Scary Prehistoric Animal Sounds",
-      "remix_axis": "myth_contradiction",
-      "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
-    },
-    {
-      "version": 4,
-      "source": "weekly_outlier_radar_v2",
-      "episode_key": "68aae73aa660f25e",
-      "format": "short",
-      "pillar": "showdown",
-      "animal_ids": [
-        "jaguar",
-        "american_alligator"
-      ],
-      "animal_names": [
-        "Jaguar",
-        "American Alligator"
-      ],
-      "draft_title": "Jaguar vs Alligator: The Ultimate Bite #Shorts",
-      "polished_title": "Jaguar vs Alligator: The Ultimate Bite #Shorts",
-      "shock_hook": "WHO WINS THE BITE?",
-      "cover_sub_bait": "CRUSHING FORCE TEST",
-      "story_premise": "The jaguar is the only cat that hunts by biting through the skull of its prey, including armored reptiles. We compare the bite force of a jaguar against the tough hide of an alligator to see who dominates the swamp.",
-      "inspired_by": "Stream1: A Lioness Pulls Alongside an Impala",
-      "remix_axis": "you_what_if",
-      "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
-    },
-    {
-      "version": 4,
-      "source": "weekly_outlier_radar_v2",
-      "episode_key": "96745f1351dcb858",
-      "format": "short",
-      "pillar": "showdown",
-      "animal_ids": [
-        "gray_wolf",
-        "spotted_hyena"
-      ],
-      "animal_names": [
-        "Gray Wolf",
-        "Spotted Hyena"
-      ],
-      "draft_title": "Wolf Pack vs Hyena Clan: The Real Fight #Shorts",
-      "polished_title": "Wolf Pack vs Hyena Clan: The Real Fight #Shorts",
-      "shock_hook": "REAL FIGHT!!",
-      "cover_sub_bait": "WHO HAS BETTER TEAMWORK?",
-      "story_premise": "Wolves rely on sheer endurance to run down prey, while hyenas use crushing jaw power to break bones. We break down which social hunter would control the ground in a head-to-head clash.",
-      "inspired_by": "Stream1: Why Hyenas Back Away",
-      "remix_axis": "adjacent_animal",
-      "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
-    },
-    {
-      "version": 4,
-      "source": "weekly_outlier_radar_v2",
-      "episode_key": "773722b8dd7dee4f",
+      "episode_key": "c17aa61d5e623c7b",
       "format": "short",
       "pillar": "sound_quiz",
       "animal_ids": [
-        "peacock",
-        "african_lion",
-        "komodo_dragon"
+        "cheetah",
+        "fennec_fox",
+        "red_panda"
       ],
       "animal_names": [
-        "Indian Peacock",
-        "African Lion",
-        "Komodo Dragon"
+        "Cheetah",
+        "Fennec Fox",
+        "Red Panda"
       ],
-      "draft_title": "Guess The Animal Sound: Impossible Edition #Shorts",
-      "polished_title": "Guess The Animal Sound: Impossible Edition #Shorts",
-      "shock_hook": "99% FAIL!",
-      "cover_sub_bait": "SOUND CHALLENGE",
-      "story_premise": "Test your knowledge with three animal sounds that don't match their appearance. Can you identify the high-pitched shriek of a lion or the surprising hiss of a dragon before the reveal?",
-      "inspired_by": "Stream1: Ranking What Sound Does A Dinosaur Make",
-      "remix_axis": "three_act_long",
-      "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
-    },
-    {
-      "version": 4,
-      "source": "weekly_outlier_radar_v2",
-      "episode_key": "a0926300cf6cb004",
-      "format": "short",
-      "pillar": "sound_quiz",
-      "animal_ids": [
-        "giraffe",
-        "koala",
-        "bald_eagle"
-      ],
-      "animal_names": [
-        "Giraffe",
-        "Koala",
-        "Bald Eagle"
-      ],
-      "draft_title": "What Does A Giraffe Sound Like? #Shorts",
-      "polished_title": "What Does A Giraffe Sound Like? #Shorts",
-      "shock_hook": "99% FAIL!",
-      "cover_sub_bait": "THE QUIET GIANT",
-      "story_premise": "We play three clips: a koala, a bald eagle, and a giraffe. Most people think giraffes are silent, but they actually hum. Can you spot the real giraffe sound?",
-      "inspired_by": "Stream1: Ranking What Sound Does A Dinosaur Make",
+      "draft_title": "Why Cheetahs Chirp Like Birds Instead of Roaring #Shorts",
+      "polished_title": "Why Cheetahs Chirp Like Birds Instead of Roaring #Shorts",
+      "shock_hook": "TOTAL PLOT TWIST!",
+      "cover_sub_bait": "BIRD SOUNDS?!",
+      "story_premise": "The fastest land predator on Earth sounds nothing like the fierce movie roars you expect from Hollywood jungles. Instead, they open their mouths and emit a high-pitched bird chirp that leaves first-time listeners completely stunned.",
+      "inspired_by": "Ranking The Most Insane Animal Voices 😭",
       "remix_axis": "myth_contradiction",
       "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
     },
     {
       "version": 4,
       "source": "weekly_outlier_radar_v2",
-      "episode_key": "0559a77006ef9754",
-      "format": "short",
-      "pillar": "hidden_spot",
-      "animal_ids": [
-        "chameleon",
-        "red_panda",
-        "african_lion"
-      ],
-      "animal_names": [
-        "Veiled Chameleon",
-        "Red Panda",
-        "African Lion"
-      ],
-      "draft_title": "Can You Spot The Predator? #Shorts",
-      "polished_title": "Can You Spot The Predator? #Shorts",
-      "shock_hook": "99% FAIL!",
-      "cover_sub_bait": "3-LEVEL CAMO TEST",
-      "story_premise": "Three animals hiding in plain sight. From the simple leaf-mimic to the complex skin-changer, we test your eyes to see if you can find the predator before it moves.",
-      "inspired_by": "Stream3: ScienceDaily_Animals",
-      "remix_axis": "you_what_if",
-      "filter_score": 4,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
-    },
-    {
-      "version": 4,
-      "source": "weekly_outlier_radar_v2",
-      "episode_key": "6b624006daf9d3c8",
+      "episode_key": "45b97e85b4d2ce95",
       "format": "short",
       "pillar": "animal_beats",
       "animal_ids": [
@@ -657,165 +609,135 @@
       "animal_names": [
         "Sea Otter"
       ],
-      "draft_title": "Why Sea Otters Hold Hands While Sleeping #Shorts",
-      "polished_title": "Why Sea Otters Hold Hands While Sleeping #Shorts",
-      "shock_hook": "NOT JUST FOR CUTE!",
-      "cover_sub_bait": "THE ANCHOR TRICK",
-      "story_premise": "Sea otters hold hands or wrap themselves in kelp to keep from drifting away in the ocean current while they sleep. It's a survival tactic that keeps the family group together through the night.",
-      "inspired_by": "Stream2: 10 Animals With the WORST Parents",
-      "remix_axis": "adjacent_animal",
-      "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
-    },
-    {
-      "version": 4,
-      "source": "weekly_outlier_radar_v2",
-      "episode_key": "3bf4d1a3c65e42ee",
-      "format": "short",
-      "pillar": "animal_beats",
-      "animal_ids": [
-        "sloth"
-      ],
-      "animal_names": [
-        "Three-Toed Sloth"
-      ],
-      "draft_title": "Why Sloths Are Actually Brilliant #Shorts",
-      "polished_title": "Why Sloths Are Actually Brilliant #Shorts",
-      "shock_hook": "99% MISS THIS!",
-      "cover_sub_bait": "THE ENERGY HACK",
-      "story_premise": "Sloths move slowly to avoid detection by sharp-eyed eagles. Their slow metabolism isn't a sign of laziness, but a genius way to live on a diet that provides almost zero energy.",
-      "inspired_by": "Stream3: ScienceDaily_Animals",
-      "remix_axis": "myth_contradiction",
-      "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
-    },
-    {
-      "version": 4,
-      "source": "weekly_outlier_radar_v2",
-      "episode_key": "938b42dceb2dd71d",
-      "format": "short",
-      "pillar": "animal_beats",
-      "animal_ids": [
-        "manta_ray"
-      ],
-      "animal_names": [
-        "Manta Ray"
-      ],
-      "draft_title": "The Manta Ray's Secret Brain #Shorts",
-      "polished_title": "The Manta Ray's Secret Brain #Shorts",
-      "shock_hook": "THE OCEAN'S GENIUS",
-      "cover_sub_bait": "SMARTER THAN A DOG?",
-      "story_premise": "Manta rays pass the mirror test, meaning they recognize themselves in a reflection. This level of self-awareness is found in very few animals, proving these giants are highly intelligent.",
-      "inspired_by": "Stream2: 20 Smartest Animal in the World",
-      "remix_axis": "adjacent_animal",
-      "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
-    },
-    {
-      "version": 4,
-      "source": "weekly_outlier_radar_v2",
-      "episode_key": "1a396a00d3bd3086",
-      "format": "short",
-      "pillar": "animal_beats",
-      "animal_ids": [
-        "capybara"
-      ],
-      "animal_names": [
-        "Capybara"
-      ],
-      "draft_title": "Why Every Animal Loves The Capybara #Shorts",
-      "polished_title": "Why Every Animal Loves The Capybara #Shorts",
-      "shock_hook": "THE PEACEKEEPER",
-      "cover_sub_bait": "WHY THEY NEVER FIGHT",
-      "story_premise": "Capybaras are so chill that birds, monkeys, and even crocodiles hang out near them. Their calm presence creates a neutral zone where predators and prey coexist peacefully.",
-      "inspired_by": "Stream1: Animals That Became Best Friends With Their Predator",
+      "draft_title": "Why You Never Mess With This Cute Ocean Floater #Shorts",
+      "polished_title": "Why You Never Mess With This Cute Ocean Floater #Shorts",
+      "shock_hook": "LOOKS CUTE, BUT...",
+      "cover_sub_bait": "SURPRISE MENACE!",
+      "story_premise": "Underneath those adorable button eyes and playful floating habits lies an intensely territorial coastal hunter with zero fear of humans. Their specialized rock-smashing tools make them a powerhouse predator in cold tidal waters.",
+      "inspired_by": "Why You Never Touch This Cute Ocean Octopus",
       "remix_axis": "you_what_if",
       "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
     },
     {
       "version": 4,
       "source": "weekly_outlier_radar_v2",
-      "episode_key": "b7d9c0eda0c1797c",
+      "episode_key": "a5d4eda300d26ea8",
       "format": "short",
-      "pillar": "animal_beats",
+      "pillar": "hidden_spot",
       "animal_ids": [
-        "arctic_fox"
-      ],
-      "animal_names": [
-        "Arctic Fox"
-      ],
-      "draft_title": "The Arctic Fox's Jump Hack #Shorts",
-      "polished_title": "The Arctic Fox's Jump Hack #Shorts",
-      "shock_hook": "THE PERFECT SNIPER",
-      "cover_sub_bait": "THE SNOW DIVE",
-      "story_premise": "Arctic foxes use the Earth's magnetic field to align their jumps, allowing them to catch prey hidden deep under thick snow. They don't see their target—they feel the magnetic pull.",
-      "inspired_by": "Stream1: Animal Speed Comparison",
-      "remix_axis": "you_what_if",
-      "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
-    },
-    {
-      "version": 4,
-      "source": "weekly_outlier_radar_v2",
-      "episode_key": "492292074a9f1465",
-      "format": "short",
-      "pillar": "animal_beats",
-      "animal_ids": [
+        "chameleon",
+        "great_horned_owl",
         "red_panda"
       ],
       "animal_names": [
+        "Veiled Chameleon",
+        "Great Horned Owl",
         "Red Panda"
       ],
-      "draft_title": "Red Pandas Are Not Pandas #Shorts",
-      "polished_title": "Red Pandas Are Not Pandas #Shorts",
-      "shock_hook": "A TOTAL LIE!",
-      "cover_sub_bait": "THE FORGOTTEN SPECIES",
-      "story_premise": "Red pandas are actually more related to raccoons than giant pandas. Their name is a total mistake that stuck for centuries, masking their unique evolutionary path.",
-      "inspired_by": "Stream2: 10 Prehistoric Animals That Looked CUTE",
-      "remix_axis": "myth_contradiction",
+      "draft_title": "Can You Find These 3 Ghost Animals Hiding in Plain Sight? #Shorts",
+      "polished_title": "Can You Find These 3 Ghost Animals Hiding in Plain Sight? #Shorts",
+      "shock_hook": "99% FAIL!",
+      "cover_sub_bait": "IMPOSSIBLE FIND!",
+      "story_premise": "Three masters of natural disguise blend directly into tree bark and green foliage so well that standard camera lenses miss them entirely. Test your observation skills to spot all three before the final reveal.",
+      "inspired_by": "Animals So Rare / Camouflaged / Clever Almost Nobody Spots Them",
+      "remix_axis": "adjacent_animal",
       "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
     },
     {
       "version": 4,
       "source": "weekly_outlier_radar_v2",
-      "episode_key": "f0d5efdf91f4ea73",
-      "format": "long",
-      "pillar": "mega_mix",
+      "episode_key": "743f58dbd385f6db",
+      "format": "short",
+      "pillar": "animal_beats",
       "animal_ids": [
-        "african_lion",
-        "gray_wolf",
-        "orca",
-        "spotted_hyena",
-        "cheetah",
-        "grizzly_bear",
-        "bald_eagle",
-        "komodo_dragon",
-        "honey_badger",
-        "platypus"
+        "orca"
       ],
       "animal_names": [
-        "African Lion",
-        "Gray Wolf",
-        "Orca Whale",
-        "Spotted Hyena",
-        "Cheetah",
-        "Brown Bear",
-        "Bald Eagle",
-        "Komodo Dragon",
-        "Honey Badger",
-        "Platypus"
+        "Orca Whale"
       ],
-      "draft_title": "The 10 Hardest Animal Sound Challenge",
-      "polished_title": "The 10 Hardest Animal Sound Challenge",
-      "shock_hook": "99% FAIL ACT 3!",
-      "cover_sub_bait": "EASY TO IMPOSSIBLE",
-      "story_premise": "Act 1: Easy sounds you hear in movies. Act 2: Rare sounds that will confuse you. Act 3: The impossible sounds that defy everything you know about these 10 predators.",
-      "inspired_by": "Stream1: 99% Fail Act 3! 10 Real Animal Sounds",
+      "draft_title": "Why False Killer Whales Are Way Scarier Than Regular Orcas #Shorts",
+      "polished_title": "Why False Killer Whales Are Way Scarier Than Regular Orcas #Shorts",
+      "shock_hook": "OCEAN TERROR!",
+      "cover_sub_bait": "DEEP WATER HUNTER!",
+      "story_premise": "These sleek oceanic predators hunt in tight-knit family packs with intelligence and tactical coordination that rival their more famous black-and-white cousins. Their unpredictable open-ocean behavior makes encounters unforgettable for deep-sea divers.",
+      "inspired_by": "False Killer Whales are Terrifying... Here's Why",
+      "remix_axis": "adjacent_animal",
+      "filter_score": 5,
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
+    },
+    {
+      "version": 4,
+      "source": "weekly_outlier_radar_v2",
+      "episode_key": "0781fdad9898e1fc",
+      "format": "short",
+      "pillar": "animal_beats",
+      "animal_ids": [
+        "meerkat"
+      ],
+      "animal_names": [
+        "Meerkat"
+      ],
+      "draft_title": "Why These Wild Animals Adopt Babies That Aren't Their Own #Shorts",
+      "polished_title": "Why These Wild Animals Adopt Babies That Aren't Their Own #Shorts",
+      "shock_hook": "99% MISS THIS!",
+      "cover_sub_bait": "SURPRISE ADOPTION!",
+      "story_premise": "In some of the harshest desert environments on Earth, protective desert sentinels regularly risk their own lives to foster abandoned orphans from rival families. This unexpected cooperative survival strategy guarantees the whole clan beats the odds.",
+      "inspired_by": "7 Animals That Adopt Babies That Aren't Their Own",
+      "remix_axis": "myth_contradiction",
+      "filter_score": 5,
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
+    },
+    {
+      "version": 4,
+      "source": "weekly_outlier_radar_v2",
+      "episode_key": "f160974b5f42b97c",
+      "format": "short",
+      "pillar": "showdown",
+      "animal_ids": [
+        "grizzly_bear",
+        "gray_wolf"
+      ],
+      "animal_names": [
+        "Brown Bear",
+        "Gray Wolf"
+      ],
+      "draft_title": "Grizzly Bear vs Gray Wolf Pack: Who Wins This Real Forest Fight? #Shorts",
+      "polished_title": "Grizzly Bear vs Gray Wolf Pack: Who Wins This Real Forest Fight? #Shorts",
+      "shock_hook": "TERRITORY WAR!",
+      "cover_sub_bait": "APEX CLASH!",
+      "story_premise": "When heavy forest muscle meets an elite cooperative canine squad over a fresh winter kill, the resulting battle tests raw power against tactical teamwork. We break down the exact stats that determine who walks away victorious.",
+      "inspired_by": "Jaguar vs Spotted Hyena: Who Survives This Real Fight?",
+      "remix_axis": "adjacent_animal",
+      "filter_score": 5,
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
+    },
+    {
+      "version": 4,
+      "source": "weekly_outlier_radar_v2",
+      "episode_key": "da9fae9366a92b47",
+      "format": "short",
+      "pillar": "sound_quiz",
+      "animal_ids": [
+        "koala",
+        "red_panda",
+        "shoebill"
+      ],
+      "animal_names": [
+        "Koala",
+        "Red Panda",
+        "Shoebill"
+      ],
+      "draft_title": "99% Fail Act 3! 10 Real Animal Sounds (Easy to Impossible) #Shorts",
+      "polished_title": "99% Fail Act 3! 10 Real Animal Sounds (Easy to Impossible) #Shorts",
+      "shock_hook": "IMPOSSIBLE ACT 3!",
+      "cover_sub_bait": "CAN YOU SCORE 10/10?",
+      "story_premise": "Put your ears to the ultimate test across a brutal 3-act sound challenge featuring ten distinct catalog species ranging from everyday vocalizations to bizarre deep-wild noises. Act 1 starts simple, Act 2 tricks your brain, and Act 3 stumps 99 percent of all wildlife fans.",
+      "inspired_by": "99% Fail Act 3! 10 Real Animal Sounds (Easy to Impossible)",
       "remix_axis": "three_act_long",
       "filter_score": 5,
-      "created_utc": "2026-12-06T04:02:25.139222+00:00"
+      "created_utc": "2026-12-13T04:01:03.265299+00:00"
     }
   ],
   "top_evaluated_count": 0
