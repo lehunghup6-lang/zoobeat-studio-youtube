@@ -1,5 +1,25 @@
 [
   {
+    "episode_key": "7594bfa536d45a4f",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "Ranking Every Animal Power: Who Reaches S-Tier?",
+    "animals_json": "[\"african_elephant\", \"harbor_seal\", \"peacock\", \"moose\", \"rock_pigeon\", \"shoebill\", \"american_robin\", \"brown_anole\", \"tree_frog\", \"golden_retriever\"]",
+    "status": "planned",
+    "created_at": "2026-12-14 18:07:14",
+    "updated_at": "2026-12-14 18:07:14"
+  },
+  {
+    "episode_key": "75e790613eb565f7",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "99% Fail Act 3! 10 Real Animal Sounds",
+    "animals_json": "[\"american_toad\", \"walrus\", \"manatee\", \"pond_slider\", \"manta_ray\", \"spotted_hyena\", \"secretarybird\", \"american_flamingo\", \"common_wall_lizard\", \"toucan\"]",
+    "status": "planned",
+    "created_at": "2026-12-14 18:01:35",
+    "updated_at": "2026-12-14 18:01:35"
+  },
+  {
     "episode_key": "392867be8e0c9427",
     "format": "short",
     "pillar": "animal_beats",
