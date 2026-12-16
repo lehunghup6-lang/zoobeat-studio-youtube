@@ -1,5 +1,22 @@
 [
   {
+    "job_id": "20261216_130056_short_s1_sound_quiz_72d6a4",
+    "episode_key": "72d6a4a5b7b79d69",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "title": "5 Wildest Animal Sounds Ever! (#1 Is Insane) #Shorts",
+    "youtube_video_id": "u5Ss_vYyAEA",
+    "youtube_url": "https://www.youtube.com/shorts/u5Ss_vYyAEA",
+    "visibility": "public",
+    "scheduled_for": "",
+    "status": "uploaded",
+    "duration_sec": 32.5,
+    "views": 0,
+    "likes": 0,
+    "created_at": "2026-12-16 13:03:36",
+    "updated_at": "2026-12-16 13:03:43"
+  },
+  {
     "job_id": "20261216_000102_short_s4_hidden_spot_522657",
     "episode_key": "5226579ee31a7f13",
     "format": "short",
@@ -11,7 +28,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 45.11,
-    "views": 0,
+    "views": 15,
     "likes": 0,
     "created_at": "2026-12-16 00:03:32",
     "updated_at": "2026-12-16 00:03:41"
@@ -28,7 +45,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 0,
+    "views": 64,
     "likes": 0,
     "created_at": "2026-12-15 20:04:11",
     "updated_at": "2026-12-15 20:04:20"
@@ -45,7 +62,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 262.94,
-    "views": 0,
+    "views": 16,
     "likes": 0,
     "created_at": "2026-12-15 18:27:59",
     "updated_at": "2026-12-15 18:28:21"
@@ -62,7 +79,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 0,
+    "views": 40,
     "likes": 0,
     "created_at": "2026-12-15 16:23:13",
     "updated_at": "2026-12-15 16:23:21"
@@ -79,7 +96,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 0,
+    "views": 66,
     "likes": 0,
     "created_at": "2026-12-15 13:04:26",
     "updated_at": "2026-12-15 13:04:32"
@@ -96,7 +113,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 44.36,
-    "views": 30,
+    "views": 58,
     "likes": 1,
     "created_at": "2026-12-15 00:04:21",
     "updated_at": "2026-12-15 00:04:39"
@@ -113,7 +130,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 187,
+    "views": 204,
     "likes": 0,
     "created_at": "2026-12-14 20:03:14",
     "updated_at": "2026-12-14 20:03:24"
@@ -147,7 +164,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 143,
+    "views": 142,
     "likes": 0,
     "created_at": "2026-12-14 16:03:23",
     "updated_at": "2026-12-14 16:03:31"
@@ -164,7 +181,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 162,
+    "views": 160,
     "likes": 0,
     "created_at": "2026-12-14 13:03:51",
     "updated_at": "2026-12-14 13:03:59"
@@ -181,7 +198,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 41.14,
-    "views": 77,
+    "views": 76,
     "likes": 2,
     "created_at": "2026-12-14 00:03:43",
     "updated_at": "2026-12-14 00:03:58"
@@ -198,7 +215,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 93,
+    "views": 94,
     "likes": 0,
     "created_at": "2026-12-13 20:03:56",
     "updated_at": "2026-12-13 20:04:04"
@@ -215,7 +232,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 272.08,
-    "views": 17,
+    "views": 18,
     "likes": 0,
     "created_at": "2026-12-13 18:12:24",
     "updated_at": "2026-12-13 18:12:46"
@@ -232,8 +249,8 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 376,
-    "likes": 0,
+    "views": 391,
+    "likes": 1,
     "created_at": "2026-12-13 16:02:43",
     "updated_at": "2026-12-13 16:02:52"
   },
@@ -283,7 +300,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 54,
+    "views": 55,
     "likes": 0,
     "created_at": "2026-12-12 20:02:42",
     "updated_at": "2026-12-12 20:02:51"
@@ -317,7 +334,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 902,
+    "views": 900,
     "likes": 7,
     "created_at": "2026-12-12 16:02:14",
     "updated_at": "2026-12-12 16:02:21"
@@ -351,7 +368,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 41.01,
-    "views": 900,
+    "views": 899,
     "likes": 4,
     "created_at": "2026-12-12 00:03:52",
     "updated_at": "2026-12-12 00:04:00"
