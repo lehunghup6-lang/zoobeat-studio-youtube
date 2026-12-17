@@ -1,5 +1,22 @@
 [
   {
+    "job_id": "20261217_130102_short_s1_sound_quiz_0454bf",
+    "episode_key": "0454bf47f6eb0d2a",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "title": "5 CRAZIEST Hidden Predator Voices! (#1 is INSANE) #Shorts",
+    "youtube_video_id": "xgFaOBB-FFw",
+    "youtube_url": "https://www.youtube.com/shorts/xgFaOBB-FFw",
+    "visibility": "public",
+    "scheduled_for": "",
+    "status": "uploaded",
+    "duration_sec": 32.5,
+    "views": 0,
+    "likes": 0,
+    "created_at": "2026-12-17 13:04:20",
+    "updated_at": "2026-12-17 13:04:29"
+  },
+  {
     "job_id": "20261217_000104_short_s4_hidden_spot_672c45",
     "episode_key": "672c457cd7fd4533",
     "format": "short",
@@ -11,7 +28,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 44.15,
-    "views": 0,
+    "views": 40,
     "likes": 0,
     "created_at": "2026-12-17 00:03:43",
     "updated_at": "2026-12-17 00:03:54"
@@ -28,7 +45,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 0,
+    "views": 66,
     "likes": 0,
     "created_at": "2026-12-16 20:03:44",
     "updated_at": "2026-12-16 20:03:52"
@@ -45,7 +62,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 247.37,
-    "views": 0,
+    "views": 8,
     "likes": 0,
     "created_at": "2026-12-16 18:23:43",
     "updated_at": "2026-12-16 18:24:02"
@@ -62,8 +79,8 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.14,
-    "views": 0,
-    "likes": 0,
+    "views": 311,
+    "likes": 5,
     "created_at": "2026-12-16 16:03:09",
     "updated_at": "2026-12-16 16:03:18"
   },
@@ -79,8 +96,8 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 0,
-    "likes": 0,
+    "views": 131,
+    "likes": 1,
     "created_at": "2026-12-16 13:03:36",
     "updated_at": "2026-12-16 13:03:43"
   },
@@ -96,7 +113,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 45.11,
-    "views": 15,
+    "views": 28,
     "likes": 0,
     "created_at": "2026-12-16 00:03:32",
     "updated_at": "2026-12-16 00:03:41"
@@ -113,8 +130,8 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 64,
-    "likes": 0,
+    "views": 77,
+    "likes": 1,
     "created_at": "2026-12-15 20:04:11",
     "updated_at": "2026-12-15 20:04:20"
   },
@@ -130,7 +147,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 262.94,
-    "views": 16,
+    "views": 20,
     "likes": 0,
     "created_at": "2026-12-15 18:27:59",
     "updated_at": "2026-12-15 18:28:21"
@@ -164,7 +181,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 66,
+    "views": 63,
     "likes": 0,
     "created_at": "2026-12-15 13:04:26",
     "updated_at": "2026-12-15 13:04:32"
@@ -181,7 +198,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 44.36,
-    "views": 58,
+    "views": 68,
     "likes": 1,
     "created_at": "2026-12-15 00:04:21",
     "updated_at": "2026-12-15 00:04:39"
@@ -266,7 +283,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 41.14,
-    "views": 76,
+    "views": 77,
     "likes": 2,
     "created_at": "2026-12-14 00:03:43",
     "updated_at": "2026-12-14 00:03:58"
@@ -283,7 +300,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 94,
+    "views": 92,
     "likes": 0,
     "created_at": "2026-12-13 20:03:56",
     "updated_at": "2026-12-13 20:04:04"
@@ -317,7 +334,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 391,
+    "views": 392,
     "likes": 1,
     "created_at": "2026-12-13 16:02:43",
     "updated_at": "2026-12-13 16:02:52"
@@ -334,7 +351,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 33.45,
-    "views": 271,
+    "views": 272,
     "likes": 2,
     "created_at": "2026-12-13 13:04:27",
     "updated_at": "2026-12-13 13:04:38"
@@ -436,7 +453,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 41.01,
-    "views": 899,
+    "views": 901,
     "likes": 4,
     "created_at": "2026-12-12 00:03:52",
     "updated_at": "2026-12-12 00:04:00"
@@ -640,7 +657,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 246.0,
-    "views": 2,
+    "views": 3,
     "likes": 0,
     "created_at": "2026-12-09 18:13:12",
     "updated_at": "2026-12-09 18:13:33"
