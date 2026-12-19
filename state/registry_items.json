@@ -1,5 +1,15 @@
 [
   {
+    "episode_key": "e0dc266bf11bb334",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "Loudest Animal Voices: Human to Orca Whale (188 dB)",
+    "animals_json": "[\"gray_wolf\", \"african_lion\", \"hippopotamus\", \"african_elephant\", \"bottlenose_dolphin\", \"humpback_whale\", \"orca\"]",
+    "status": "planned",
+    "created_at": "2026-12-19 18:00:52",
+    "updated_at": "2026-12-19 18:00:52"
+  },
+  {
     "episode_key": "78c5ba508d916b96",
     "format": "short",
     "pillar": "animal_beats",
