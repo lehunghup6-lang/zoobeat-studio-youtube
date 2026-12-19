@@ -23,11 +23,12 @@
     "wm:d1e782b9ab",
     "wm:8445a595c4",
     "pexels:4332086",
-    "pexels:4332085",
     "pexels:6959432",
     "pexels:8906187",
     "pexels:4520422",
-    "pexels:11521069"
+    "pexels:11521069",
+    "pexels:29054057",
+    "pexels:4332085"
   ],
   "great_horned_owl": [
     "pexels:10906676",
@@ -783,12 +784,18 @@
   ],
   "giant_panda": [
     "pexels:39636644",
-    "pexels:39645924"
+    "pexels:39645924",
+    "pexels:39645920",
+    "pexels:39645923"
   ],
   "common_garter_snake": [
     "pexels:5216157",
     "pexels:27469278",
     "pexels:31702138",
     "pexels:10231672"
+  ],
+  "common_snapping_turtle": [
+    "pexels:34945076",
+    "pexels:38355178"
   ]
 }
