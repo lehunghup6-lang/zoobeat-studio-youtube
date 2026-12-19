@@ -47,9 +47,6 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Pull latest main
-        run: git pull --ff-only origin main
-
       - name: Setup Python 3.12
         uses: actions/setup-python@v5
         with:

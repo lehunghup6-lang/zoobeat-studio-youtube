@@ -36,9 +36,6 @@ jobs:
         with:
           ref: main
 
-      - name: Pull latest main
-        run: git pull --ff-only origin main
-
       - name: Fast Check Queue Before Dependency Install
         id: check
         run: |
