@@ -346,11 +346,11 @@
     "pexels:7008043"
   ],
   "honey_badger": [
-    "pexels:10041504",
     "pexels:20493624",
     "pexels:10041503",
     "pexels:10041505",
-    "pexels:35166299"
+    "pexels:35166299",
+    "pexels:10041504"
   ],
   "snow_leopard": [
     "pexels:35922368",
@@ -489,10 +489,10 @@
     "pexels:12715039",
     "pexels:7723881",
     "pexels:37685038",
-    "pexels:7715030",
     "pexels:37886491",
     "wm:2eaa4e8972",
-    "pexels:12715035"
+    "pexels:12715035",
+    "pexels:7715030"
   ],
   "african_grey_parrot": [
     "pexels:34410232",
@@ -602,7 +602,8 @@
     "pexels:4334538",
     "pexels:30360532",
     "pexels:30199201",
-    "pexels:7700778"
+    "pexels:7700778",
+    "pexels:5991707"
   ],
   "red_kangaroo": [
     "pexels:5795121",
@@ -662,7 +663,8 @@
   "lynx": [
     "pexels:28167773",
     "pexels:10994322",
-    "pexels:28167731"
+    "pexels:28167731",
+    "pexels:8067749"
   ],
   "american_alligator": [
     "pexels:11841042",
@@ -702,7 +704,8 @@
     "pexels:37767375",
     "pexels:34457226",
     "pexels:30151923",
-    "pexels:35990096"
+    "pexels:35990096",
+    "pexels:37835780"
   ],
   "house_sparrow": [
     "pexels:37329299",
@@ -820,5 +823,14 @@
   "common_snapping_turtle": [
     "pexels:34945076",
     "pexels:38355178"
+  ],
+  "brown_trout": [
+    "pexels:30598008"
+  ],
+  "rainbow_trout": [
+    "pexels:30598008"
+  ],
+  "goldfish": [
+    "pexels:8433815"
   ]
 }
