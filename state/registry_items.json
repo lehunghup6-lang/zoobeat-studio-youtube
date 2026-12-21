@@ -1,5 +1,15 @@
 [
   {
+    "episode_key": "dfdd14ca5d89c6c2",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "Animal Lifespans Shortest to Longest",
+    "animals_json": "[\"red_panda\", \"african_lion\", \"grizzly_bear\", \"hippopotamus\", \"african_elephant\", \"orca\", \"green_sea_turtle\"]",
+    "status": "planned",
+    "created_at": "2026-12-21 18:01:08",
+    "updated_at": "2026-12-21 18:01:08"
+  },
+  {
     "episode_key": "f088892306430a8e",
     "format": "short",
     "pillar": "animal_beats",
