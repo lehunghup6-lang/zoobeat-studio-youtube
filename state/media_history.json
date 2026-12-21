@@ -307,11 +307,11 @@
   ],
   "bottlenose_dolphin": [
     "pexels:10136766",
-    "wm:761a2eca44",
-    "wm:53c80e1b57",
     "pexels:7762641",
     "pexels:11042818",
-    "pexels:33940110"
+    "pexels:33940110",
+    "wm:761a2eca44",
+    "wm:53c80e1b57"
   ],
   "meerkat": [
     "pexels:32027757",
@@ -572,13 +572,13 @@
     "pexels:7723881"
   ],
   "canada_goose": [
-    "pexels:20486099",
     "pexels:20477867",
-    "pexels:8108935",
     "pexels:855010",
     "pexels:31720836",
     "wm:e7f62d75b8",
-    "wm:a55c3e4cb9"
+    "wm:a55c3e4cb9",
+    "pexels:20486099",
+    "pexels:8108935"
   ],
   "kookaburra": [
     "pexels:33191829",
@@ -598,10 +598,10 @@
     "wm:7ef5fb057c",
     "wm:455aaec9ea",
     "pexels:12802210",
-    "pexels:1526909",
     "pexels:4565426",
     "pexels:11292781",
-    "pexels:34773144"
+    "pexels:34773144",
+    "pexels:1526909"
   ],
   "northern_cardinal": [
     "pexels:4334551",
@@ -840,6 +840,8 @@
     "pexels:30598008"
   ],
   "goldfish": [
-    "pexels:8433815"
+    "pexels:8433815",
+    "pexels:8433810",
+    "pexels:8433853"
   ]
 }
