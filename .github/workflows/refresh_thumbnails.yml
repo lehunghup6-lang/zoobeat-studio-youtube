@@ -77,8 +77,8 @@ jobs:
         if: steps.check.outputs.has_work == 'true'
         env:
           YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # [DISABLED] TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # [DISABLED] TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
           MAX_RUN="${{ github.event.inputs.max_per_run || '2' }}"

@@ -53,8 +53,8 @@ jobs:
       - name: Stage 1B — Weekly Zero-Quota Outlier Radar v2 (RSS + Global Discovery + Pre-YouTube Feeds)
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # [DISABLED] TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # [DISABLED] TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m scripts.harvest_weekly_outliers --count 20 --no-eval --notify
 
       - name: Stage 2 — Score & Polish Top Viral Ideas (SEO/AEO + Shock CTR + COPPA Gate)
