@@ -87,7 +87,9 @@
     "pexels:34537506",
     "pexels:34198027",
     "pexels:33028279",
-    "pexels:34588093"
+    "pexels:34588093",
+    "pexels:34724100",
+    "pexels:34763709"
   ],
   "sea_otter": [
     "pexels:2554522",
@@ -551,7 +553,9 @@
     "pexels:36431449",
     "pexels:18900228",
     "pexels:30144129",
-    "pexels:36350304"
+    "pexels:36350304",
+    "pexels:33820867",
+    "pexels:33872849"
   ],
   "toucan": [
     "pexels:33257187",
@@ -871,5 +875,9 @@
   ],
   "wombat": [
     "pexels:20616586"
+  ],
+  "octopus": [
+    "pexels:32199586",
+    "pexels:34857426"
   ]
 }

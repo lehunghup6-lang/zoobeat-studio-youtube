@@ -1,5 +1,15 @@
 [
   {
+    "episode_key": "009c3f12d729415d",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "title": "Can You Spot the Octopus Changing Color? #Shorts",
+    "animals_json": "[\"octopus\", \"green_sea_turtle\", \"manta_ray\"]",
+    "status": "planned",
+    "created_at": "2026-12-23 00:01:00",
+    "updated_at": "2026-12-23 00:01:00"
+  },
+  {
     "episode_key": "1957bd999d3c425c",
     "format": "short",
     "pillar": "showdown",
