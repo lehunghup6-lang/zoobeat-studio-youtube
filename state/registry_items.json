@@ -1,5 +1,15 @@
 [
   {
+    "episode_key": "3e66f78756f6594e",
+    "format": "short",
+    "pillar": "showdown",
+    "title": "Gray Wolf vs Grizzly Bear: Territory Clash #Shorts",
+    "animals_json": "[\"gray_wolf\", \"grizzly_bear\"]",
+    "status": "planned",
+    "created_at": "2026-12-23 20:01:03",
+    "updated_at": "2026-12-23 20:01:03"
+  },
+  {
     "episode_key": "1cc7ac2d0a101db0",
     "format": "long",
     "pillar": "mega_mix",
