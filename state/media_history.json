@@ -578,7 +578,9 @@
     "pexels:9140349",
     "pexels:34533199",
     "pexels:9116140",
-    "pexels:33967365"
+    "pexels:33967365",
+    "pexels:9140348",
+    "pexels:1528489"
   ],
   "manta_ray": [
     "pexels:18932660",
@@ -772,7 +774,9 @@
     "pexels:28714615",
     "pexels:35650959",
     "pexels:32337926",
-    "pexels:31940568"
+    "pexels:31940568",
+    "pexels:11391501",
+    "pexels:13521007"
   ],
   "narwhal": [
     "wm:9c331718f6",
@@ -956,5 +960,9 @@
   ],
   "northern_pike": [
     "pexels:18488250"
+  ],
+  "atlantic_puffin": [
+    "pexels:26214359",
+    "pexels:16968187"
   ]
 }
