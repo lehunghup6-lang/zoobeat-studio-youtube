@@ -1,5 +1,25 @@
 [
   {
+    "episode_key": "f65f49fc426e8928",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "Animal Power & Sound Tier List: D-Tier to S-Tier!",
+    "animals_json": "[\"eastern_gray_squirrel\", \"white_tailed_deer\", \"eastern_newt\", \"decollate_snail\", \"brown_anole\", \"beluga_whale\", \"poison_dart_frog\", \"canada_goose\", \"scarlet_macaw\", \"bengal_tiger\"]",
+    "status": "planned",
+    "created_at": "2026-12-27 18:04:00",
+    "updated_at": "2026-12-27 18:04:00"
+  },
+  {
+    "episode_key": "5f3383381e2f57a4",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "99% Fail Act 3! 10 Real Animal Sounds",
+    "animals_json": "[\"red_panda\", \"african_lion\", \"gray_wolf\", \"capybara\", \"bottlenose_dolphin\", \"emperor_penguin\", \"cheetah\", \"humpback_whale\", \"snow_leopard\", \"orca\"]",
+    "status": "planned",
+    "created_at": "2026-12-27 18:00:57",
+    "updated_at": "2026-12-27 18:00:57"
+  },
+  {
     "episode_key": "c0cfc06639ecefb0",
     "format": "short",
     "pillar": "animal_beats",
