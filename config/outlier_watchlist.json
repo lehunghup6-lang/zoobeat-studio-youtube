@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-27",
   "source": "YOUTUBE_IDEA_MINING_PLAYBOOK — Wildlife Outliers (Shorts + Long-Form)",
   "title_patterns": {
     "shorts": [
@@ -88,7 +88,7 @@
       "pillar_hint": "showdown",
       "format_focus": "long",
       "seed_outlier_title": "I Tested The World's Most Dangerous Animals",
-      "last_breakout_at": "2026-12-20"
+      "last_breakout_at": "2026-12-27"
     },
     {
       "channel_id": "UCeiYXex_fwgYDonaTcSIk6w",
@@ -401,7 +401,7 @@
       "seed_outlier_title": "Animal Fights You Have to See to Believe | 4K UHD | BBC Earth",
       "discovered_via": "global_search",
       "discovered_at": "2026-12-20",
-      "last_breakout_at": "2026-12-20"
+      "last_breakout_at": "2026-12-27"
     },
     {
       "channel_id": "UCAiQdfdKGLfFAL2lYnGEvKA",
@@ -442,6 +442,16 @@
       "discovered_via": "global_search",
       "discovered_at": "2026-12-20",
       "last_breakout_at": "2026-12-20"
+    },
+    {
+      "channel_id": "UCDPk9MG2RexnOMGTD-YnSnA",
+      "name": "Nat Geo Animals",
+      "pillar_hint": "mega_mix",
+      "format_focus": "long",
+      "seed_outlier_title": "Nothing Should Survive the Sahara, Yet These Animals Call It Home | Nat Geo Animals",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-27",
+      "last_breakout_at": "2026-12-27"
     }
   ]
 }

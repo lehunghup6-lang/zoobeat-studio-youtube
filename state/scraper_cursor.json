@@ -5,9 +5,9 @@
     "Reptilia": 1,
     "Amphibia": 1,
     "Actinopterygii": 1,
-    "Mollusca": 1
+    "Mollusca": 2
   },
-  "taxa_idx": 5,
-  "total_discovered": 46,
-  "last_run_utc": "2026-12-20T04:00:52.925646+00:00"
+  "taxa_idx": 1,
+  "total_discovered": 58,
+  "last_run_utc": "2026-12-27T04:00:57.844471+00:00"
 }
