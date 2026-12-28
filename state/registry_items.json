@@ -1,5 +1,25 @@
 [
   {
+    "episode_key": "0532743a7893eaff",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "Ranking the Deadliest Night Noises: From D to S-Tier!",
+    "animals_json": "[\"toucan\", \"siberian_husky\", \"hippopotamus\", \"spring_peeper\", \"mallard\", \"moose\", \"bison\", \"wood_frog\", \"meerkat\", \"fowler_s_toad\"]",
+    "status": "planned",
+    "created_at": "2026-12-28 18:04:36",
+    "updated_at": "2026-12-28 18:04:36"
+  },
+  {
+    "episode_key": "75bbac8fd00f33ac",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "99% Fail Act 3! 10 Real Animal Sounds",
+    "animals_json": "[\"mule_deer\", \"common_wall_lizard\", \"goldfish\", \"american_robin\", \"tree_frog\", \"american_flamingo\", \"house_sparrow\", \"african_grey_parrot\", \"northern_leopard_frog\", \"roman_snail\"]",
+    "status": "planned",
+    "created_at": "2026-12-28 18:01:10",
+    "updated_at": "2026-12-28 18:01:10"
+  },
+  {
     "episode_key": "946ec70ae8b410d1",
     "format": "short",
     "pillar": "animal_beats",
