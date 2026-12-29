@@ -1,5 +1,15 @@
 [
   {
+    "episode_key": "d3dde48055c17dac",
+    "format": "short",
+    "pillar": "hidden_spot",
+    "title": "Find the Hidden Animal Before the Timer Hits Zero #Shorts",
+    "animals_json": "[\"great_horned_owl\", \"sloth\", \"green_sea_turtle\"]",
+    "status": "planned",
+    "created_at": "2026-12-29 00:01:03",
+    "updated_at": "2026-12-29 00:01:03"
+  },
+  {
     "episode_key": "99f8692ad0ae73cc",
     "format": "short",
     "pillar": "showdown",
