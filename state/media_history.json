@@ -56,7 +56,8 @@
     "pexels:28884526",
     "pexels:10839361",
     "pexels:28715073",
-    "pexels:8155302"
+    "pexels:8155302",
+    "pexels:9247329"
   ],
   "bengal_tiger": [
     "pexels:7378625",
@@ -227,7 +228,6 @@
     "pexels:38366378"
   ],
   "grizzly_bear": [
-    "pexels:12121942",
     "pexels:7505572",
     "pexels:12110249",
     "pexels:7257789",
@@ -251,7 +251,8 @@
     "pexels:1238862",
     "pexels:1238852",
     "pexels:35012840",
-    "pexels:38866051"
+    "pexels:38866051",
+    "pexels:35012841"
   ],
   "peacock": [
     "pexels:12260935",
@@ -263,7 +264,8 @@
     "pexels:36634379",
     "pexels:36160465",
     "pexels:10740813",
-    "pexels:20532931"
+    "pexels:20532931",
+    "pexels:3696027"
   ],
   "orca": [
     "pexels:17036401",
@@ -487,7 +489,8 @@
     "pexels:11760783",
     "pexels:3842822",
     "pexels:20741731",
-    "pexels:18967705"
+    "pexels:18967705",
+    "pexels:11760790"
   ],
   "great_egret": [
     "pexels:19088260",
@@ -582,9 +585,9 @@
     "pexels:37685038",
     "pexels:37886491",
     "wm:2eaa4e8972",
-    "pexels:12715035",
     "pexels:7715030",
-    "pexels:7723881"
+    "pexels:7723881",
+    "pexels:12715035"
   ],
   "african_grey_parrot": [
     "pexels:7722587",
@@ -595,10 +598,10 @@
   "pallas_s_cat": [
     "pexels:37209183",
     "pexels:37209234",
-    "pexels:35409893",
     "pexels:7691958",
     "pexels:36481073",
-    "pexels:35681363"
+    "pexels:35681363",
+    "pexels:35409893"
   ],
   "emperor_penguin": [
     "pexels:14996969",
@@ -656,7 +659,8 @@
     "pexels:7516713",
     "pexels:40607770",
     "pexels:40558772",
-    "wm:9bc68dca71"
+    "wm:9bc68dca71",
+    "pexels:41947204"
   ],
   "great_blue_heron": [
     "pexels:31827809",
@@ -688,7 +692,8 @@
     "pexels:37400797",
     "pexels:39156450",
     "pexels:37400821",
-    "pexels:2461326"
+    "pexels:2461326",
+    "wm:a63c516c49"
   ],
   "secretarybird": [
     "pexels:20607698",
@@ -710,7 +715,8 @@
     "pexels:30360532",
     "pexels:7700778",
     "pexels:5991707",
-    "pexels:30199201"
+    "pexels:30199201",
+    "wm:b0d2e35938"
   ],
   "red_kangaroo": [
     "pexels:34538566",
@@ -785,7 +791,8 @@
     "pexels:10994322",
     "pexels:28167731",
     "pexels:8067749",
-    "pexels:35427305"
+    "pexels:35427305",
+    "wm:9a11dbcda7"
   ],
   "american_alligator": [
     "pexels:11841042",
@@ -872,7 +879,8 @@
     "pexels:28537299",
     "pexels:34980554",
     "pexels:7519238",
-    "pexels:34951677"
+    "pexels:34951677",
+    "pexels:34702432"
   ],
   "alpaca": [
     "pexels:28905842",
@@ -901,7 +909,8 @@
     "wm:9eefb94aa9",
     "wm:387106a7c0",
     "wm:b2faadfb5e",
-    "pexels:35114356"
+    "pexels:35114356",
+    "pexels:34472067"
   ],
   "green_iguana": [
     "pexels:36543012",
@@ -934,7 +943,8 @@
     "pexels:34818389",
     "pexels:27889785",
     "pexels:32880082",
-    "pexels:34608782"
+    "pexels:34608782",
+    "pexels:37672423"
   ],
   "spring_peeper": [
     "wm:8e0faa2c6e"
@@ -947,7 +957,8 @@
   "fire_salamander": [
     "pexels:34784580",
     "pexels:37166573",
-    "pexels:9667211"
+    "pexels:9667211",
+    "wm:626e9c4aff"
   ],
   "eastern_newt": [
     "wm:63745ca273",
@@ -1007,9 +1018,9 @@
     "pexels:30598008"
   ],
   "rainbow_trout": [
-    "pexels:38708625",
     "pexels:39170685",
-    "pexels:30598008"
+    "pexels:30598008",
+    "pexels:38708625"
   ],
   "goldfish": [
     "pexels:8433815",
@@ -1052,5 +1063,8 @@
   ],
   "roman_snail": [
     "pexels:5171539"
+  ],
+  "california_mussel": [
+    "pexels:20681974"
   ]
 }
