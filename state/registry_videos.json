@@ -1,5 +1,22 @@
 [
   {
+    "job_id": "20261229_130103_short_s1_sound_quiz_ee6be1",
+    "episode_key": "ee6be142608ab33e",
+    "format": "short",
+    "pillar": "sound_quiz",
+    "title": "Ranking 5 Craziest Real Animal Voices! (#1 American Robin!) #Shorts",
+    "youtube_video_id": "s0yFX6P7FkU",
+    "youtube_url": "https://www.youtube.com/shorts/s0yFX6P7FkU",
+    "visibility": "public",
+    "scheduled_for": "",
+    "status": "uploaded",
+    "duration_sec": 38.51,
+    "views": 0,
+    "likes": 0,
+    "created_at": "2026-12-29 13:03:47",
+    "updated_at": "2026-12-29 13:03:56"
+  },
+  {
     "job_id": "20261229_000102_short_s4_hidden_spot_d3dde4",
     "episode_key": "d3dde48055c17dac",
     "format": "short",
@@ -11,7 +28,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 46.33,
-    "views": 0,
+    "views": 3,
     "likes": 0,
     "created_at": "2026-12-29 00:03:51",
     "updated_at": "2026-12-29 00:04:01"
@@ -28,7 +45,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 0,
+    "views": 35,
     "likes": 0,
     "created_at": "2026-12-28 20:03:26",
     "updated_at": "2026-12-28 20:03:37"
@@ -45,7 +62,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 262.4,
-    "views": 0,
+    "views": 3,
     "likes": 0,
     "created_at": "2026-12-28 18:14:20",
     "updated_at": "2026-12-28 18:14:38"
@@ -62,8 +79,8 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 0,
-    "likes": 0,
+    "views": 249,
+    "likes": 3,
     "created_at": "2026-12-28 16:02:34",
     "updated_at": "2026-12-28 16:02:43"
   },
@@ -79,7 +96,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 0,
+    "views": 73,
     "likes": 0,
     "created_at": "2026-12-28 13:04:44",
     "updated_at": "2026-12-28 13:04:54"
@@ -96,7 +113,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 37.92,
-    "views": 184,
+    "views": 280,
     "likes": 0,
     "created_at": "2026-12-28 00:03:32",
     "updated_at": "2026-12-28 00:03:41"
@@ -113,7 +130,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 89,
+    "views": 90,
     "likes": 0,
     "created_at": "2026-12-27 20:19:53",
     "updated_at": "2026-12-27 20:20:04"
@@ -130,7 +147,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 258.32,
-    "views": 4,
+    "views": 7,
     "likes": 0,
     "created_at": "2026-12-27 18:10:56",
     "updated_at": "2026-12-27 18:11:26"
@@ -164,7 +181,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 121,
+    "views": 119,
     "likes": 1,
     "created_at": "2026-12-27 13:04:56",
     "updated_at": "2026-12-27 13:05:08"
@@ -181,7 +198,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 44.13,
-    "views": 105,
+    "views": 104,
     "likes": 1,
     "created_at": "2026-12-27 00:04:08",
     "updated_at": "2026-12-27 00:04:16"
@@ -198,7 +215,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 294,
+    "views": 298,
     "likes": 1,
     "created_at": "2026-12-26 20:03:23",
     "updated_at": "2026-12-26 20:03:34"
@@ -538,7 +555,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 32.5,
-    "views": 81,
+    "views": 82,
     "likes": 2,
     "created_at": "2026-12-22 20:04:16",
     "updated_at": "2026-12-22 20:04:25"
@@ -725,7 +742,7 @@
     "scheduled_for": "",
     "status": "uploaded",
     "duration_sec": 276.16,
-    "views": 43,
+    "views": 45,
     "likes": 0,
     "created_at": "2026-12-20 18:11:41",
     "updated_at": "2026-12-20 18:12:01"
