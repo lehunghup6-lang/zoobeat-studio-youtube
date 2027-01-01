@@ -1,5 +1,25 @@
 [
   {
+    "episode_key": "66b52a86fc41a740",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "Animal Power & Sound Tier List: D-Tier to S-Tier!",
+    "animals_json": "[\"mallard\", \"pallas_s_cat\", \"komodo_dragon\", \"hippopotamus\", \"humpback_whale\", \"fowler_s_toad\", \"manatee\", \"brown_anole\", \"moose\", \"northern_leopard_frog\"]",
+    "status": "planned",
+    "created_at": "2027-01-01 18:15:01",
+    "updated_at": "2027-01-01 18:15:01"
+  },
+  {
+    "episode_key": "701eb42bc9ab2b04",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "99% Fail Act 3! 10 Real Animal Sounds (Easy to Impossible)",
+    "animals_json": "[\"toucan\", \"manta_ray\", \"spotted_hyena\", \"bison\", \"bald_eagle\", \"wood_frog\", \"spring_peeper\", \"western_mosquitofish\", \"siberian_husky\", \"american_toad\"]",
+    "status": "planned",
+    "created_at": "2027-01-01 18:11:36",
+    "updated_at": "2027-01-01 18:11:36"
+  },
+  {
     "episode_key": "5d7b11ab20cad226",
     "format": "short",
     "pillar": "animal_beats",
