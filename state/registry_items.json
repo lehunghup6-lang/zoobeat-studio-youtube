@@ -1,5 +1,25 @@
 [
   {
+    "episode_key": "675ad075fc9bdda9",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "Animal Voice Tier List: The Hollywood Lies Revealed!",
+    "animals_json": "[\"koala\", \"tree_frog\", \"northern_cardinal\", \"golden_retriever\", \"shoebill\", \"bluegill\", \"domestic_cat\", \"bengal_tiger\", \"california_mussel\", \"meerkat\"]",
+    "status": "planned",
+    "created_at": "2027-01-02 18:04:27",
+    "updated_at": "2027-01-02 18:04:27"
+  },
+  {
+    "episode_key": "6ea817c927286b7a",
+    "format": "long",
+    "pillar": "mega_mix",
+    "title": "99% Fail Act 3! 10 Real Animal Sounds (Easy to Impossible)",
+    "animals_json": "[\"decollate_snail\", \"narwhal\", \"rainbow_trout\", \"goldfish\", \"rock_pigeon\", \"lynx\", \"fire_salamander\", \"african_elephant\", \"jaguar\", \"american_bullfrog\"]",
+    "status": "planned",
+    "created_at": "2027-01-02 18:01:00",
+    "updated_at": "2027-01-02 18:01:00"
+  },
+  {
     "episode_key": "ce0319b7ac0afe9a",
     "format": "short",
     "pillar": "animal_beats",
